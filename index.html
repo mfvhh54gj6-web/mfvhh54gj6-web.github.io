@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>무료 도구 3종 | 돈버는 1분꿀팁</title>
+<meta name="description" content="설치·가입 없이 바로 쓰는 무료 웹도구 모음. 12월 연말정산·놓친 돈 30초 계산기, 연말 썸·연애 타입 테스트, 영수증 A4 자동 정리까지.">
+<meta name="theme-color" content="#F2F4F6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="무료 도구 3종 | 돈버는 1분꿀팁">
+<meta property="og:description" content="연말정산 계산기 · 연애 타입 테스트 · 영수증 A4 정리. 가입 없이 바로, 휴대폰에서도.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%B0%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --blue:#3182F6;
+    --blue-strong:#1B64DA;
+    --blue-soft:#E8F3FF;
+    --coral:#F2606B;
+    --coral-soft:#FFEFF1;
+    --slate:#2F6BFF;
+    --slate-soft:#EAF0FF;
+    --ink:#191F28;
+    --ink-2:#4E5968;
+    --ink-3:#8B95A1;
+    --line:#E5E8EB;
+    --card:#FFFFFF;
+    --bg:#F2F4F6;
+    --radius:20px;
+    --shadow:0 1px 2px rgba(17,24,39,.04), 0 8px 24px rgba(17,24,39,.06);
+    --shadow-lg:0 2px 8px rgba(17,24,39,.06), 0 18px 48px rgba(17,24,39,.10);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px 56px}
+
+  /* ---------- hero ---------- */
+  .hero{padding:56px 0 28px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:13px;font-weight:700;letter-spacing:-.2px;
+    color:var(--blue-strong);background:var(--blue-soft);
+    padding:7px 12px;border-radius:999px;
+  }
+  .hero h1{
+    font-size:32px;line-height:1.3;letter-spacing:-1.2px;font-weight:800;
+    margin:16px 0 10px;
+  }
+  .hero h1 em{font-style:normal;color:var(--blue)}
+  .hero p{margin:0;color:var(--ink-2);font-size:15.5px;letter-spacing:-.3px}
+
+  /* ---------- section ---------- */
+  .section{margin-top:28px}
+  .section-title{
+    display:flex;align-items:baseline;gap:8px;
+    font-size:14px;font-weight:800;color:var(--ink-3);letter-spacing:-.2px;
+    margin:0 0 12px 4px;
+  }
+  .section-title span{font-weight:600;font-size:12.5px}
+
+  /* ---------- tool cards ---------- */
+  .cards{display:grid;gap:12px}
+  .tool{
+    display:block;background:var(--card);border-radius:var(--radius);
+    padding:20px 20px 18px;box-shadow:var(--shadow);
+    border:1px solid rgba(229,232,235,.9);
+    transition:transform .18s ease, box-shadow .18s ease;
+    position:relative;overflow:hidden;
+  }
+  .tool:active{transform:scale(.988)}
+  .tool .top{display:flex;align-items:center;gap:12px}
+  .badge{
+    flex:0 0 auto;width:46px;height:46px;border-radius:14px;
+    display:flex;align-items:center;justify-content:center;font-size:23px;
+  }
+  .badge.blue{background:var(--blue-soft)}
+  .badge.coral{background:var(--coral-soft)}
+  .badge.slate{background:var(--slate-soft)}
+  .tool h2{
+    font-size:17.5px;font-weight:800;letter-spacing:-.6px;line-height:1.35;
+    margin:0;
+  }
+  .tag{
+    display:inline-block;margin-top:5px;font-size:11.5px;font-weight:700;
+    letter-spacing:-.1px;color:var(--ink-3);
+  }
+  .tool p{
+    margin:12px 0 0;font-size:14px;color:var(--ink-2);letter-spacing:-.3px;
+  }
+  .go{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-top:14px;padding-top:13px;border-top:1px solid #F2F4F6;
+    font-size:14px;font-weight:800;letter-spacing:-.3px;
+  }
+  .go b{color:var(--blue)}
+  .tool.coral .go b{color:var(--coral)}
+  .tool.slate .go b{color:var(--slate)}
+  .arrow{
+    width:26px;height:26px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:13px;background:#F2F4F6;color:var(--ink-2);
+    transition:transform .18s ease;
+  }
+  .tool:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .tool:hover .arrow{transform:translateX(3px)}
+
+  /* ---------- channel cards ---------- */
+  .links{display:grid;gap:10px}
+  .linkcard{
+    display:flex;align-items:center;gap:13px;
+    background:var(--card);border-radius:16px;padding:15px 17px;
+    box-shadow:var(--shadow);border:1px solid rgba(229,232,235,.9);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .linkcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .linkcard .badge{width:40px;height:40px;border-radius:12px;font-size:20px}
+  .linkcard .txt{min-width:0;flex:1}
+  .linkcard strong{display:block;font-size:15px;font-weight:800;letter-spacing:-.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .linkcard small{display:block;font-size:12.5px;color:var(--ink-3);letter-spacing:-.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .linkcard .arrow{background:#F2F4F6}
+
+  /* ---------- footer ---------- */
+  footer{
+    margin-top:36px;padding-top:22px;border-top:1px solid var(--line);
+    font-size:12.5px;color:var(--ink-3);line-height:1.7;letter-spacing:-.2px;
+  }
+  footer b{color:var(--ink-2);font-weight:700}
+
+  @media (min-width:620px){
+    .wrap{padding:0 28px 72px}
+    .hero{padding:76px 0 34px}
+    .hero h1{font-size:40px;letter-spacing:-1.6px}
+    .hero p{font-size:16.5px}
+    .cards{grid-template-columns:1fr 1fr;gap:14px}
+    .tool.wide{grid-column:1 / -1}
+    .tool{padding:24px 22px 20px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="eyebrow">🧰 무료 · 가입 없이 바로</span>
+    <h1>필요할 때 <em>딱 1분</em>만<br>쓰고 닫는 도구들</h1>
+    <p>휴대폰에서 바로 열리고, 결과는 카톡으로 공유할 수 있어요.<br>입력한 내용은 서버로 가지 않고 브라우저 안에서만 처리됩니다.</p>
+  </header>
+
+  <section class="section">
+    <h2 class="section-title">도구 <span>3개</span></h2>
+    <div class="cards">
+
+      <a class="tool blue wide" href="./yearend-money-check/">
+        <div class="top">
+          <div class="badge blue">💸</div>
+          <div>
+            <h2>12월 연말정산·놓친 돈<br>30초 계산기</h2>
+            <span class="tag">5문항 · 30초 · 2026년 12월 기준</span>
+          </div>
+        </div>
+        <p>건강검진·스케일링, 월세 세액공제, 카드 소득공제, 고향사랑기부, 에너지캐시백 — 놓치면 그냥 0원인 돈을 5개 질문으로 계산해 드려요. 공식 신청 링크까지 같이.</p>
+        <div class="go"><b>내가 챙길 돈 계산하기</b><span class="arrow">→</span></div>
+      </a>
+
+      <a class="tool coral" href="./love-type-test/">
+        <div class="top">
+          <div class="badge coral">💘</div>
+          <div>
+            <h2>연말 썸·연애<br>타입 테스트</h2>
+            <span class="tag">8문항 · 1분 · 결과 6유형</span>
+          </div>
+        </div>
+        <p>크리스마스 톡·약속·선물로 알아보는 내 연애 유형. 찰떡 궁합과 조심할 유형까지, 친구한테 던지기 좋은 결과 카드.</p>
+        <div class="go"><b>테스트 시작하기</b><span class="arrow">→</span></div>
+      </a>
+
+      <a class="tool slate" href="./receipt-a4-organizer/">
+        <div class="top">
+          <div class="badge slate">🧾</div>
+          <div>
+            <h2>영수증<br>A4 자동 정리</h2>
+            <span class="tag">사진 여러 장 → A4 한 장</span>
+          </div>
+        </div>
+        <p>영수증 사진을 올리면 A4에 자동 배치하고 금액을 합산해요. 회전·흑백 보정, A4 인쇄/PDF, PNG 저장까지. 사진은 서버로 전송되지 않아요.</p>
+        <div class="go"><b>정리 시작하기</b><span class="arrow">→</span></div>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">만든 곳</h2>
+    <div class="links">
+
+      <a class="linkcard" href="https://www.youtube.com/@1min_salimnote" target="_blank" rel="noopener">
+        <div class="badge" style="background:#FFEBEB">▶</div>
+        <div class="txt">
+          <strong>돈버는 1분꿀팁</strong>
+          <small>1분 안에 돈 아끼는 꿀팁 · 유튜브 채널</small>
+        </div>
+        <span class="arrow">↗</span>
+      </a>
+
+      <a class="linkcard" href="https://marpple.shop/kr/cozybeargoods" target="_blank" rel="noopener">
+        <div class="badge" style="background:#FFF4E5">🐻</div>
+        <div class="txt">
+          <strong>코지베어굿즈</strong>
+          <small>코지 윈터 베어 디지털 스티커 · 마플샵</small>
+        </div>
+        <span class="arrow">↗</span>
+      </a>
+
+    </div>
+  </section>
+
+  <footer>
+    <b>쓰는 방법</b> — 위 도구를 누르면 바로 열려요. 즐겨찾기나 카톡 '나에게 보내기'로 저장해 두면 필요할 때 1분 만에 꺼내 쓸 수 있어요.<br>
+    <b>개인정보</b> — 모든 계산과 이미지 처리는 이용자의 브라우저 안에서만 이루어지며, 입력값과 사진은 어디에도 저장·전송되지 않습니다.<br>
+    © 2026 돈버는 1분꿀팁
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>영수증 A4 정리 — 사진 한 번에 A4 한 장으로</title>
+<meta name="description" content="영수증 사진을 올리면 A4 한 장에 자동 배치하고 금액을 합산해 드립니다. 설치 없이 브라우저에서만 처리되고, 인쇄·PDF·이미지로 바로 저장하세요.">
+<meta name="theme-color" content="#eef1f6">
+<!--
+  영수증 A4 정리 (receipt-a4-organizer)
+  · 단일 정적 HTML 파일: 외부 라이브러리/유료 API 없이 동작합니다. GitHub Pages, Netlify 등에 그대로 올리면 배포 끝.
+  · 업로드한 사진은 서버로 전송되지 않습니다. 모든 처리는 이 브라우저 안(FileReader/blob URL + canvas)에서만 이루어집니다.
+  · 광고(Google AdSense) 슬롯은 .ad-slot 자리를 미리 비워 두었습니다. 주석의 안내대로 <ins> 코드를 넣으면 그 자리에 광고가 표시되고,
+    비어 있으면 아무것도 보이지 않으며 인쇄물에도 나오지 않습니다.
+-->
+<style>
+  :root{
+    --ink:#161c28;
+    --ink-soft:#5a6475;
+    --ink-mute:#8b95a6;
+    --line:#e2e7ef;
+    --line-2:#eef1f6;
+    --bg:#eef1f6;
+    --card:#ffffff;
+    --accent:#2f6bff;
+    --accent-deep:#1f4fd8;
+    --accent-soft:#eaf0ff;
+    --danger:#e0483d;
+    --ok:#12855b;
+    --s:0.75;                     /* A4 미리보기 축소 비율 (JS가 계산) */
+    --ui:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    font-family:var(--ui);color:var(--ink);background:var(--bg);
+    line-height:1.5;letter-spacing:-.01em;overflow-x:hidden;
+    min-height:100dvh;
+  }
+  button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;}
+  input{font-family:inherit;font-size:inherit;color:inherit;}
+  h1,h2,h3{margin:0;}
+
+  /* ───── 상단 바 ───── */
+  .topbar{
+    position:sticky;top:0;z-index:30;
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    padding:10px 16px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;white-space:nowrap;}
+  .brand .ico{font-size:18px;line-height:1;}
+  .brand small{font-weight:600;color:var(--ink-mute);font-size:11.5px;letter-spacing:0;}
+  .topbar .spacer{flex:1;}
+  .sumline{
+    display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;
+    background:var(--accent-soft);color:var(--accent-deep);font-weight:700;font-size:13px;white-space:nowrap;
+  }
+  .sumline .sep{color:#9db4f0;font-weight:600;}
+  .sumline b{font-variant-numeric:tabular-nums;}
+  .top-actions{display:flex;gap:8px;align-items:center;}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:6px;
+    border:0;border-radius:10px;padding:10px 16px;font-weight:700;font-size:13.5px;
+    background:var(--accent);color:#fff;transition:transform .06s,filter .15s;white-space:nowrap;
+    box-shadow:0 2px 8px rgba(47,107,255,.26);
+  }
+  .btn:hover{filter:brightness(1.04);}
+  .btn:active{transform:translateY(1px);}
+  .btn.alt{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none;}
+  .btn.alt:hover{border-color:#c7d2e4;background:#fbfcff;}
+  .btn.ghost{background:#f2f5fa;color:var(--ink);box-shadow:none;border:1px solid transparent;}
+  .btn.ghost:hover{background:#e9eef7;}
+  .btn[disabled]{opacity:.45;cursor:not-allowed;}
+
+  /* ───── 본문 2단 ───── */
+  .app{display:grid;grid-template-columns:392px minmax(0,1fr);align-items:start;}
+  .panel{
+    background:var(--card);border-right:1px solid var(--line);
+    padding:14px 14px 28px;position:sticky;top:57px;
+    height:calc(100dvh - 57px);overflow-y:auto;overscroll-behavior:contain;
+  }
+  .ad-slot:empty{display:none;}
+  .preview-area{padding:22px 22px 60px;min-width:0;overflow-x:auto;}
+
+  .sec{margin-bottom:20px;}
+  .sec > h2{
+    display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;color:var(--ink-soft);
+    letter-spacing:.02em;margin-bottom:9px;
+  }
+  .sec > h2 .num{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:17px;height:17px;border-radius:50%;background:var(--accent-soft);color:var(--accent-deep);
+    font-size:10.5px;font-weight:800;
+  }
+  .sec > h2 small{margin-left:auto;font-weight:600;color:var(--ink-mute);font-size:11.5px;letter-spacing:0;}
+
+  /* 드롭 영역 */
+  .drop{
+    border:1.5px dashed #c3cfe2;border-radius:14px;background:#fbfcff;
+    padding:16px 14px;text-align:center;transition:.15s;cursor:pointer;
+  }
+  .drop:hover,.drop.over{border-color:var(--accent);background:var(--accent-soft);}
+  .drop .di{font-size:22px;line-height:1;}
+  .drop .dt{margin-top:6px;font-size:12.5px;color:var(--ink-soft);line-height:1.45;}
+  .drop .dt b{color:var(--ink);font-weight:700;}
+  .drop .db{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap;}
+  .mini-btn{
+    border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 11px;
+    font-size:12.5px;font-weight:700;color:var(--ink);
+  }
+  .mini-btn:hover{border-color:var(--accent);color:var(--accent-deep);}
+
+  /* 입력 필드 */
+  .field{display:block;margin-bottom:8px;}
+  .field > span{display:block;font-size:11.5px;font-weight:700;color:var(--ink-mute);margin-bottom:4px;}
+  .field input{
+    width:100%;border:1px solid var(--line);border-radius:9px;background:#fbfcfe;
+    padding:9px 11px;font-size:13.5px;outline:none;transition:.15s;
+  }
+  .field input:focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px rgba(47,107,255,.12);}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+
+  /* 배치 선택 */
+  .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#f2f5fa;padding:4px;border-radius:11px;}
+  .seg button{
+    border:0;background:transparent;border-radius:8px;padding:8px 4px;font-size:12px;font-weight:700;
+    color:var(--ink-soft);line-height:1.25;
+  }
+  .seg button small{display:block;font-size:10px;font-weight:600;color:var(--ink-mute);}
+  .seg button.on{background:#fff;color:var(--accent-deep);box-shadow:0 1px 4px rgba(20,30,50,.12);}
+  .seg button.on small{color:var(--accent);}
+  .opt-row{display:flex;align-items:center;gap:8px;margin-top:9px;flex-wrap:wrap;}
+  .chk{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--ink-soft);cursor:pointer;}
+  .chk input{width:16px;height:16px;accent-color:var(--accent);}
+  .opt-row .mini-btn{margin-left:auto;}
+
+  /* 영수증 카드 */
+  .list{display:flex;flex-direction:column;gap:8px;}
+  .rcard{
+    display:grid;grid-template-columns:44px 1fr auto;gap:9px;align-items:start;
+    border:1px solid var(--line);border-radius:11px;background:#fff;padding:8px;
+  }
+  .rcard .thumb-sm{
+    width:44px;height:56px;border-radius:7px;background:#f4f6fa;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .rcard .thumb-sm img{width:100%;height:100%;object-fit:contain;display:block;}
+  .rfields{display:flex;flex-direction:column;gap:5px;min-width:0;}
+  .rline{display:grid;grid-template-columns:1fr 104px;gap:5px;}
+  .rfields input{
+    width:100%;border:1px solid var(--line);border-radius:7px;background:#fbfcfe;
+    padding:6px 8px;font-size:12.5px;outline:none;min-width:0;
+  }
+  .rfields input:focus{border-color:var(--accent);background:#fff;}
+  .rfields input.amt{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;}
+  .rbtns{display:grid;grid-template-columns:repeat(2,26px);gap:4px;}
+  .rbtns button{
+    width:26px;height:26px;border:1px solid var(--line);background:#fff;border-radius:7px;
+    font-size:12px;line-height:1;color:var(--ink-soft);display:flex;align-items:center;justify-content:center;
+  }
+  .rbtns button:hover{border-color:var(--accent);color:var(--accent-deep);}
+  .rbtns button.on{background:var(--accent-soft);border-color:#bcd0ff;color:var(--accent-deep);}
+  .rbtns button.del{grid-column:1 / -1;width:100%;height:24px;font-size:11px;font-weight:700;letter-spacing:0;}
+  .rbtns button.del:hover{border-color:#f1b3ad;color:var(--danger);background:#fff5f4;}
+  .rno{
+    position:absolute;inset:0;pointer-events:none;
+  }
+  .empty-list{
+    border:1px dashed var(--line);border-radius:11px;padding:14px;text-align:center;
+    font-size:12.5px;color:var(--ink-mute);
+  }
+  .count-badge{
+    display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:#f2f5fa;
+    color:var(--ink-soft);font-size:11px;font-weight:700;
+  }
+
+  /* 광고 슬롯 (비어 있으면 보이지 않음) */
+  .ad-slot{max-width:760px;margin:0 auto 18px;}
+
+  /* 미리보기 상단 안내 */
+  .preview-note{
+    display:flex;align-items:center;gap:8px;justify-content:center;
+    font-size:12px;color:var(--ink-mute);margin-bottom:14px;text-align:center;flex-wrap:wrap;
+  }
+  .preview-note .dot{width:4px;height:4px;border-radius:50%;background:#c3cbd9;}
+  .zoom{display:inline-flex;gap:2px;background:#e7ecf5;padding:2px;border-radius:8px;margin-left:6px;}
+  .zoom button{
+    border:0;background:transparent;border-radius:6px;padding:4px 9px;font-size:11.5px;font-weight:700;color:var(--ink-soft);
+  }
+  .zoom button.on{background:#fff;color:var(--accent-deep);box-shadow:0 1px 3px rgba(20,30,50,.14);}
+
+  /* ───── A4 용지 ───── */
+  .sheet-frame{
+    width:calc(210mm * var(--s));height:calc(297mm * var(--s));
+    margin:0 auto 26px;position:relative;
+  }
+  .sheet{
+    position:absolute;top:0;left:0;
+    width:210mm;height:297mm;background:#fff;
+    transform:scale(var(--s));transform-origin:top left;
+    box-shadow:0 8px 30px rgba(18,28,48,.14);
+    padding:13mm 13mm 11mm;
+    display:flex;flex-direction:column;
+    font-family:var(--ui);color:#111820;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+
+  /* 문서 머리 */
+  .sheet-head{
+    display:flex;justify-content:space-between;align-items:flex-start;gap:6mm;
+    padding-bottom:3.4mm;border-bottom:.55mm solid #10161f;margin-bottom:4.6mm;
+  }
+  .head-title{min-width:0;flex:1;}
+  .doc-kicker{
+    font-size:6.6pt;font-weight:700;letter-spacing:.1em;color:#7b8595;text-transform:uppercase;
+  }
+  .doc-title{
+    margin-top:1.4mm;font-size:15.5pt;font-weight:800;letter-spacing:-.02em;line-height:1.2;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .head-meta{border-collapse:collapse;font-size:8pt;flex:0 0 auto;}
+  .head-meta th{
+    font-weight:700;color:#6b7585;text-align:right;padding:0 2.4mm 1.1mm 0;white-space:nowrap;vertical-align:bottom;
+  }
+  .head-meta td{
+    font-weight:700;text-align:left;padding:0 1mm .8mm 0;min-width:30mm;
+    border-bottom:.2mm solid #c9d1de;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52mm;
+  }
+
+  /* 격자 */
+  .grid{flex:1;display:grid;gap:3.6mm;min-height:0;}
+  .cell{
+    border:.2mm solid #d3d9e3;background:#fff;padding:1.8mm;
+    display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden;
+  }
+  .cell.blank{border-style:dashed;border-color:#e7ebf2;}
+  .thumb{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+  .thumb canvas,.thumb img{max-width:100%;max-height:100%;display:block;}
+  .cap{margin-top:1.6mm;flex:0 0 auto;}
+  .cap-row{display:flex;align-items:flex-end;justify-content:space-between;gap:2mm;}
+  .f{
+    display:block;border-bottom:.15mm dotted #b9c1cf;min-height:3.6mm;
+    font-size:7pt;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .f.date{flex:0 1 auto;color:#4d5768;font-variant-numeric:tabular-nums;}
+  .f.amt{flex:0 0 auto;text-align:right;font-weight:800;font-size:8.2pt;color:#0f1620;padding-left:2mm;}
+  .f.vendor{margin-top:1.2mm;font-size:7.6pt;font-weight:700;color:#0f1620;}
+
+  /* 문서 아래 */
+  .sheet-foot{
+    margin-top:3.4mm;padding-top:2.8mm;border-top:.55mm solid #10161f;
+    display:flex;align-items:flex-end;justify-content:space-between;gap:6mm;
+  }
+  .foot-left{min-width:0;}
+  .foot-count{font-size:8.6pt;font-weight:700;color:#39424f;}
+  .foot-count b{font-size:10pt;font-weight:800;color:#0f1620;}
+  .foot-note{font-size:6.4pt;color:#98a1af;margin-top:.8mm;}
+  .foot-right{text-align:right;flex:0 0 auto;}
+  .foot-page{font-size:6.8pt;color:#8b95a6;margin-bottom:.6mm;}
+  .foot-total{font-size:9pt;font-weight:700;color:#39424f;display:flex;align-items:baseline;gap:2mm;justify-content:flex-end;}
+  .foot-total b{font-size:14pt;font-weight:800;color:#0f1620;font-variant-numeric:tabular-nums;letter-spacing:-.01em;}
+
+  /* 빈 상태 */
+  .empty-state{
+    flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3mm;
+    border:1.2mm dashed #e2e7ef;color:#a8b1c0;font-size:9pt;text-align:center;padding:20mm;
+  }
+  .empty-state .ei{font-size:26pt;line-height:1;}
+  .empty-state b{color:#7c8698;font-size:10.5pt;}
+
+  /* 토스트 */
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);
+    background:#111820;color:#fff;padding:11px 18px;border-radius:12px;font-size:13px;font-weight:600;
+    box-shadow:0 10px 28px rgba(10,20,40,.3);opacity:0;pointer-events:none;transition:.22s;z-index:100;
+    max-width:88vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+
+  /* ───── 반응형 ───── */
+  @media (max-width:980px){
+    .app{grid-template-columns:1fr;}
+    .panel{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding-bottom:20px;}
+    .preview-area{padding:16px 10px 50px;}
+    .topbar{padding:8px 12px;gap:7px;}
+    .brand small{display:none;}
+    .top-actions{width:100%;gap:7px;}
+    .top-actions .btn{flex:1;justify-content:center;padding:10px 8px;font-size:13px;}
+  }
+  @media (max-width:560px){
+    .sumline{font-size:12px;padding:5px 10px;}
+    .brand{font-size:14px;}
+  }
+
+  /* ───── 인쇄 / PDF ───── */
+  @page{size:A4;margin:0;}
+  @media print{
+    html,body{background:#fff !important;}
+    .topbar,.panel,.preview-note,.ad-slot,.toast,.empty-state,.cell.blank,.placeholder-screen{display:none !important;}
+    .app{display:block;}
+    .preview-area{padding:0 !important;background:#fff !important;}
+    .sheet-frame{width:auto;height:auto;margin:0;position:static;}
+    .sheet{
+      position:static;transform:none !important;box-shadow:none !important;
+      width:210mm;height:296.9mm;margin:0;padding:13mm 13mm 11mm;
+      break-after:page;page-break-after:always;
+    }
+    .sheet-frame:last-child .sheet{break-after:auto;page-break-after:auto;}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand"><span class="ico">🧾</span>영수증 A4 정리 <small>사진 → A4 한 장</small></div>
+  <div class="spacer"></div>
+  <div class="sumline" id="sumline"><span>총 <b id="sum-count">0</b>건</span><span class="sep">·</span><span>합계 <b id="sum-amount">0원</b></span></div>
+  <div class="top-actions">
+    <button class="btn alt" id="btn-print" title="A4로 인쇄하거나 PDF로 저장 (Ctrl+P)">🖨 A4 인쇄 / PDF</button>
+    <button class="btn" id="btn-png" title="A4 그대로 PNG 이미지로 저장">⬇ A4 이미지 저장</button>
+  </div>
+</header>
+
+<main class="app">
+  <aside class="panel">
+
+    <section class="sec">
+      <h2><span class="num">1</span>영수증 올리기</h2>
+      <div class="drop" id="drop">
+        <div class="di">📷</div>
+        <div class="dt"><b>사진을 끌어다 놓거나 눌러서 선택</b><br>여러 장 한 번에 올릴 수 있어요</div>
+        <div class="db">
+          <button class="mini-btn" id="btn-pick" type="button">앨범에서 선택</button>
+          <button class="mini-btn" id="btn-cam" type="button">카메라로 촬영</button>
+        </div>
+      </div>
+      <input type="file" id="file-pick" accept="image/*" multiple hidden>
+      <input type="file" id="file-cam" accept="image/*" capture="environment" hidden>
+    </section>
+
+    <section class="sec">
+      <h2><span class="num">2</span>문서 정보</h2>
+      <label class="field"><span>제목</span>
+        <input id="doc-title" type="text" value="2026년 12월 경비 영수증" placeholder="예: 2026년 12월 경비 영수증">
+      </label>
+      <div class="field-row">
+        <label class="field"><span>제출자</span><input id="doc-submitter" type="text" placeholder="예: 이나경"></label>
+        <label class="field"><span>부서</span><input id="doc-dept" type="text" placeholder="예: 마케팅팀"></label>
+      </div>
+      <label class="field"><span>작성일</span><input id="doc-date" type="date"></label>
+    </section>
+
+    <section class="sec">
+      <h2><span class="num">3</span>배치<small id="layout-hint">자동</small></h2>
+      <div class="seg" id="layout-seg">
+        <button type="button" data-layout="auto" class="on">자동<small>알아서</small></button>
+        <button type="button" data-layout="2x2">2×2<small>4장</small></button>
+        <button type="button" data-layout="2x3">2×3<small>6장</small></button>
+        <button type="button" data-layout="3x3">3×3<small>9장</small></button>
+      </div>
+      <div class="opt-row">
+        <label class="chk"><input type="checkbox" id="all-bw">전체 흑백 선명화</label>
+        <button class="mini-btn" id="all-rot" type="button">전체 90° 회전</button>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2><span class="num">4</span>영수증 정보<small><span class="count-badge" id="cnt-badge">0장</span></small></h2>
+      <div class="list" id="list"></div>
+    </section>
+
+    <!-- [AdSense 슬롯 A] 사이드바 하단 광고 자리 — 비어 있으면 화면에 보이지 않습니다.
+         예) <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-0000000000000000" data-ad-slot="0000000000"
+                data-ad-format="auto" data-full-width-responsive="true"></ins>
+             <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    -->
+    <div class="ad-slot" id="ad-panel"></div>
+  </aside>
+
+  <section class="preview-area">
+    <!-- [AdSense 슬롯 B] 미리보기 위 광고 자리 (728×90 또는 반응형) -->
+    <div class="ad-slot" id="ad-top"></div>
+
+    <div class="preview-note">
+      <span>A4 미리보기</span><span class="dot"></span>
+      <span class="fit-label">인쇄하면 이 종이만 출력됩니다 (여백 없이 A4 꽉 맞춤)</span>
+      <div class="zoom" id="zoom">
+        <button type="button" data-zoom="fit" class="on">맞춤</button>
+        <button type="button" data-zoom="0.75">75%</button>
+        <button type="button" data-zoom="1">100%</button>
+      </div>
+    </div>
+
+    <div id="preview"></div>
+
+    <!-- [AdSense 슬롯 C] 미리보기 아래 광고 자리 -->
+    <div class="ad-slot" id="ad-bottom"></div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  const $  = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.prototype.slice.call((root || document).querySelectorAll(sel));
+
+  const PX_PER_MM = 96 / 25.4;      // CSS 96dpi 기준
+  const SHEET_W_MM = 210, SHEET_H_MM = 297;
+
+  const state = {
+    receipts: [],                   // {id,name,img,canvas,thumbSrc,rot,bw,date,vendor,amount}
+    layout: "auto",
+    zoom: "fit",                    // "fit" 또는 배율(0.75 / 1)
+    doc: { title: "2026년 12월 경비 영수증", submitter: "", dept: "", date: todayStr() }
+  };
+  let uid = 0;
+  let structureKey = "";
+
+  /* ───────────────────────── 유틸 ───────────────────────── */
+
+  function todayStr(){
+    const d = new Date();
+    const p = n => String(n).padStart(2, "0");
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+  }
+  function esc(s){
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function digits(v){ return String(v == null ? "" : v).replace(/[^0-9]/g, ""); }
+  function fmtNum(v){
+    const d = digits(v);
+    return d ? Number(d).toLocaleString("ko-KR") : "";
+  }
+  function fmtAmount(v){
+    const d = digits(v);
+    return d ? Number(d).toLocaleString("ko-KR") + "원" : "";
+  }
+  function totalAmount(){
+    return state.receipts.reduce((s, r) => s + (Number(digits(r.amount)) || 0), 0);
+  }
+  function toast(msg){
+    const t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => t.classList.remove("show"), 2400);
+  }
+
+  /* ───────────────────────── 배치 규칙 ───────────────────────── */
+
+  function layoutSpec(){
+    const n = state.receipts.length;
+    const k = state.layout;
+    if (k === "2x2") return { cols: 2, rows: 2 };
+    if (k === "2x3") return { cols: 2, rows: 3 };
+    if (k === "3x3") return { cols: 3, rows: 3 };
+    // 자동: 장수에 맞춰 고른다
+    if (n <= 1) return { cols: 1, rows: 1 };
+    if (n === 2) return { cols: 2, rows: 1 };
+    if (n <= 4) return { cols: 2, rows: 2 };
+    if (n <= 6) return { cols: 2, rows: 3 };
+    return { cols: 3, rows: 3 };
+  }
+  function paginate(){
+    const { cols, rows } = layoutSpec();
+    const cap = cols * rows;
+    const n = state.receipts.length;
+    const pages = Math.max(1, Math.ceil(n / cap));
+    const out = [];
+    for (let p = 0; p < pages; p++) out.push(state.receipts.slice(p * cap, p * cap + cap));
+    return { pages: out, cols, rows, cap };
+  }
+
+  /* ───────────────────────── 이미지 → 캔버스(회전·흑백 반영) ───────────────────────── */
+
+  const MAX_EDGE = 1600;
+  let filterSupported = null;
+  function ctxFilterOk(){
+    if (filterSupported !== null) return filterSupported;
+    try {
+      const c = document.createElement("canvas").getContext("2d");
+      c.filter = "grayscale(1)";
+      filterSupported = (c.filter && c.filter !== "none");
+    } catch (e) { filterSupported = false; }
+    return filterSupported;
+  }
+
+  function grayscaleFallback(canvas, contrast, brightness){
+    const ctx = canvas.getContext("2d");
+    const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const d = img.data;
+    const f = contrast == null ? 1.32 : contrast;
+    const b = brightness == null ? 8 : brightness;
+    for (let i = 0; i < d.length; i += 4){
+      let y = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+      y = (y - 128) * f + 128 + b;
+      d[i] = d[i + 1] = d[i + 2] = y < 0 ? 0 : y > 255 ? 255 : y;
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+
+  function renderReceipt(r){
+    const img = r.img;
+    const sw = img.naturalWidth || img.width;
+    const sh = img.naturalHeight || img.height;
+    if (!sw || !sh) return;
+    const turned = (r.rot % 180) !== 0;
+    const outW = turned ? sh : sw;
+    const outH = turned ? sw : sh;
+    const k = Math.min(1, MAX_EDGE / Math.max(outW, outH));
+
+    const c = document.createElement("canvas");
+    c.width = Math.max(1, Math.round(outW * k));
+    c.height = Math.max(1, Math.round(outH * k));
+    const ctx = c.getContext("2d");
+    ctx.save();
+    ctx.translate(c.width / 2, c.height / 2);
+    const useFilter = r.bw && ctxFilterOk();
+    if (useFilter) ctx.filter = "grayscale(1) contrast(1.32) brightness(1.05)";
+    ctx.rotate((r.rot || 0) * Math.PI / 180);
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(img, -(sw * k) / 2, -(sh * k) / 2, sw * k, sh * k);
+    ctx.restore();
+    if (r.bw && !useFilter) grayscaleFallback(c);
+
+    r.canvas = c;
+    // 목록 썸네일
+    const t = document.createElement("canvas");
+    const tk = 120 / Math.max(c.width, c.height);
+    t.width = Math.max(1, Math.round(c.width * tk));
+    t.height = Math.max(1, Math.round(c.height * tk));
+    t.getContext("2d").drawImage(c, 0, 0, t.width, t.height);
+    r.thumbSrc = t.toDataURL("image/jpeg", 0.78);
+  }
+
+  function loadImage(url){
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => reject(new Error("decode"));
+      img.src = url;
+    });
+  }
+
+  /* ───────────────────────── 파일 추가 ───────────────────────── */
+
+  async function addFiles(fileList){
+    const files = Array.prototype.slice.call(fileList || []).filter(f =>
+      (f.type && f.type.indexOf("image/") === 0) || /\.(jpe?g|png|webp|gif|bmp|avif|heic|heif)$/i.test(f.name || "")
+    );
+    if (!files.length){ toast("이미지 파일만 올릴 수 있어요."); return; }
+
+    for (const f of files){
+      const url = URL.createObjectURL(f);
+      try {
+        const img = await loadImage(url);
+        const r = {
+          id: "r" + (++uid), name: f.name || "receipt",
+          img: img, canvas: null, thumbSrc: "",
+          rot: 0, bw: $("#all-bw").checked,
+          date: "", vendor: "", amount: ""
+        };
+        renderReceipt(r);
+        state.receipts.push(r);
+      } catch (e) {
+        toast((f.name || "사진") + " — 브라우저에서 열 수 없는 형식이에요. (iPhone HEIC는 사진 앱에서 JPG로 변환 후 올려주세요)");
+      } finally {
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      }
+    }
+    rebuildList();
+    renderSheet(true);
+    fitPreview();
+    updateTotals();
+  }
+
+  /* ───────────────────────── 문서(A4) 그리기 ───────────────────────── */
+
+  function headHTML(){
+    const d = state.doc;
+    const title = d.title && d.title.trim() ? d.title.trim() : "영수증 첨부";
+    return '' +
+      '<div class="sheet-head">' +
+        '<div class="head-title">' +
+          '<div class="doc-kicker">지출 증빙 · 영수증 첨부</div>' +
+          '<div class="doc-title">' + esc(title) + '</div>' +
+        '</div>' +
+        '<table class="head-meta">' +
+          '<tr><th>제출자</th><td>' + (esc(d.submitter) || "&nbsp;") + '</td></tr>' +
+          '<tr><th>부서</th><td>' + (esc(d.dept) || "&nbsp;") + '</td></tr>' +
+          '<tr><th>작성일</th><td>' + (esc(d.date) || "&nbsp;") + '</td></tr>' +
+        '</table>' +
+      '</div>';
+  }
+
+  function cellHTML(r, idx){
+    const cap = r
+      ? '<div class="cell" data-rid="' + r.id + '">' +
+          '<div class="thumb" data-slot="' + idx + '"></div>' +
+          '<div class="cap">' +
+            '<div class="cap-row">' +
+              '<span class="f date">' + esc(r.date) + '</span>' +
+              '<span class="f amt">' + esc(fmtAmount(r.amount)) + '</span>' +
+            '</div>' +
+            '<span class="f vendor">' + esc(r.vendor) + '</span>' +
+          '</div>' +
+        '</div>'
+      : '<div class="cell blank placeholder-screen"></div>';
+    return cap;
+  }
+
+  function footHTML(pageNo, pageCount){
+    const n = state.receipts.length;
+    const sum = totalAmount();
+    return '' +
+      '<div class="sheet-foot">' +
+        '<div class="foot-left">' +
+          '<div class="foot-count">총 <b>' + n + '</b>건</div>' +
+          '<div class="foot-note">첨부한 영수증 ' + n + '장의 합계입니다.</div>' +
+        '</div>' +
+        '<div class="foot-right">' +
+          (pageCount > 1 ? '<div class="foot-page">' + pageNo + ' / ' + pageCount + '</div>' : '') +
+          '<div class="foot-total">합계 <b>' + (sum ? fmtNum(sum) + "원" : "0원") + '</b></div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function emptySheetHTML(){
+    return '' +
+      '<div class="sheet-head">' +
+        '<div class="head-title">' +
+          '<div class="doc-kicker">지출 증빙 · 영수증 첨부</div>' +
+          '<div class="doc-title">' + esc(state.doc.title || "영수증 첨부") + '</div>' +
+        '</div>' +
+        '<table class="head-meta">' +
+          '<tr><th>제출자</th><td>' + (esc(state.doc.submitter) || "&nbsp;") + '</td></tr>' +
+          '<tr><th>부서</th><td>' + (esc(state.doc.dept) || "&nbsp;") + '</td></tr>' +
+          '<tr><th>작성일</th><td>' + (esc(state.doc.date) || "&nbsp;") + '</td></tr>' +
+        '</table>' +
+      '</div>' +
+      '<div class="empty-state">' +
+        '<div class="ei">🧾</div>' +
+        '<b>영수증 사진을 올려 주세요</b>' +
+        '<div>4장이면 2×2, 6장이면 2×3으로 알아서 맞춰 배치합니다.<br>금액을 적으면 아래에 합계가 자동으로 계산됩니다.</div>' +
+      '</div>';
+  }
+
+  function structureSignature(){
+    const pg = paginate();
+    return state.layout + "|" + state.receipts.length + "|" + pg.cols + "x" + pg.rows +
+      "|" + state.receipts.map(r => r.id + ":" + r.rot + ":" + (r.bw ? 1 : 0)).join(",");
+  }
+
+  function renderSheet(force){
+    const sig = structureSignature();
+    if (!force && sig === structureKey){ updateSheetText(); return; }
+
+    const preview = $("#preview");
+    preview.innerHTML = "";
+    state.receipts.forEach(r => { r._refs = null; });
+
+    if (!state.receipts.length){
+      const frame = document.createElement("div");
+      frame.className = "sheet-frame";
+      frame.innerHTML = '<div class="sheet">' + emptySheetHTML() + '</div>';
+      preview.appendChild(frame);
+      structureKey = sig;
+      return;
+    }
+
+    const pg = paginate();
+    pg.pages.forEach((items, p) => {
+      const frame = document.createElement("div");
+      frame.className = "sheet-frame";
+      const sheet = document.createElement("div");
+      sheet.className = "sheet";
+
+      let cells = "";
+      for (let i = 0; i < pg.cap; i++) cells += cellHTML(items[i] || null, i);
+
+      sheet.innerHTML =
+        headHTML() +
+        '<div class="grid" style="grid-template-columns:repeat(' + pg.cols + ',minmax(0,1fr));' +
+          'grid-template-rows:repeat(' + pg.rows + ',minmax(0,1fr))">' + cells + '</div>' +
+        footHTML(p + 1, pg.pages.length);
+
+      // 캔버스를 각 칸에 붙이고, 글자 갱신용 참조를 잡아 둔다
+      $$(".cell[data-rid]", sheet).forEach(cell => {
+        const r = state.receipts.find(x => x.id === cell.dataset.rid);
+        if (!r) return;
+        const thumb = $(".thumb", cell);
+        if (r.canvas) thumb.appendChild(r.canvas);
+        r._refs = {
+          date: $(".f.date", cell),
+          amt: $(".f.amt", cell),
+          vendor: $(".f.vendor", cell)
+        };
+      });
+
+      frame.appendChild(sheet);
+      preview.appendChild(frame);
+    });
+
+    structureKey = sig;
+    updateSheetText();
+  }
+
+  function updateSheetText(){
+    // 머리글
+    $$(".sheet").forEach(sheet => {
+      const t = $(".doc-title", sheet);
+      if (t) t.textContent = (state.doc.title && state.doc.title.trim()) || "영수증 첨부";
+      const tds = $$(".head-meta td", sheet);
+      if (tds.length === 3){
+        setCellText(tds[0], state.doc.submitter);
+        setCellText(tds[1], state.doc.dept);
+        setCellText(tds[2], state.doc.date);
+      }
+      // 발행처의 합계
+      const n = state.receipts.length;
+      const sum = totalAmount();
+      const fc = $(".foot-count b", sheet);
+      if (fc) fc.textContent = String(n);
+      const fn = $(".foot-note", sheet);
+      if (fn) fn.textContent = "첨부한 영수증 " + n + "장의 합계입니다.";
+      const ft = $(".foot-total b", sheet);
+      if (ft) ft.textContent = sum ? fmtNum(sum) + "원" : "0원";
+    });
+    // 각 영수증 칸
+    state.receipts.forEach(r => {
+      if (!r._refs) return;
+      setCellText(r._refs.date, r.date);
+      setCellText(r._refs.vendor, r.vendor);
+      setCellText(r._refs.amt, fmtAmount(r.amount));
+    });
+  }
+
+  function setCellText(el, v){
+    const s = (v == null ? "" : String(v)).trim();
+    el.textContent = s ? s : "\u00a0";
+  }
+
+  /* 미리보기 축소 비율 */
+  function fitPreview(){
+    const area = $(".preview-area");
+    if (!area) return;
+    const pad = window.innerWidth <= 980 ? 20 : 44;
+    const avail = Math.max(120, area.clientWidth - pad);
+    const sheetPx = SHEET_W_MM * PX_PER_MM;      // 793.7
+    let s = state.zoom === "fit" ? Math.min(1, avail / sheetPx) : state.zoom;
+    if (!isFinite(s) || s <= 0) s = 0.5;
+    s = Math.max(0.18, s);
+    document.documentElement.style.setProperty("--s", s.toFixed(4));
+  }
+
+  /* ───────────────────────── 사이드바 목록 ───────────────────────── */
+
+  function rebuildList(){
+    const list = $("#list");
+    list.innerHTML = "";
+    if (!state.receipts.length){
+      list.innerHTML = '<div class="empty-list">아직 올린 영수증이 없어요.<br>사진을 올리면 여기에서 날짜·사용처·금액을 적을 수 있어요.</div>';
+      $("#cnt-badge").textContent = "0장";
+      return;
+    }
+    const frag = document.createDocumentFragment();
+    state.receipts.forEach((r, i) => {
+      const card = document.createElement("div");
+      card.className = "rcard";
+      card.dataset.id = r.id;
+      card.innerHTML = '' +
+        '<div class="thumb-sm"><img alt="" src="' + r.thumbSrc + '"></div>' +
+        '<div class="rfields">' +
+          '<div class="rline">' +
+            '<input class="date" type="text" inputmode="numeric" placeholder="날짜 2026-12-03" value="' + esc(r.date) + '">' +
+            '<input class="amt" type="text" inputmode="numeric" placeholder="금액" value="' + esc(fmtNum(r.amount)) + '">' +
+          '</div>' +
+          '<input class="vendor" type="text" placeholder="사용처 (예: 스타벅스 강남점)" value="' + esc(r.vendor) + '">' +
+        '</div>' +
+        '<div class="rbtns">' +
+          '<button type="button" data-act="rot" title="90° 회전">⟳</button>' +
+          '<button type="button" data-act="bw" title="흑백 선명화" class="' + (r.bw ? "on" : "") + '">◐</button>' +
+          '<button type="button" data-act="up" title="앞으로">↑</button>' +
+          '<button type="button" data-act="down" title="뒤로">↓</button>' +
+          '<button type="button" data-act="del" class="del" title="삭제" style="grid-column:1 / -1;width:100%">삭제</button>' +
+        '</div>';
+      frag.appendChild(card);
+    });
+    list.appendChild(frag);
+    $("#cnt-badge").textContent = state.receipts.length + "장";
+
+    // 입력 이벤트
+    $$(".rcard", list).forEach(card => {
+      const r = state.receipts.find(x => x.id === card.dataset.id);
+      if (!r) return;
+      const dateEl = $(".date", card), amtEl = $(".amt", card), venEl = $(".vendor", card);
+
+      dateEl.addEventListener("input", () => {
+        r.date = dateEl.value;
+        renderSheet();
+      });
+      dateEl.addEventListener("blur", () => {
+        const norm = normalizeDate(dateEl.value);
+        if (norm !== dateEl.value){ dateEl.value = norm; }
+        r.date = norm;
+        renderSheet();
+      });
+      amtEl.addEventListener("input", () => {
+        const d = digits(amtEl.value);
+        r.amount = d;
+        const f = d ? Number(d).toLocaleString("ko-KR") : "";
+        if (amtEl.value !== f) amtEl.value = f;
+        updateTotals();
+        renderSheet();
+      });
+      venEl.addEventListener("input", () => {
+        r.vendor = venEl.value;
+        renderSheet();
+      });
+
+      $$("button", card).forEach(btn => {
+        btn.addEventListener("click", () => {
+          const act = btn.dataset.act;
+          const idx = state.receipts.indexOf(r);
+          if (act === "rot"){
+            r.rot = (r.rot + 90) % 360;
+            renderReceipt(r);
+            renderSheet(true); fitPreview();
+          } else if (act === "bw"){
+            r.bw = !r.bw;
+            btn.classList.toggle("on", r.bw);
+            renderReceipt(r);
+            renderSheet(true); fitPreview();
+          } else if (act === "up" && idx > 0){
+            state.receipts.splice(idx, 1);
+            state.receipts.splice(idx - 1, 0, r);
+            rebuildList(); renderSheet(true); fitPreview();
+          } else if (act === "down" && idx < state.receipts.length - 1){
+            state.receipts.splice(idx, 1);
+            state.receipts.splice(idx + 1, 0, r);
+            rebuildList(); renderSheet(true); fitPreview();
+          } else if (act === "del"){
+            state.receipts.splice(idx, 1);
+            rebuildList(); renderSheet(true); fitPreview(); updateTotals();
+          }
+        });
+      });
+    });
+  }
+
+  function normalizeDate(v){
+    let s = String(v || "").trim().replace(/[./]/g, "-").replace(/\s+/g, "");
+    const d = s.replace(/[^0-9]/g, "");
+    if (s.indexOf("-") === -1 && d.length === 8) return d.slice(0, 4) + "-" + d.slice(4, 6) + "-" + d.slice(6, 8);
+    const m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+    if (m) return m[1] + "-" + String(m[2]).padStart(2, "0") + "-" + String(m[3]).padStart(2, "0");
+    return v;
+  }
+
+  function updateTotals(){
+    const n = state.receipts.length;
+    const sum = totalAmount();
+    $("#sum-count").textContent = String(n);
+    $("#sum-amount").textContent = sum ? fmtNum(sum) + "원" : "0원";
+    $("#cnt-badge").textContent = n + "장";
+    const pg = paginate();
+    const hint = $("#layout-hint");
+    if (state.layout === "auto"){
+      hint.textContent = n ? (pg.cols + "×" + pg.rows + " 자동") : "자동";
+    } else {
+      hint.textContent = pg.pages.length > 1 ? (pg.pages.length + "장으로 인쇄") : (pg.cols * pg.rows) + "장까지";
+    }
+  }
+
+  /* ───────────────────────── 인쇄 / PDF ───────────────────────── */
+
+  function doPrint(){
+    if (!state.receipts.length){ toast("영수증을 먼저 올려 주세요."); return; }
+    // 인쇄 직전에 미리보기 배율과 무관하게 A4 그대로 출력된다(@media print)
+    window.print();
+  }
+
+  /* ───────────────────────── A4 PNG 저장 ───────────────────────── */
+
+  function canvasFont(cs, px){
+    const fam = cs.fontFamily || "sans-serif";
+    const style = cs.fontStyle || "normal";
+    const weight = cs.fontWeight || "400";
+    return style + " " + weight + " " + px + "px " + fam;
+  }
+
+  function drawSheet(sheet){
+    const DPI = 300;
+    const outW = Math.round(SHEET_W_MM / 25.4 * DPI);
+    const outH = Math.round(SHEET_H_MM / 25.4 * DPI);
+
+    const sr = sheet.getBoundingClientRect();
+    const layoutW = sheet.offsetWidth || sr.width;
+    const k = outW / sr.width;       // 화면 px → 캔버스 px
+    const lk = outW / layoutW;       // 레이아웃 px → 캔버스 px (글자 크기용)
+
+    const cv = document.createElement("canvas");
+    cv.width = outW; cv.height = outH;
+    const ctx = cv.getContext("2d");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, outW, outH);
+
+    const box = el => {
+      const r = el.getBoundingClientRect();
+      return { x: (r.left - sr.left) * k, y: (r.top - sr.top) * k, w: r.width * k, h: r.height * k };
+    };
+    const visible = el => {
+      if (el.closest && el.closest(".placeholder-screen, .no-export")) return false;
+      const cs = getComputedStyle(el);
+      if (cs.display === "none" || cs.visibility === "hidden" || parseFloat(cs.opacity) === 0) return false;
+      const r = el.getBoundingClientRect();
+      return r.width > 0.4 && r.height > 0.4;
+    };
+
+    const all = [sheet].concat($$("*", sheet)).filter(visible);
+
+    // 1) 배경
+    all.forEach(el => {
+      const cs = getComputedStyle(el);
+      const bg = cs.backgroundColor;
+      if (!bg || bg === "transparent" || bg === "rgba(0, 0, 0, 0)") return;
+      const b = box(el);
+      ctx.fillStyle = bg;
+      ctx.fillRect(b.x, b.y, b.w, b.h);
+    });
+
+    // 2) 이미지
+    all.forEach(el => {
+      if (el.tagName !== "CANVAS" && el.tagName !== "IMG") return;
+      const b = box(el);
+      try { ctx.drawImage(el, b.x, b.y, b.w, b.h); } catch (e) {}
+    });
+
+    // 3) 테두리
+    all.forEach(el => {
+      const cs = getComputedStyle(el);
+      const b = box(el);
+      ["Top", "Right", "Bottom", "Left"].forEach(side => {
+        const w = parseFloat(cs["border" + side + "Width"]) || 0;
+        if (!w) return;
+        const style = cs["border" + side + "Style"];
+        if (style === "none" || style === "hidden") return;
+        ctx.strokeStyle = cs["border" + side + "Color"];
+        ctx.lineWidth = Math.max(1, w * lk);
+        if (style === "dotted") ctx.setLineDash([Math.max(1, w * lk), Math.max(1.6, w * lk * 1.6)]);
+        else if (style === "dashed") ctx.setLineDash([Math.max(2, w * lk * 2.4), Math.max(2, w * lk * 1.6)]);
+        else ctx.setLineDash([]);
+        ctx.beginPath();
+        if (side === "Top"){ ctx.moveTo(b.x, b.y); ctx.lineTo(b.x + b.w, b.y); }
+        if (side === "Right"){ ctx.moveTo(b.x + b.w, b.y); ctx.lineTo(b.x + b.w, b.y + b.h); }
+        if (side === "Bottom"){ ctx.moveTo(b.x, b.y + b.h); ctx.lineTo(b.x + b.w, b.y + b.h); }
+        if (side === "Left"){ ctx.moveTo(b.x, b.y); ctx.lineTo(b.x, b.y + b.h); }
+        ctx.stroke();
+      });
+    });
+    ctx.setLineDash([]);
+
+    // 4) 글자 — 텍스트 노드마다 실제 자리를 재서(Range) 그대로 그린다
+    const walker = document.createTreeWalker(sheet, NodeFilter.SHOW_TEXT, null);
+    let node;
+    ctx.textBaseline = "middle";
+    while ((node = walker.nextNode())){
+      const raw = node.nodeValue;
+      if (!raw || !raw.trim()) continue;
+      const p = node.parentElement;
+      if (!p) continue;
+      const tag = p.tagName;
+      if (tag === "SCRIPT" || tag === "STYLE" || tag === "NOSCRIPT") continue;
+      if (p.closest(".placeholder-screen, .no-export")) continue;
+      const cs = getComputedStyle(p);
+      if (cs.display === "none" || cs.visibility === "hidden") continue;
+      const size = parseFloat(cs.fontSize) * lk;
+      if (!size) continue;
+      const txt = raw.replace(/\u00a0/g, " ").replace(/^\s+|\s+$/g, "");
+      if (!txt) continue;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const rects = Array.prototype.slice.call(range.getClientRects())
+        .filter(r => r.width > 0.4 && r.height > 0.4);
+      if (!rects.length) continue;
+      const r0 = rects[0];
+      const pr = p.getBoundingClientRect();
+      const left = Math.max(r0.left, pr.left), right = Math.min(r0.right, pr.right);
+      const top = Math.max(r0.top, pr.top), bottom = Math.min(r0.bottom, pr.bottom);
+      if (right - left < 0.5) continue;
+      const b = { x: (left - sr.left) * k, y: (top - sr.top) * k, w: (right - left) * k, h: (bottom - top) * k };
+      ctx.font = canvasFont(cs, size);
+      ctx.fillStyle = cs.color;
+      ctx.textAlign = "left";
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(b.x - 0.5, b.y - 1, b.w + 1, b.h + 2);
+      ctx.clip();
+      ctx.fillText(txt, b.x, b.y + b.h / 2);
+      ctx.restore();
+    }
+
+    return cv;
+  }
+
+  function downloadCanvas(cv, filename){
+    return new Promise(resolve => {
+      cv.toBlob(blob => {
+        if (!blob){ resolve(false); return; }
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 6000);
+        resolve(true);
+      }, "image/png");
+    });
+  }
+
+  async function exportPNG(){
+    if (!state.receipts.length){ toast("영수증을 먼저 올려 주세요."); return; }
+    const btn = $("#btn-png");
+    const label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "저장 중…";
+    try {
+      const sheets = $$(".sheet");
+      const base = "영수증-A4-" + (state.doc.date || todayStr());
+      for (let i = 0; i < sheets.length; i++){
+        const cv = drawSheet(sheets[i]);
+        const name = sheets.length > 1 ? base + "-" + (i + 1) + ".png" : base + ".png";
+        await downloadCanvas(cv, name);
+        if (i < sheets.length - 1) await new Promise(r => setTimeout(r, 700));
+      }
+      toast(sheets.length > 1 ? sheets.length + "장을 PNG로 저장했어요." : "A4 PNG로 저장했어요. (300dpi)");
+    } catch (e) {
+      toast("이미지 저장에 실패했어요. 인쇄 → PDF 저장을 사용해 주세요.");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = label;
+    }
+  }
+
+  /* ───────────────────────── 이벤트 연결 ───────────────────────── */
+
+  function bind(){
+    // 문서 정보
+    const bindDoc = (id, key, isDate) => {
+      const el = $(id);
+      if (!el) return;
+      el.value = state.doc[key] || "";
+      el.addEventListener("input", () => {
+        state.doc[key] = el.value;
+        renderSheet();
+      });
+      if (isDate){
+        el.addEventListener("change", () => {
+          state.doc[key] = el.value;
+          renderSheet();
+        });
+      }
+    };
+    bindDoc("#doc-title", "title");
+    bindDoc("#doc-submitter", "submitter");
+    bindDoc("#doc-dept", "dept");
+    bindDoc("#doc-date", "date", true);
+
+    // 업로드
+    const pick = $("#file-pick"), cam = $("#file-cam");
+    const openPick = () => pick.click();
+    $("#btn-pick").addEventListener("click", e => { e.stopPropagation(); openPick(); });
+    $("#btn-cam").addEventListener("click", e => { e.stopPropagation(); cam.click(); });
+    $("#drop").addEventListener("click", openPick);
+    pick.addEventListener("change", async e => { await addFiles(e.target.files); pick.value = ""; });
+    cam.addEventListener("change", async e => { await addFiles(e.target.files); cam.value = ""; });
+
+    const drop = $("#drop");
+    ["dragenter", "dragover"].forEach(ev => drop.addEventListener(ev, e => {
+      e.preventDefault(); e.stopPropagation(); drop.classList.add("over");
+    }));
+    ["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, e => {
+      e.preventDefault(); e.stopPropagation(); drop.classList.remove("over");
+    }));
+    drop.addEventListener("drop", e => {
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
+    });
+    // 창 전체로 끌어다 놓아도 받기
+    window.addEventListener("dragover", e => { e.preventDefault(); });
+    window.addEventListener("drop", e => {
+      if (e.target.closest && e.target.closest("#drop")) return;
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length){
+        e.preventDefault();
+        addFiles(e.dataTransfer.files);
+      }
+    });
+    // 붙여넣기(Ctrl+V)로도 추가
+    window.addEventListener("paste", e => {
+      if (!e.clipboardData) return;
+      const files = Array.prototype.slice.call(e.clipboardData.files || []);
+      if (files.length) addFiles(files);
+    });
+
+    // 배치
+    $$("#layout-seg button").forEach(b => {
+      b.addEventListener("click", () => {
+        state.layout = b.dataset.layout;
+        $$("#layout-seg button").forEach(x => x.classList.toggle("on", x === b));
+        renderSheet(true);
+        fitPreview();
+        updateTotals();
+      });
+    });
+
+    // 전체 옵션
+    $("#all-bw").addEventListener("change", e => {
+      const on = e.target.checked;
+      state.receipts.forEach(r => { r.bw = on; renderReceipt(r); });
+      rebuildList();
+      renderSheet(true);
+      fitPreview();
+    });
+    $("#all-rot").addEventListener("click", () => {
+      if (!state.receipts.length){ toast("영수증을 먼저 올려 주세요."); return; }
+      state.receipts.forEach(r => { r.rot = (r.rot + 90) % 360; renderReceipt(r); });
+      renderSheet(true);
+      fitPreview();
+    });
+
+    // 미리보기 배율
+    $$("#zoom button").forEach(b => {
+      b.addEventListener("click", () => {
+        state.zoom = b.dataset.zoom === "fit" ? "fit" : parseFloat(b.dataset.zoom);
+        $$("#zoom button").forEach(x => x.classList.toggle("on", x === b));
+        fitPreview();
+      });
+    });
+
+    // 출력
+    $("#btn-print").addEventListener("click", doPrint);
+    $("#btn-png").addEventListener("click", exportPNG);
+
+    // 크기 변화
+    let raf = null;
+    window.addEventListener("resize", () => {
+      if (raf) cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => { fitPreview(); });
+    });
+    window.addEventListener("orientationchange", () => setTimeout(fitPreview, 250));
+  }
+
+  /* ───────────────────────── 시작 ───────────────────────── */
+
+  function init(){
+    bind();
+    rebuildList();
+    renderSheet(true);
+    fitPreview();
+    updateTotals();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>연말 썸·연애 타입 테스트 | 1분이면 끝</title>
+<meta name="description" content="크리스마스 톡·약속·선물·고백으로 알아보는 나의 연말 연애 유형. 8문항 1분, 결과 6가지. 찰떡 궁합과 조심할 유형까지.">
+<meta property="og:title" content="🎄 연말 썸·연애 타입 테스트">
+<meta property="og:description" content="크리스마스 톡·약속·선물로 알아보는 내 연애 유형은? 8문항 1분이면 끝나요.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#fff6f2">
+<style>
+  :root{
+    --cream:#fff8f4;
+    --pink-50:#fff1f3;
+    --pink-100:#ffe3e8;
+    --pink-200:#ffd0d9;
+    --coral:#ff7d81;
+    --coral-deep:#f2606b;
+    --rose:#e0505f;
+    --ink:#3d2a30;
+    --ink-soft:#6a545b;
+    --ink-mute:#9b848b;
+    --line:#f6dfe3;
+    --card:#ffffff;
+    --shadow:0 10px 30px rgba(214,120,135,.14);
+    --shadow-sm:0 4px 14px rgba(214,120,135,.10);
+    --radius:24px;
+  }
+
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif;
+    color:var(--ink);
+    background:#fff2ee;
+    background-image:
+      radial-gradient(120% 70% at 15% 0%, #fff6ec 0%, rgba(255,246,236,0) 60%),
+      radial-gradient(110% 60% at 90% 8%, #ffe0e6 0%, rgba(255,224,230,0) 62%),
+      linear-gradient(180deg,#fff6f2 0%,#ffeef0 48%,#ffe6ec 100%);
+    background-attachment:fixed;
+    min-height:100vh;min-height:100dvh;
+    line-height:1.62;
+    letter-spacing:-.01em;
+    word-break:keep-all;
+    overflow-x:hidden;
+  }
+
+  /* ── 눈 내리는 장식 ─────────────────────────── */
+  .snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+  .snow i{
+    position:absolute;top:-8vh;display:block;border-radius:50%;
+    background:rgba(255,255,255,.9);box-shadow:0 0 6px rgba(255,255,255,.8);
+    animation:fall linear infinite;
+  }
+  @keyframes fall{
+    0%{transform:translate3d(0,-10vh,0) rotate(0deg);opacity:0;}
+    10%{opacity:.9;}
+    90%{opacity:.7;}
+    100%{transform:translate3d(18px,108vh,0) rotate(120deg);opacity:0;}
+  }
+
+  /* ── 화면 틀 ───────────────────────────────── */
+  #app{position:relative;z-index:1;width:100%;max-width:480px;margin:0 auto;padding:0 20px calc(28px + env(safe-area-inset-bottom));}
+  .screen{display:none;flex-direction:column;min-height:100vh;min-height:100dvh;padding-top:calc(26px + env(safe-area-inset-top));animation:fadeUp .42s cubic-bezier(.22,.8,.3,1) both;}
+  .screen.is-active{display:flex;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+
+  /* ── 시작 화면 ─────────────────────────────── */
+  .start-top{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;padding:8px 0 4px;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:6px;align-self:flex-start;
+    font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--coral-deep);
+    background:rgba(255,255,255,.78);border:1px solid rgba(255,209,216,.9);
+    padding:7px 13px;border-radius:999px;box-shadow:var(--shadow-sm);
+  }
+  h1{
+    font-size:clamp(30px,9.2vw,37px);line-height:1.28;letter-spacing:-.035em;
+    margin:20px 0 14px;font-weight:800;
+  }
+  h1 .accent{
+    background:linear-gradient(100deg,#ff8a7a 0%,#f2606b 55%,#e0505f 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .lead{font-size:15.5px;color:var(--ink-soft);margin:0 0 22px;font-weight:500;}
+  .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:26px;}
+  .meta span{
+    font-size:12.5px;font-weight:700;color:var(--ink-soft);
+    background:rgba(255,255,255,.72);border:1px solid var(--line);
+    padding:7px 12px;border-radius:999px;
+  }
+  .meta em{font-style:normal;color:var(--coral-deep);}
+
+  .quiz-card-preview{
+    position:relative;background:linear-gradient(150deg,#fffdfb 0%,#fff6f4 100%);
+    border:1px solid #ffe4e6;border-radius:22px;padding:16px 18px;margin:0 0 22px;
+    box-shadow:var(--shadow-sm);overflow:hidden;
+  }
+  .quiz-card-preview p{position:relative;margin:0;font-size:13.5px;color:var(--ink-soft);font-weight:600;}
+  .quiz-card-preview p b{color:var(--rose);}
+
+  /* ── 공통 버튼 ─────────────────────────────── */
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;min-height:58px;border:0;border-radius:20px;
+    font-family:inherit;font-size:16.5px;font-weight:800;letter-spacing:-.01em;
+    cursor:pointer;transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;
+  }
+  .btn:active{transform:scale(.975);}
+  .btn-primary{
+    color:#fff;
+    background:linear-gradient(135deg,#ff9a86 0%,#ff7d81 48%,#f2606b 100%);
+    box-shadow:0 12px 26px rgba(242,96,107,.32), inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .btn-primary:hover{filter:brightness(1.03);}
+  .btn-ghost{
+    color:var(--ink-soft);background:rgba(255,255,255,.8);border:1.5px solid var(--line);
+    box-shadow:var(--shadow-sm);min-height:54px;font-size:15px;
+  }
+  .btn-ghost:hover{background:#fff;}
+  .btn + .btn{margin-top:10px;}
+
+  .fineprint{
+    margin:14px 0 0;text-align:center;font-size:11.5px;color:var(--ink-mute);line-height:1.6;
+  }
+
+  /* ── 광고 슬롯 ─────────────────────────────── */
+  .ad-slot{
+    position:relative;width:100%;min-height:96px;margin-top:22px;
+    display:flex;align-items:center;justify-content:center;
+    border-radius:18px;
+    background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.24));
+    border:1px dashed rgba(242,96,107,.16);
+  }
+  .ad-slot::after{
+    content:"AD";position:absolute;top:7px;right:10px;
+    font-size:9px;letter-spacing:.14em;color:rgba(155,132,139,.55);font-weight:700;
+  }
+
+  /* ── 퀴즈 화면 ─────────────────────────────── */
+  #screen-quiz{padding-bottom:6px;}
+  .quiz-head{display:flex;align-items:center;gap:10px;padding:2px 0 16px;}
+  .btn-back{
+    width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;
+    border:1px solid var(--line);background:rgba(255,255,255,.8);border-radius:14px;
+    color:var(--ink-soft);font-size:17px;cursor:pointer;transition:background .15s ease;
+  }
+  .btn-back:hover{background:#fff;}
+  .quiz-count{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--ink-mute);letter-spacing:.04em;}
+  .quiz-count b{color:var(--coral-deep);font-size:14px;}
+  .progress{height:7px;border-radius:99px;background:rgba(255,255,255,.75);overflow:hidden;box-shadow:inset 0 1px 2px rgba(214,120,135,.1);}
+  .progress > i{
+    display:block;height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,#ffb199,#ff7d81 60%,#f2606b);
+    transition:width .38s cubic-bezier(.3,.9,.3,1);
+  }
+
+  .q-body{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;padding:20px 0 6px;}
+  .q-tag{
+    align-self:flex-start;font-size:11.5px;font-weight:800;letter-spacing:.08em;
+    color:var(--coral-deep);background:rgba(255,255,255,.8);
+    border:1px solid rgba(255,214,220,.9);padding:5px 11px;border-radius:8px;
+  }
+  .q-text{
+    font-size:22.5px;line-height:1.42;font-weight:800;letter-spacing:-.03em;
+    margin:14px 0 6px;color:var(--ink);
+  }
+  .q-sub{margin:0 0 22px;font-size:13.5px;color:var(--ink-mute);font-weight:600;}
+
+  .opts{display:flex;flex-direction:column;gap:10px;margin-top:10px;}
+  .opt{
+    display:flex;align-items:center;gap:12px;width:100%;min-height:62px;
+    padding:15px 16px;text-align:left;
+    background:rgba(255,255,255,.94);border:1.5px solid #ffe2e6;border-radius:19px;
+    box-shadow:0 3px 12px rgba(214,120,135,.07);
+    font-family:inherit;font-size:15px;font-weight:600;line-height:1.45;color:var(--ink);
+    cursor:pointer;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease,background .15s ease;
+  }
+  .opt:hover{border-color:#ffc2cc;box-shadow:0 8px 20px rgba(214,120,135,.14);transform:translateY(-2px);}
+  .opt:active{transform:scale(.985);}
+  .opt .opt-key{
+    flex:0 0 26px;width:26px;height:26px;display:grid;place-items:center;border-radius:9px;
+    background:#fff2f0;color:var(--coral-deep);font-size:11.5px;font-weight:800;
+    border:1px solid #ffe0de;
+  }
+  .opt.is-picked{
+    border-color:var(--coral);background:#fff7f4;
+    box-shadow:0 8px 22px rgba(242,96,107,.2);
+    transform:scale(.99);
+  }
+  .opt.is-picked .opt-key{background:var(--coral);color:#fff;border-color:var(--coral);}
+
+  /* ── 결과 화면 ─────────────────────────────── */
+  .result-label{
+    align-self:center;font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--coral-deep);
+    background:rgba(255,255,255,.8);border:1px solid rgba(255,210,218,.9);
+    padding:6px 14px;border-radius:999px;margin:2px 0 16px;
+  }
+  .result-hero{
+    position:relative;text-align:center;padding:26px 20px 24px;border-radius:28px;
+    background:linear-gradient(165deg,#fffdfb 0%,#fff1ef 60%,#ffe9ee 100%);
+    border:1px solid #ffe1e5;box-shadow:var(--shadow);overflow:hidden;
+  }
+  .result-hero::before,.result-hero::after{
+    content:"";position:absolute;border-radius:50%;pointer-events:none;
+  }
+  .result-hero::before{width:180px;height:180px;left:-64px;top:-74px;background:radial-gradient(circle at 45% 45%,rgba(255,214,205,.7),rgba(255,246,242,0) 70%);}
+  .result-hero::after{width:160px;height:160px;right:-56px;bottom:-62px;background:radial-gradient(circle at 55% 45%,rgba(255,206,224,.55),rgba(255,246,242,0) 70%);}
+  .hero-emoji{position:relative;font-size:56px;line-height:1;display:block;filter:drop-shadow(0 6px 12px rgba(214,120,135,.18));}
+  .hero-name{
+    position:relative;margin:12px 0 0;font-size:25px;line-height:1.32;font-weight:800;letter-spacing:-.035em;
+  }
+  .hero-tag{position:relative;margin:9px auto 0;max-width:300px;font-size:13.8px;color:var(--ink-soft);font-weight:600;line-height:1.58;}
+  .hero-ratio{
+    position:relative;display:inline-block;margin-top:14px;font-size:11.5px;font-weight:800;
+    color:#b9697a;background:rgba(255,255,255,.86);border:1px solid #ffd6dd;
+    padding:5px 12px;border-radius:999px;letter-spacing:-.01em;
+  }
+
+  .block{margin-top:22px;}
+  .block h3{
+    display:flex;align-items:center;gap:7px;margin:0 0 9px;
+    font-size:13px;font-weight:800;letter-spacing:.02em;color:var(--coral-deep);
+  }
+  .block h3 span{font-size:14px;}
+  .block p{margin:0;font-size:14.5px;color:var(--ink-soft);line-height:1.72;}
+
+  .traits{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;}
+  .traits li{
+    position:relative;padding:13px 15px 13px 40px;font-size:14px;color:var(--ink-soft);
+    background:rgba(255,255,255,.85);border:1px solid #ffe6e9;border-radius:15px;line-height:1.55;
+  }
+  .traits li::before{
+    content:"♡";position:absolute;left:15px;top:12px;color:#ff9aa4;font-size:15px;font-weight:800;
+  }
+
+  .pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .pair{
+    padding:14px 13px;border-radius:18px;background:rgba(255,255,255,.9);
+    border:1px solid #ffe6e9;box-shadow:var(--shadow-sm);
+  }
+  .pair small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--ink-mute);margin-bottom:6px;}
+  .pair .pair-emoji{font-size:19px;display:block;line-height:1.3;}
+  .pair .pair-name{display:block;font-size:13.5px;font-weight:800;color:var(--ink);margin-top:2px;letter-spacing:-.02em;}
+  .pair .pair-note{display:block;font-size:11.5px;color:var(--ink-mute);margin-top:4px;line-height:1.45;}
+  .pair.good{border-color:#ffd9c9;background:linear-gradient(160deg,#fffdfa,#fff4ec);}
+  .pair.bad{border-color:#eae2ea;background:linear-gradient(160deg,#fffdfd,#f8f4f8);}
+
+  .tip-box{
+    margin-top:22px;padding:17px 18px;border-radius:20px;
+    background:linear-gradient(135deg,#fff5ec 0%,#fff0f1 100%);
+    border:1px solid #ffe0d6;position:relative;
+  }
+  .tip-box strong{display:block;font-size:11.5px;letter-spacing:.06em;color:var(--coral-deep);font-weight:800;margin-bottom:6px;}
+  .tip-box p{margin:0;font-size:14.5px;font-weight:700;line-height:1.62;color:#5b3a3f;}
+
+  .share-note{
+    margin:16px 0 0;text-align:center;font-size:12px;color:var(--ink-mute);line-height:1.6;
+  }
+
+  /* ── 토스트 ────────────────────────────────── */
+  .toast{
+    position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));
+    transform:translate(-50%,20px);z-index:50;
+    max-width:calc(100vw - 44px);
+    padding:13px 20px;border-radius:16px;
+    background:rgba(61,42,48,.94);color:#fff;font-size:13.5px;font-weight:600;
+    box-shadow:0 12px 30px rgba(61,42,48,.28);
+    opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;
+    text-align:center;line-height:1.45;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+
+  footer{
+    margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,214,220,.8);
+    text-align:center;font-size:11.5px;color:var(--ink-mute);line-height:1.7;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .snow i{animation:none;display:none;}
+    .screen{animation:none;}
+    .opt,.btn,.progress > i{transition:none;}
+  }
+  @media (max-height:700px){
+    h1{font-size:30px;}
+    .q-body{padding-top:16px;}
+    .q-text{font-size:21px;}
+  }
+</style>
+</head>
+<body>
+<div class="snow" aria-hidden="true"></div>
+
+<main id="app">
+
+  <!-- ══════════════════ 시작 화면 ══════════════════ -->
+  <section class="screen is-active" id="screen-start">
+    <div class="start-top">
+      <span class="eyebrow">🎄 연말 한정 · 썸·연애 심리테스트</span>
+      <h1>연말 썸·연애<br><span class="accent">타입 테스트</span></h1>
+      <p class="lead">크리스마스 톡·약속·선물·고백 앞에서<br>나는 어떻게 움직이는 사람일까요?</p>
+
+      <div class="meta">
+        <span><em>8</em>문항</span>
+        <span>약 <em>1</em>분</span>
+        <span>결과 <em>6</em>가지 유형</span>
+      </div>
+
+      <div class="quiz-card-preview">
+        <p>“12월 24일 밤, 썸에게서 <b>‘내일 뭐 해?’</b> 카톡이 왔다.”</p>
+      </div>
+
+      <button class="btn btn-primary" id="btn-start" type="button">테스트 시작하기 <span aria-hidden="true">→</span></button>
+
+      <!-- ==========================================================
+           [광고 슬롯 1] 시작 화면 하단
+           AdSense 승인 후 아래 .ad-slot 안에 광고 코드를 넣으세요.
+           예) <ins class="adsbygoogle" style="display:block"
+                 data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+                 data-ad-slot="0000000000"
+                 data-ad-format="auto" data-full-width-responsive="true"></ins>
+               <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+           ========================================================== -->
+      <div class="ad-slot" data-ad-slot="start-bottom" aria-hidden="true"></div>
+
+      <p class="fineprint">재미로 보는 테스트예요. 답변은 저장되지 않고<br>결과는 친구에게 공유할 수 있어요 💌</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════ 퀴즈 화면 ══════════════════ -->
+  <section class="screen" id="screen-quiz">
+    <div class="quiz-head">
+      <button class="btn-back" id="btn-back" type="button" aria-label="이전 질문">←</button>
+      <div class="quiz-count"><b id="q-now">1</b> / 8</div>
+    </div>
+    <div class="progress" role="progressbar" aria-label="진행률" aria-valuemin="0" aria-valuemax="8" aria-valuenow="1">
+      <i id="progress-fill"></i>
+    </div>
+
+    <div class="q-body">
+      <span class="q-tag" id="q-tag">Q1</span>
+      <h2 class="q-text" id="q-text">질문</h2>
+      <p class="q-sub" id="q-sub">가장 가까운 걸 골라 주세요</p>
+      <div class="opts" id="opts"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ 결과 화면 ══════════════════ -->
+  <section class="screen" id="screen-result">
+    <span class="result-label">MY TYPE</span>
+
+    <div class="result-hero">
+      <span class="hero-emoji" id="r-emoji">🎅</span>
+      <h2 class="hero-name" id="r-name">은근한 직진 산타형</h2>
+      <p class="hero-tag" id="r-tag"></p>
+      <span class="hero-ratio" id="r-keyword"></span>
+    </div>
+
+    <div class="block">
+      <h3><span>💡</span> 이런 사람이에요</h3>
+      <ul class="traits" id="r-traits"></ul>
+    </div>
+
+    <div class="block">
+      <h3><span>🎄</span> 12월의 나는 이래요</h3>
+      <p id="r-scene"></p>
+    </div>
+
+    <div class="block">
+      <h3><span>💞</span> 찰떡 궁합 &amp; 조심할 유형</h3>
+      <div class="pairs">
+        <div class="pair good">
+          <small>찰떡 궁합</small>
+          <span class="pair-emoji" id="r-best-emoji"></span>
+          <span class="pair-name" id="r-best-name"></span>
+          <span class="pair-note" id="r-best-note"></span>
+        </div>
+        <div class="pair bad">
+          <small>조심할 유형</small>
+          <span class="pair-emoji" id="r-worst-emoji"></span>
+          <span class="pair-name" id="r-worst-name"></span>
+          <span class="pair-note" id="r-worst-note"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <strong>연말 연애 꿀팁 한 줄</strong>
+      <p id="r-tip"></p>
+    </div>
+
+    <div class="block">
+      <button class="btn btn-primary" id="btn-share" type="button">결과 공유하기 <span aria-hidden="true">💌</span></button>
+      <button class="btn btn-ghost" id="btn-restart" type="button">다시 해보기</button>
+      <p class="share-note" id="share-note">결과를 복사해서 카톡·인스타에 붙여넣으면 돼요.<br>친구 유형이 궁금하면 서로 바꿔 해보기!</p>
+    </div>
+
+    <!-- ==========================================================
+         [광고 슬롯 2] 결과 화면 하단 (수익률이 가장 좋은 자리)
+         AdSense 승인 후 아래 .ad-slot 안에 광고 코드를 넣으세요.
+         예) <ins class="adsbygoogle" style="display:block"
+               data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+               data-ad-slot="0000000000"
+               data-ad-format="auto" data-full-width-responsive="true"></ins>
+             <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+         ========================================================== -->
+    <div class="ad-slot" data-ad-slot="result-bottom" aria-hidden="true"></div>
+
+    <footer>
+      재미로 보는 심리테스트 · 정답은 없어요 🌙<br>
+      © 2026 연말 썸·연애 타입 테스트
+    </footer>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script id="quiz-data" type="application/json">
+{
+  "types": [
+    {
+      "id": "santa",
+      "emoji": "🎅",
+      "name": "은근한 직진 산타형",
+      "tag": "말보다 행동. 챙길 건 다 챙기고, 고백은 마지막에.",
+      "keyword": "행동으로 말하는 다정러",
+      "traits": [
+        "좋아하는 사람의 취향을 조용히 다 외워 둬요. 좋아하는 음료, 싫어하는 향까지.",
+        "선물은 센스보다 실용. “이거 필요할 것 같아서”가 제일 자주 하는 말이에요.",
+        "고백은 오래 준비하고, 타이밍이 오면 한 번에. 그 전까지는 티를 잘 안 내요."
+      ],
+      "scene": "12월 24일, 이미 상대의 동선을 파악해 두고 “근처인데” 하고 자연스럽게 나타나요. 겉으론 쿨한데 주머니엔 핫팩이 두 개 들어 있어요.",
+      "best": "muffler",
+      "bestNote": "챙김의 언어가 같아요",
+      "worst": "snowman",
+      "worstNote": "밀당에 진심이 지칠 수 있어요",
+      "tip": "행동으로만 마음을 말하지 말고, 12월엔 한 번만 입 밖으로 꺼내 보세요. '좋아해'는 유통기한이 있어요."
+    },
+    {
+      "id": "snowman",
+      "emoji": "⛄",
+      "name": "밀당 장인 눈사람형",
+      "tag": "좋아하는데 티는 안 냄. 그래도 상대 반응은 다 세고 있음.",
+      "keyword": "속마음 감추는 관찰러",
+      "traits": [
+        "답장 텀을 은근히 조절해요. 읽고 바로 안 답하는 건 마음이 없어서가 아니에요.",
+        "속으로는 이미 마음이 정해져 있는데, 그걸 말로 하는 건 왠지 지는 것 같아요.",
+        "상대가 먼저 다가오면 그때 살짝 웃으면서 다 받아 줘요."
+      ],
+      "scene": "24일 약속은 이미 잡아 두고 “혹시 다른 약속 있으면 말해”라며 여유 있는 척해요. 상대가 먼저 설레 하면 혼자 이불 속에서 좋아해요.",
+      "best": "hotpack",
+      "bestNote": "밀당을 재미로 받아줘요",
+      "worst": "santa",
+      "worstNote": "기다리다 조용히 멀어져요",
+      "tip": "밀당은 양념이에요. 크리스마스엔 먼저 '보고 싶다' 한 번 보내 보세요. 그게 제일 센 카드예요."
+    },
+    {
+      "id": "hotpack",
+      "emoji": "🔥",
+      "name": "읽씹 못 참는 핫팩형",
+      "tag": "답장 3초, 감정 100도. 좋아하면 숨길 생각이 없어요.",
+      "keyword": "온도 100도 표현러",
+      "traits": [
+        "알림이 오면 확인부터 해요. 답장이 늦으면 하루 종일 마음이 붕 떠 있어요.",
+        "좋아한다는 표현을 아끼지 않아요. 칭찬도, 애정도, 서운함도 바로 말해요.",
+        "온도가 높아서 상대가 좋아하는 티를 내면 제일 먼저 알아채요."
+      ],
+      "scene": "크리스마스는 하루 이틀이 아니잖아요. 12월 내내 “우리 24일 뭐 하지?”를 열 번쯤 물어보고, 답이 오면 그걸로 하루가 좋아요.",
+      "best": "snowman",
+      "bestNote": "밀당에도 안 지쳐요",
+      "worst": "rudolph",
+      "worstNote": "느린 답장에 서운함이 쌓여요",
+      "tip": "답장 속도는 마음의 크기가 아니에요. 오늘은 폰을 내려놓고 핫팩이나 하나 더 챙겨 보세요."
+    },
+    {
+      "id": "muffler",
+      "emoji": "🧣",
+      "name": "조용히 챙겨주는 목도리형",
+      "tag": "말은 없는데, 필요한 건 이미 다 준비돼 있어요.",
+      "keyword": "조용한 배려 장인",
+      "traits": [
+        "표정과 말투의 작은 변화를 제일 먼저 알아채요. 대신 먼저 묻지는 않아요.",
+        "선물은 '갖고 싶은 것'보다 '필요한 것'. 상대가 한마디 한 걸 다 기억해요.",
+        "갈등이 생기면 싸우기보다 자리를 정리하고, 혼자 삭히는 편이에요."
+      ],
+      "scene": "“손 시려워” 한마디를 기억했다가 24일에 목도리를 건네요. 고백은 안 하고, 대신 다음 약속을 먼저 잡아 둬요.",
+      "best": "santa",
+      "bestNote": "서로 말 없이도 맞아요",
+      "worst": "carol",
+      "worstNote": "표현이 부족해 보일 수 있어요",
+      "tip": "챙김은 들켜야 챙김이에요. '네가 추울까 봐'를 한마디 붙여 주세요."
+    },
+    {
+      "id": "rudolph",
+      "emoji": "🦌",
+      "name": "혼자서도 잘 노는 루돌프형",
+      "tag": "연애도 좋지만 내 세계도 소중해요. 천천히, 확실하게.",
+      "keyword": "자기 세계가 확실한 독립러",
+      "traits": [
+        "답장 텀이 길어도 무심한 게 아니에요. 하던 일을 끝내고 답하는 편이에요.",
+        "혼자만의 루틴이 있어요. 그 시간이 지켜져야 마음도 편해져요.",
+        "감정은 정리한 다음에 말해요. 그래서 말수가 적은 날도 있어요."
+      ],
+      "scene": "12월 25일에도 혼자만의 계획이 있어요. 마음에 드는 사람이 생기면 그 계획에 슬쩍 끼워 넣는 방식으로 마음을 표현해요.",
+      "best": "carol",
+      "bestNote": "각자의 세계를 존중해요",
+      "worst": "hotpack",
+      "worstNote": "속도 차이에 지칠 수 있어요",
+      "tip": "'나 지금 너 생각했어' 한 줄이면 충분해요. 연락 텀은 그대로 둬도 괜찮아요."
+    },
+    {
+      "id": "carol",
+      "emoji": "🎶",
+      "name": "새벽 두 시 캐럴형",
+      "tag": "분위기, 문장, 새벽 감성. 마음이 크면 표현도 커져요.",
+      "keyword": "새벽 감성 낭만러",
+      "traits": [
+        "플레이리스트로 마음을 말해요. 이 노래를 보낸다면 그건 거의 고백이에요.",
+        "첫 대화, 첫 약속, 그날의 날씨까지 기억해요. 기념일은 알아서 챙겨요.",
+        "감정 이입이 빨라서, 좋아하는 사람의 하루에 내 하루도 같이 흔들려요."
+      ],
+      "scene": "24일 밤 11시, 캐럴을 틀고 썸에게 긴 카톡을 써요. 세 번 읽고 지웠다가, 결국 보내요.",
+      "best": "rudolph",
+      "bestNote": "그 감성을 부담 없이 받아줘요",
+      "worst": "muffler",
+      "worstNote": "무뚝뚝함에 서운해져요",
+      "tip": "긴 카톡도 좋지만, 12월엔 짧은 통화 한 번이 더 오래 남아요."
+    }
+  ],
+  "questions": [
+    {
+      "tag": "12월 24일 밤 11시",
+      "text": "썸에게서 카톡이 왔다.<br>“내일 뭐 해?”",
+      "sub": "지금 나에게 가장 가까운 반응은?",
+      "options": [
+        {
+          "t": "3초 만에 답장. “안 정했는데, 같이 정할래?”",
+          "w": {
+            "hotpack": 2,
+            "santa": 1
+          }
+        },
+        {
+          "t": "읽고 한참 뒤에 “왜?” 한 마디",
+          "w": {
+            "snowman": 2,
+            "carol": 1
+          }
+        },
+        {
+          "t": "“크리스마스에 뭐 먹고 싶어?” 하고 취향부터 물어봄",
+          "w": {
+            "muffler": 2,
+            "santa": 1
+          }
+        },
+        {
+          "t": "답장 대신 좋아하는 캐럴 링크를 보냄",
+          "w": {
+            "carol": 2,
+            "rudolph": 1
+          }
+        }
+      ]
+    },
+    {
+      "tag": "선물",
+      "text": "썸이 준 선물이<br>내 취향은 아닌 옷이다.",
+      "sub": "그 순간 나는?",
+      "options": [
+        {
+          "t": "바로 입어 보고 사진 보내기 “이거 입고 나갈게”",
+          "w": {
+            "hotpack": 2,
+            "muffler": 1
+          }
+        },
+        {
+          "t": "“고마워!” 하고 조용히 사이즈 교환을 알아봄",
+          "w": {
+            "muffler": 2,
+            "snowman": 1
+          }
+        },
+        {
+          "t": "“이거 내 취향 아닌데 ㅋㅋ 다음엔 같이 고르자”",
+          "w": {
+            "santa": 2,
+            "hotpack": 1
+          }
+        },
+        {
+          "t": "“센스 봐라~” 하고 웃어넘기고 속으로 고민",
+          "w": {
+            "snowman": 2,
+            "carol": 1
+          }
+        }
+      ]
+    },
+    {
+      "tag": "연말 모임",
+      "text": "모임에서 썸이<br>다른 사람과 즐겁게 대화 중이다.",
+      "sub": "나의 속마음과 행동은?",
+      "options": [
+        {
+          "t": "자연스럽게 합류해서 셋이서 웃고 있음",
+          "w": {
+            "muffler": 2,
+            "santa": 1
+          }
+        },
+        {
+          "t": "아무 일 없는 척, 집에 가서 “재밌어 보이더라 ㅎ”",
+          "w": {
+            "snowman": 2,
+            "carol": 1
+          }
+        },
+        {
+          "t": "표정이 굳은 걸 친구가 먼저 알아챔",
+          "w": {
+            "hotpack": 2,
+            "santa": 1
+          }
+        },
+        {
+          "t": "내 친구들과 더 신나게 놀고, 그 장면은 안 기억",
+          "w": {
+            "rudolph": 2,
+            "santa": 1
+          }
+        }
+      ]
+    },
+    {
+      "tag": "연애관",
+      "text": "연애에서<br>제일 중요한 건?",
+      "sub": "하나만 고른다면",
+      "options": [
+        {
+          "t": "자주 연락하고 바로 답하는 것",
+          "w": {
+            "hotpack": 2,
+            "muffler": 1
+          }
+        },
+        {
+          "t": "설레는 긴장감, 적당한 밀당",
+          "w": {
+            "snowman": 2,
+            "carol": 1
+          }
+        },
+        {
+          "t": "말 안 해도 알아서 챙겨주는 것",
+          "w": {
+            "muffler": 2,
+            "santa": 1
+          }
+        },
+        {
+          "t": "각자의 시간을 존중하는 편안함",
+          "w": {
+            "rudolph": 2,
+            "snowman": 1
+          }
+        }
+      ]
+    },
+    {
+      "tag": "새해 0시",
+      "text": "1월 1일 0시,<br>가장 먼저 하는 일은?",
+      "sub": "솔직하게 골라 주세요",
+      "options": [
+        {
+          "t": "썸에게 “새해 복 많이 받아” 카톡",
+          "w": {
+            "hotpack": 2,
+            "santa": 1
+          }
+        },
+        {
+          "t": "창밖 보고, 좋아하는 노래 틀고, 짧게 글 씀",
+          "w": {
+            "carol": 2,
+            "rudolph": 1
+          }
+        },
+        {
+          "t": "내년 계획표 쓰고, 한 칸에 그 사람 이름 몰래 넣음",
+          "w": {
+            "santa": 2,
+            "carol": 1
+          }
+        },
+        {
+          "t": "먼저 연락은 안 하고, 오는 연락을 기다림",
+          "w": {
+            "snowman": 2,
+            "rudolph": 1
+          }
+        }
+      ]
+    },
+    {
+      "tag": "위로",
+      "text": "썸이 “나 요즘<br>좀 힘들어”라고 했다.",
+      "sub": "나의 첫 반응은?",
+      "options": [
+        {
+          "t": "전화 걸어서 “무슨 일인데? 다 말해”",
+          "w": {
+            "hotpack": 2,
+            "carol": 1
+          }
+        },
+        {
+          "t": "아무 말 없이 좋아하는 간식 사서 문 앞에 둠",
+          "w": {
+            "muffler": 2,
+            "santa": 1
+          }
+        },
+        {
+          "t": "밤에 조용히 긴 답장, 위로되는 문장 골라서",
+          "w": {
+            "carol": 2,
+            "muffler": 1
+          }
+        },
+        {
+          "t": "“그럴 땐 혼자 있는 게 나아” 하고 하루 뒤 다시 물어봄",
+          "w": {
+            "rudolph": 2,
+            "snowman": 1
+          }
+        }
+      ]
+    },
+    {
+      "tag": "크리스마스 당일",
+      "text": "당일 아침,<br>약속이 취소됐다.",
+      "sub": "솔직한 나의 반응은?",
+      "options": [
+        {
+          "t": "“그럼 나 갈 데 있어” 하고 바로 다른 약속 잡음",
+          "w": {
+            "rudolph": 2,
+            "carol": 1
+          }
+        },
+        {
+          "t": "“괜찮아~” 하고 집에서 캐럴 틀고 영화, 조용히 정리",
+          "w": {
+            "carol": 2,
+            "muffler": 1
+          }
+        },
+        {
+          "t": "서운한 거 바로 말함 “나 좀 서운해”",
+          "w": {
+            "hotpack": 2
+          }
+        },
+        {
+          "t": "괜찮은 척하고, 다음 약속을 내가 먼저 잡아 둠",
+          "w": {
+            "snowman": 2,
+            "muffler": 1
+          }
+        }
+      ]
+    },
+    {
+      "tag": "마지막 질문",
+      "text": "고백한다면<br>언제 할까?",
+      "sub": "12월의 나라면",
+      "options": [
+        {
+          "t": "12월 31일 자정, 카운트다운 직후에",
+          "w": {
+            "santa": 2,
+            "carol": 1
+          }
+        },
+        {
+          "t": "상대가 먼저 마음을 보일 때까지 기다림",
+          "w": {
+            "snowman": 2
+          }
+        },
+        {
+          "t": "지금 당장. 보고 싶으면 오늘 말함",
+          "w": {
+            "hotpack": 2,
+            "rudolph": 1
+          }
+        },
+        {
+          "t": "확신이 들 때. 1월이어도 상관없음",
+          "w": {
+            "rudolph": 2,
+            "muffler": 1
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  var DATA = null;
+  try {
+    DATA = JSON.parse(document.getElementById("quiz-data").textContent);
+  } catch (e) {
+    DATA = null;
+  }
+  if (!DATA) { console.error("퀴즈 데이터를 읽지 못했습니다."); return; }
+
+  var TYPES = {};
+  var ORDER = [];
+  DATA.types.forEach(function (t) { TYPES[t.id] = t; ORDER.push(t.id); });
+
+  var TOTAL = DATA.questions.length;
+
+  var el = {
+    start: document.getElementById("screen-start"),
+    quiz: document.getElementById("screen-quiz"),
+    result: document.getElementById("screen-result"),
+    btnStart: document.getElementById("btn-start"),
+    btnBack: document.getElementById("btn-back"),
+    btnShare: document.getElementById("btn-share"),
+    btnRestart: document.getElementById("btn-restart"),
+    qNow: document.getElementById("q-now"),
+    progress: document.getElementById("progress-fill"),
+    progressWrap: document.querySelector(".progress"),
+    qTag: document.getElementById("q-tag"),
+    qText: document.getElementById("q-text"),
+    qSub: document.getElementById("q-sub"),
+    opts: document.getElementById("opts"),
+    toast: document.getElementById("toast")
+  };
+
+  var answers = [];
+  var step = 0;
+  var locked = false;
+  var resultId = null;
+
+  function show(screen) {
+    [el.start, el.quiz, el.result].forEach(function (s) { s.classList.remove("is-active"); });
+    screen.classList.add("is-active");
+    window.scrollTo(0, 0);
+  }
+
+  /* ── 질문 렌더링 ───────────────────────────── */
+  function renderQuestion() {
+    var q = DATA.questions[step];
+    el.qNow.textContent = String(step + 1);
+    el.qText.innerHTML = q.text;
+    el.qSub.textContent = q.sub || "가장 가까운 걸 골라 주세요";
+    el.qTag.textContent = q.tag || ("Q" + (step + 1));
+
+    var pct = ((step + 1) / TOTAL) * 100;
+    el.progress.style.width = pct + "%";
+    el.progressWrap.setAttribute("aria-valuenow", String(step + 1));
+    el.progressWrap.setAttribute("aria-valuetext", (step + 1) + "번째 질문 / 총 " + TOTAL);
+
+    el.opts.innerHTML = "";
+    var keys = ["A", "B", "C", "D", "E"];
+    q.options.forEach(function (opt, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt";
+      if (answers[step] === i) { b.classList.add("is-picked"); }
+      b.innerHTML = '<span class="opt-key" aria-hidden="true">' + keys[i] + "</span><span>" + opt.t + "</span>";
+      b.addEventListener("click", function () { pick(i, b); });
+      el.opts.appendChild(b);
+    });
+
+    locked = false;
+  }
+
+  function pick(i, btn) {
+    if (locked) { return; }
+    locked = true;
+    answers[step] = i;
+
+    Array.prototype.forEach.call(el.opts.children, function (c) { c.classList.remove("is-picked"); });
+    btn.classList.add("is-picked");
+
+    var next = step + 1;
+    var pct = Math.round((next / TOTAL) * 100);
+    el.progress.style.width = pct + "%";
+
+    window.setTimeout(function () {
+      if (next >= TOTAL) {
+        computeResult();
+        show(el.result);
+      } else {
+        step = next;
+        renderQuestion();
+      }
+    }, 190);
+  }
+
+  /* ── 점수 계산 ─────────────────────────────── */
+  // 유형마다 문항별 최고점 합이 달라서, 그 합으로 나눈 비율로 비교합니다.
+  var MAX_SCORE = (function () {
+    var mx = {};
+    ORDER.forEach(function (id) {
+      mx[id] = 0;
+      DATA.questions.forEach(function (q) {
+        var top = 0;
+        q.options.forEach(function (o) {
+          var v = (o.w && o.w[id]) || 0;
+          if (v > top) { top = v; }
+        });
+        mx[id] += top;
+      });
+    });
+    return mx;
+  })();
+
+  function computeResult() {
+    var score = {};
+    var strong = {};
+    var ratio = {};
+    ORDER.forEach(function (id) { score[id] = 0; strong[id] = 0; ratio[id] = 0; });
+
+    answers.forEach(function (choice, qi) {
+      var q = DATA.questions[qi];
+      if (choice == null || !q || !q.options[choice]) { return; }
+      var w = q.options[choice].w || {};
+      Object.keys(w).forEach(function (id) {
+        if (score[id] === undefined) { return; }
+        score[id] += w[id];
+        if (w[id] >= 2) { strong[id] += 1; }
+      });
+    });
+
+    ORDER.forEach(function (id) {
+      ratio[id] = MAX_SCORE[id] ? score[id] / MAX_SCORE[id] : 0;
+    });
+
+    var best = ORDER.slice().sort(function (a, b) {
+      if (ratio[b] !== ratio[a]) { return ratio[b] - ratio[a]; }
+      if (strong[b] !== strong[a]) { return strong[b] - strong[a]; }
+      return ORDER.indexOf(a) - ORDER.indexOf(b);
+    })[0];
+
+    resultId = best;
+    paintResult(best, score);
+  }
+
+  function paintResult(id, score) {
+    var t = TYPES[id];
+    document.getElementById("r-emoji").textContent = t.emoji;
+    document.getElementById("r-name").textContent = t.name;
+    document.getElementById("r-tag").textContent = t.tag;
+    document.getElementById("r-keyword").textContent = t.keyword || "";
+
+    var ul = document.getElementById("r-traits");
+    ul.innerHTML = "";
+    t.traits.forEach(function (line) {
+      var li = document.createElement("li");
+      li.textContent = line;
+      ul.appendChild(li);
+    });
+
+    document.getElementById("r-scene").textContent = t.scene;
+
+    var b = TYPES[t.best];
+    var w = TYPES[t.worst];
+    document.getElementById("r-best-emoji").textContent = b.emoji;
+    document.getElementById("r-best-name").textContent = b.name;
+    document.getElementById("r-best-note").textContent = t.bestNote || "";
+    document.getElementById("r-worst-emoji").textContent = w.emoji;
+    document.getElementById("r-worst-name").textContent = w.name;
+    document.getElementById("r-worst-note").textContent = t.worstNote || "";
+
+    document.getElementById("r-tip").textContent = t.tip;
+  }
+
+  /* ── 공유 ──────────────────────────────────── */
+  function shareUrl() {
+    var href = window.location.href.split("#")[0].split("?")[0];
+    return href;
+  }
+
+  function shareText() {
+    var t = TYPES[resultId];
+    return "🎄 연말 썸·연애 타입 테스트\n" +
+      "나의 유형은 「" + t.name + "」 " + t.emoji + "\n" +
+      "“" + t.tag + "”\n\n" +
+      "너의 연말 연애 유형도 궁금하다면 👇\n" + shareUrl();
+  }
+
+  function toast(msg) {
+    el.toast.textContent = msg;
+    el.toast.classList.add("show");
+    window.clearTimeout(toast._t);
+    toast._t = window.setTimeout(function () { el.toast.classList.remove("show"); }, 2600);
+  }
+
+  function copyFallback(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function doShare() {
+    if (!resultId) { return; }
+    var text = shareText();
+
+    if (navigator.share) {
+      navigator.share({ title: "연말 썸·연애 타입 테스트", text: text, url: shareUrl() })
+        .then(function () { /* 공유 완료 */ })
+        .catch(function () { /* 사용자가 취소했거나 미지원 → 복사로 안내 */ });
+      return;
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        toast("결과가 복사됐어요! 카톡에 붙여넣기 하세요 💌");
+      }).catch(function () {
+        if (copyFallback(text)) { toast("결과가 복사됐어요! 카톡에 붙여넣기 하세요 💌"); }
+        else { toast("복사가 안 됐어요. 길게 눌러 직접 복사해 주세요 🙏"); }
+      });
+      return;
+    }
+
+    if (copyFallback(text)) { toast("결과가 복사됐어요! 카톡에 붙여넣기 하세요 💌"); }
+    else { toast("복사가 안 됐어요. 길게 눌러 직접 복사해 주세요 🙏"); }
+  }
+
+  /* ── 이벤트 ─────────────────────────────────── */
+  el.btnStart.addEventListener("click", function () {
+    answers = [];
+    step = 0;
+    renderQuestion();
+    show(el.quiz);
+  });
+
+  el.btnBack.addEventListener("click", function () {
+    if (locked) { return; }
+    if (step === 0) { show(el.start); return; }
+    step -= 1;
+    renderQuestion();
+  });
+
+  el.btnShare.addEventListener("click", doShare);
+
+  el.btnRestart.addEventListener("click", function () {
+    answers = [];
+    step = 0;
+    resultId = null;
+    el.progress.style.width = "0%";
+    show(el.start);
+  });
+
+  /* ── 눈 장식 ───────────────────────────────── */
+  (function snow() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
+    var box = document.querySelector(".snow");
+    if (!box) { return; }
+    var n = 16;
+    for (var i = 0; i < n; i++) {
+      var s = document.createElement("i");
+      var size = 2 + Math.random() * 4.5;
+      s.style.width = size.toFixed(1) + "px";
+      s.style.height = size.toFixed(1) + "px";
+      s.style.left = (Math.random() * 100).toFixed(2) + "%";
+      s.style.animationDuration = (9 + Math.random() * 9).toFixed(1) + "s";
+      s.style.animationDelay = (-Math.random() * 14).toFixed(1) + "s";
+      s.style.opacity = (0.35 + Math.random() * 0.45).toFixed(2);
+      box.appendChild(s);
+    }
+  })();
+})();
+</script>
+</body>
+</html>

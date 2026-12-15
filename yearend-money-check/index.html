@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>12월 연말정산·놓친 돈 30초 계산기 | 돈버는 1분꿀팁</title>
+<meta name="description" content="2026년 12월 31일 전에 챙겨야 하는 연말정산·놓친 돈을 5개 질문으로 30초 만에 계산해 보세요. 건강검진·스케일링, 월세 세액공제, 카드 소득공제, 고향사랑기부, 한전 에너지캐시백까지.">
+<meta name="theme-color" content="#3182F6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="12월 31일 전에 챙길 돈, 30초면 계산 끝">
+<meta property="og:description" content="놓치면 그냥 0원. 5개 질문으로 내가 12월에 챙길 돈을 계산해 보세요.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap">
+
+<!-- ==========================================================================
+     [AdSense] 광고 슬롯 준비 위치 (1) — <head> 안
+     승인 후 아래 주석을 풀고 ca-pub-XXXXXXXXXXXXXXXX 를 내 퍼블리셔 ID로 바꾸세요.
+     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+     ========================================================================== -->
+
+<style>
+  :root{
+    --blue:#3182F6;
+    --blue-strong:#1B64DA;
+    --blue-soft:#E8F3FF;
+    --bg:#F2F4F6;
+    --card:#FFFFFF;
+    --ink:#191F28;
+    --ink-2:#4E5968;
+    --ink-3:#8B95A1;
+    --line:#E5E8EB;
+    --line-2:#F2F4F6;
+    --green:#00B26B;
+    --green-soft:#E5F8EF;
+    --red:#F04452;
+    --yellow:#FFB020;
+    --radius:20px;
+    --shadow:0 1px 2px rgba(17,24,39,.04), 0 8px 24px rgba(17,24,39,.06);
+    --shadow-lg:0 2px 8px rgba(17,24,39,.06), 0 18px 48px rgba(17,24,39,.10);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.5;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  body.is-locked{overflow:hidden}
+  button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer}
+  a{color:inherit}
+  .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+
+  /* ---------- 앱 셸 ---------- */
+  .app{
+    width:100%;
+    max-width:480px;
+    margin:0 auto;
+    min-height:100dvh;
+    background:var(--card);
+    display:flex;
+    flex-direction:column;
+    position:relative;
+    isolation:isolate;
+  }
+  @media (min-width:560px){
+    body{background:
+      radial-gradient(1200px 600px at 50% -10%, #E8F3FF 0%, rgba(232,243,255,0) 60%),
+      var(--bg);
+      padding:28px 16px 56px;
+    }
+    .app{
+      min-height:calc(100dvh - 84px);
+      border-radius:28px;
+      box-shadow:var(--shadow-lg);
+      overflow:hidden;
+    }
+  }
+
+  /* ---------- 상단바 ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:saturate(180%) blur(12px);
+    -webkit-backdrop-filter:saturate(180%) blur(12px);
+    border-bottom:1px solid transparent;
+    transition:border-color .2s ease;
+  }
+  .topbar.scrolled{border-bottom-color:var(--line)}
+  .topbar-inner{
+    display:flex;align-items:center;gap:8px;
+    height:56px;padding:0 8px 0 6px;
+  }
+  .icon-btn{
+    width:44px;height:44px;border-radius:14px;
+    display:inline-flex;align-items:center;justify-content:center;
+    color:var(--ink-2);
+    transition:background .15s ease, opacity .15s ease;
+  }
+  .icon-btn:active{background:var(--line-2)}
+  .icon-btn[hidden]{display:none}
+  .brand{
+    display:flex;align-items:center;gap:8px;
+    font-size:15px;font-weight:800;letter-spacing:-.02em;
+    margin-right:auto;padding-left:6px;
+  }
+  .brand-dot{
+    width:24px;height:24px;border-radius:8px;
+    background:linear-gradient(135deg,#3182F6,#5AC8FA);
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:13px;color:#fff;
+  }
+  .step-pill{
+    font-size:12.5px;font-weight:700;color:var(--blue);
+    background:var(--blue-soft);border-radius:100px;
+    padding:6px 11px;letter-spacing:-.01em;
+    margin-right:4px;white-space:nowrap;
+  }
+  .step-pill[hidden]{display:none}
+  .progress{
+    height:3px;background:var(--line-2);overflow:hidden;
+  }
+  .progress-bar{
+    height:100%;width:0%;
+    background:linear-gradient(90deg,#4E9BFF,#3182F6);
+    border-radius:0 3px 3px 0;
+    transition:width .45s cubic-bezier(.22,1,.36,1);
+  }
+
+  /* ---------- 화면 ---------- */
+  .main{flex:1;display:flex;flex-direction:column;position:relative}
+  .screen{display:none;flex:1;flex-direction:column;padding:0 20px}
+  .screen.is-active{display:flex;animation:screenIn .34s cubic-bezier(.22,1,.36,1) both}
+  .screen.is-active.is-back{animation-name:screenInBack}
+  @keyframes screenIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+  @keyframes screenInBack{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+
+  /* ---------- 시작 화면 ---------- */
+  .intro{padding:26px 0 30px;display:flex;flex-direction:column;gap:22px;flex:1}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:6px;align-self:flex-start;
+    font-size:12.5px;font-weight:800;color:var(--blue-strong);
+    background:var(--blue-soft);border-radius:100px;padding:7px 12px;
+    letter-spacing:-.01em;
+  }
+  .intro h1{
+    margin:0;font-size:30px;line-height:1.28;letter-spacing:-.035em;font-weight:900;
+  }
+  .intro h1 .hl{
+    position:relative;display:inline-block;color:var(--blue-strong);
+  }
+  .intro h1 .hl::after{
+    content:"";position:absolute;left:0;right:0;bottom:3px;height:9px;
+    background:rgba(49,130,246,.16);border-radius:4px;z-index:-1;
+  }
+  .intro p.lead{
+    margin:0;font-size:15.5px;color:var(--ink-2);letter-spacing:-.01em;line-height:1.62;
+  }
+  .intro-points{display:flex;flex-direction:column;gap:9px}
+  .preview-list{
+    display:flex;flex-direction:column;
+    border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;
+  }
+  .pl{
+    display:flex;align-items:center;gap:10px;padding:13px 14px;
+    border-bottom:1px solid var(--line-2);
+  }
+  .pl:last-child{border-bottom:0}
+  .pl-ico{font-size:16px;line-height:1;width:20px;text-align:center;flex:0 0 auto}
+  .pl-t{font-size:13.5px;font-weight:700;letter-spacing:-.02em;color:var(--ink);flex:1;min-width:0}
+  .pl-d{font-size:11.5px;font-weight:700;color:var(--ink-3);letter-spacing:-.01em;white-space:nowrap}
+  .intro-point{
+    display:flex;align-items:center;gap:10px;
+    font-size:14.5px;color:var(--ink-2);font-weight:600;letter-spacing:-.01em;
+  }
+  .intro-point .ck{
+    flex:0 0 auto;width:22px;height:22px;border-radius:100px;
+    background:var(--green-soft);color:var(--green);
+    display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;
+  }
+  .intro-illus{
+    margin-top:2px;border-radius:var(--radius);
+    background:linear-gradient(150deg,#EEF5FF 0%,#F7FAFF 60%,#F2F7FF 100%);
+    padding:20px 18px;display:flex;align-items:center;gap:14px;
+    border:1px solid #E4EFFC;
+  }
+  .intro-illus .big{
+    font-size:34px;line-height:1;filter:drop-shadow(0 4px 8px rgba(49,130,246,.18));
+  }
+  .intro-illus .txt{font-size:13px;color:var(--ink-2);line-height:1.5;font-weight:600;letter-spacing:-.01em}
+  .intro-illus .txt b{color:var(--ink);font-weight:800}
+  .intro-foot{
+    margin-top:auto;padding-top:22px;display:flex;flex-direction:column;gap:10px;
+  }
+  .fine{font-size:12px;color:var(--ink-3);text-align:center;letter-spacing:-.01em}
+
+  /* ---------- 버튼 ---------- */
+  .btn{
+    width:100%;min-height:58px;border-radius:16px;
+    font-size:17px;font-weight:800;letter-spacing:-.02em;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    transition:transform .12s ease, background .16s ease, box-shadow .16s ease, color .16s ease;
+    touch-action:manipulation;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn-primary{
+    background:var(--blue);color:#fff;
+    box-shadow:0 6px 16px rgba(49,130,246,.28);
+  }
+  .btn-primary:active{background:var(--blue-strong)}
+  .btn-ghost{
+    background:var(--line-2);color:var(--ink-2);min-height:52px;font-size:15px;
+  }
+  .btn-ghost:active{background:#E9EDF1}
+  .btn-outline{
+    background:#fff;color:var(--ink);border:1px solid var(--line);min-height:52px;font-size:15px;
+  }
+  .btn-outline:active{background:var(--line-2)}
+  .btn-line{
+    background:#FEE500;color:#191F28;min-height:54px;font-size:15.5px;
+  }
+
+  /* ---------- 질문 ---------- */
+  .question{padding:22px 0 26px;display:flex;flex-direction:column;gap:20px;flex:1}
+  .q-head{display:flex;flex-direction:column;gap:8px}
+  .q-no{
+    font-size:13px;font-weight:800;color:var(--blue);
+    letter-spacing:.02em;
+  }
+  .q-title{
+    margin:0;font-size:24px;font-weight:900;letter-spacing:-.035em;line-height:1.34;
+  }
+  .q-sub{
+    margin:0;font-size:14px;color:var(--ink-3);letter-spacing:-.01em;line-height:1.55;
+  }
+  .options{display:flex;flex-direction:column;gap:10px}
+  .opt{
+    display:flex;align-items:center;gap:12px;width:100%;
+    padding:17px 16px;border-radius:16px;
+    background:#fff;border:1.5px solid var(--line);
+    text-align:left;transition:border-color .15s ease, background .15s ease, transform .12s ease;
+    touch-action:manipulation;
+  }
+  .opt:active{transform:scale(.99);background:#FAFBFC}
+  .opt .emoji{font-size:21px;line-height:1;flex:0 0 auto}
+  .opt .body{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+  .opt .label{font-size:16px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+  .opt .hint{font-size:12.5px;color:var(--ink-3);letter-spacing:-.01em;line-height:1.45}
+  .opt .radio{
+    flex:0 0 auto;width:22px;height:22px;border-radius:100px;
+    border:2px solid var(--line);position:relative;
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .opt.is-selected{border-color:var(--blue);background:var(--blue-soft)}
+  .opt.is-selected .radio{border-color:var(--blue);background:var(--blue)}
+  .opt.is-selected .radio::after{
+    content:"";position:absolute;inset:0;margin:auto;width:8px;height:8px;
+    border-radius:100px;background:#fff;
+  }
+  .q-foot{margin-top:auto;padding-top:18px;display:flex;flex-direction:column;gap:10px}
+  .q-foot.inline{margin-top:0;padding-top:4px}
+
+  /* ---------- 결과 ---------- */
+  .result{padding:16px 0 40px;display:flex;flex-direction:column;gap:14px}
+  .hero{
+    position:relative;overflow:hidden;
+    border-radius:24px;padding:22px 20px 20px;
+    background:linear-gradient(160deg,#3182F6 0%,#2E74DF 55%,#1B64DA 100%);
+    color:#fff;
+    box-shadow:0 10px 30px rgba(27,100,218,.28);
+  }
+  .hero::before{
+    content:"";position:absolute;width:220px;height:220px;border-radius:50%;
+    right:-70px;top:-110px;background:rgba(255,255,255,.10);
+  }
+  .hero::after{
+    content:"";position:absolute;width:140px;height:140px;border-radius:50%;
+    left:-60px;bottom:-80px;background:rgba(255,255,255,.07);
+  }
+  .hero-label{
+    position:relative;font-size:13px;font-weight:700;color:rgba(255,255,255,.86);
+    letter-spacing:-.01em;display:flex;align-items:center;gap:6px;
+  }
+  .hero-amount{
+    position:relative;margin:8px 0 2px;
+    display:flex;align-items:baseline;gap:6px;
+    font-size:clamp(34px,10.4vw,44px);font-weight:900;letter-spacing:-.045em;line-height:1.05;
+  }
+  .hero-amount .unit{font-size:.55em;font-weight:800;letter-spacing:0;opacity:.92}
+  .hero-sub{
+    position:relative;margin-top:10px;font-size:12.5px;color:rgba(255,255,255,.78);
+    letter-spacing:-.01em;
+  }
+  .hero-split{
+    position:relative;margin-top:14px;display:flex;gap:8px;
+  }
+  .hero-split .chip{
+    flex:1;background:rgba(255,255,255,.14);border-radius:14px;padding:10px 12px;
+    display:flex;flex-direction:column;gap:2px;
+  }
+  .hero-split .chip .k{font-size:11.5px;color:rgba(255,255,255,.78);font-weight:700;letter-spacing:-.01em}
+  .hero-split .chip .v{font-size:15px;font-weight:800;letter-spacing:-.02em}
+  .hero-split .chip .v small{font-size:11px;font-weight:700;opacity:.85;margin-left:1px}
+
+  .section-head{
+    display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+    padding:10px 4px 4px;
+  }
+  .section-head h2{
+    margin:0;font-size:16px;font-weight:900;letter-spacing:-.025em;
+  }
+  .section-head .count{font-size:12.5px;font-weight:700;color:var(--ink-3)}
+
+  /* 체크리스트 카드 */
+  .item{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;transition:border-color .2s ease, box-shadow .2s ease;
+  }
+  .item.is-done{border-color:#D8EFE4;background:#FBFEFC}
+  .item-head{
+    display:flex;align-items:flex-start;gap:12px;width:100%;padding:16px;
+    text-align:left;
+  }
+  .check{
+    flex:0 0 auto;width:26px;height:26px;border-radius:100px;
+    border:2px solid #D4DAE1;background:#fff;margin-top:1px;
+    display:inline-flex;align-items:center;justify-content:center;
+    transition:background .16s ease, border-color .16s ease, transform .16s ease;
+  }
+  .check svg{width:14px;height:14px;stroke:#fff;stroke-width:3;fill:none;opacity:0;transition:opacity .16s ease}
+  .item.is-done .check{background:var(--green);border-color:var(--green)}
+  .item.is-done .check svg{opacity:1}
+  .item-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+  .item-top{display:flex;align-items:flex-start;gap:8px;justify-content:space-between}
+  .item-title{
+    font-size:15.5px;font-weight:800;letter-spacing:-.025em;color:var(--ink);
+    line-height:1.42;
+  }
+  .item-title .ico{margin-right:5px;font-weight:400}
+  .item.is-done .item-title{color:var(--ink-3)}
+  .item-amount{
+    flex:0 0 auto;font-size:15.5px;font-weight:900;letter-spacing:-.03em;color:var(--blue-strong);
+    white-space:nowrap;
+  }
+  .item.is-done .item-amount{color:var(--ink-3);text-decoration:line-through;text-decoration-thickness:1.5px}
+  .item-amount.zero{color:var(--ink-3);font-weight:800}
+  .item-action{font-size:13.5px;color:var(--ink-2);letter-spacing:-.01em;line-height:1.5}
+  .item-meta{display:flex;align-items:center;gap:6px;margin-top:3px;flex-wrap:wrap}
+  .tag{
+    font-size:11.5px;font-weight:800;letter-spacing:-.01em;
+    padding:4px 8px;border-radius:8px;background:var(--line-2);color:var(--ink-3);
+  }
+  .tag.dec{background:#FFF3E0;color:#C77400}
+  .tag.year{background:var(--blue-soft);color:var(--blue-strong)}
+  .tag.est{background:#F4F1FF;color:#6B4DE6}
+  .item-toggle{
+    font-size:12.5px;font-weight:700;color:var(--ink-3);
+    display:inline-flex;align-items:center;gap:3px;padding:4px 0;
+  }
+  .item-toggle .caret{transition:transform .22s ease;display:inline-block;font-size:10px}
+  .item.is-open .item-toggle .caret{transform:rotate(180deg)}
+  .item-body{
+    display:none;padding:0 16px 16px;
+    border-top:1px dashed var(--line);margin-top:0;
+  }
+  .item.is-open .item-body{display:block;animation:fadeIn .2s ease both}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  .item-body p{
+    margin:12px 0 0;font-size:13px;color:var(--ink-2);line-height:1.68;letter-spacing:-.01em;
+  }
+  .item-body p b{color:var(--ink);font-weight:800}
+  .steps{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+  .steps li{
+    position:relative;padding-left:26px;font-size:12.5px;color:var(--ink-2);
+    line-height:1.55;letter-spacing:-.01em;
+  }
+  .steps li .n{
+    position:absolute;left:0;top:1px;width:18px;height:18px;border-radius:100px;
+    background:var(--line-2);color:var(--ink-2);
+    font-size:10.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;
+  }
+  .go-link{
+    margin-top:14px;display:inline-flex;align-items:center;gap:6px;
+    min-height:44px;padding:0 15px;border-radius:12px;
+    background:var(--blue-soft);color:var(--blue-strong);
+    font-size:13.5px;font-weight:800;letter-spacing:-.01em;text-decoration:none;
+    transition:background .15s ease;
+  }
+  .go-link:active{background:#D6E9FF}
+  .go-link .arr{font-size:12px}
+
+  /* 보너스/추가 카드 */
+  .bonus{
+    border-radius:var(--radius);border:1px dashed #DCE3EB;background:#FAFCFE;
+    padding:16px;display:flex;gap:12px;align-items:flex-start;
+  }
+  .bonus .ico{font-size:20px;line-height:1.2}
+  .bonus .bx{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .bonus .bt{font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+  .bonus .bd{font-size:12.5px;color:var(--ink-2);line-height:1.6;letter-spacing:-.01em}
+  .bonus a{
+    font-size:12.5px;font-weight:800;color:var(--blue-strong);text-decoration:none;
+    display:inline-flex;align-items:center;gap:4px;margin-top:2px;
+  }
+
+  /* 정밀 조정 */
+  .refine{
+    border:1px solid var(--line);border-radius:var(--radius);background:#fff;overflow:hidden;
+  }
+  .refine-head{
+    width:100%;display:flex;align-items:center;gap:10px;padding:15px 16px;text-align:left;
+  }
+  .refine-head .rt{font-size:14px;font-weight:800;letter-spacing:-.02em;flex:1}
+  .refine-head .rd{font-size:11.5px;color:var(--ink-3);font-weight:700}
+  .refine-head .caret{transition:transform .22s ease;color:var(--ink-3);font-size:11px}
+  .refine.is-open .refine-head .caret{transform:rotate(180deg)}
+  .refine-body{display:none;padding:2px 16px 18px}
+  .refine.is-open .refine-body{display:block}
+  .field{margin-top:14px}
+  .field:first-child{margin-top:4px}
+  .field .fl{
+    display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px;
+  }
+  .field .fl span{font-size:12.5px;font-weight:800;color:var(--ink-2);letter-spacing:-.01em}
+  .field .fl em{font-style:normal;font-size:11.5px;color:var(--ink-3);font-weight:700}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip-btn{
+    min-height:40px;padding:0 13px;border-radius:11px;
+    background:var(--line-2);color:var(--ink-2);
+    font-size:13px;font-weight:700;letter-spacing:-.02em;
+    transition:background .15s ease, color .15s ease;
+    font-variant-numeric:tabular-nums;
+  }
+  .chip-btn:active{background:#E5E8EB}
+  .chip-btn.is-on{background:var(--blue);color:#fff}
+  .switch-row{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:12px 0 0;
+  }
+  .switch-row .sl{font-size:12.5px;font-weight:700;color:var(--ink-2);letter-spacing:-.01em}
+  .switch{
+    position:relative;width:46px;height:28px;border-radius:100px;background:#D4DAE1;
+    transition:background .18s ease;flex:0 0 auto;
+  }
+  .switch::after{
+    content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:100px;
+    background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18);transition:transform .18s cubic-bezier(.22,1,.36,1);
+  }
+  .switch[aria-checked="true"]{background:var(--green)}
+  .switch[aria-checked="true"]::after{transform:translateX(18px)}
+
+  /* 공유 */
+  .share-box{
+    border-radius:var(--radius);background:#F8FAFC;border:1px solid var(--line);
+    padding:16px;display:flex;flex-direction:column;gap:10px;
+  }
+  .share-box .sh{font-size:14px;font-weight:900;letter-spacing:-.02em}
+  .share-box .sd{font-size:12.5px;color:var(--ink-3);letter-spacing:-.01em;margin-top:-4px}
+  .share-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .share-grid .btn{min-height:50px;font-size:14px;border-radius:13px;font-weight:800}
+  .share-grid .wide{grid-column:1 / -1}
+
+  /* 유튜브 배너 */
+  .yt{
+    display:flex;align-items:center;gap:12px;
+    border-radius:var(--radius);padding:14px 14px 14px 12px;
+    background:linear-gradient(120deg,#1C1C1E 0%,#2B2B2E 100%);
+    color:#fff;text-decoration:none;
+    box-shadow:0 10px 24px rgba(20,20,22,.20);
+    transition:transform .14s ease;
+  }
+  .yt:active{transform:scale(.99)}
+  .yt .play{
+    flex:0 0 auto;width:44px;height:44px;border-radius:12px;
+    background:#FF0033;display:inline-flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 12px rgba(255,0,51,.36);
+  }
+  .yt .play svg{width:16px;height:16px;fill:#fff}
+  .yt .ytx{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .yt .ytt{font-size:13.5px;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+  .yt .yts{font-size:11.5px;color:rgba(255,255,255,.62);font-weight:600;letter-spacing:-.01em}
+  .yt .arr{margin-left:auto;color:rgba(255,255,255,.5);font-size:14px;padding-left:4px}
+
+  /* 면책 */
+  .disclaimer{
+    font-size:11.5px;color:var(--ink-3);line-height:1.7;letter-spacing:-.01em;
+    padding:6px 4px 0;
+  }
+  .disclaimer b{color:var(--ink-2);font-weight:800}
+  .disclaimer a{color:var(--ink-3);text-decoration:underline;text-underline-offset:2px}
+
+  /* 광고 슬롯 자리 */
+  .ad-slot{margin:16px 0;display:flex;justify-content:center}
+  .ad-slot:empty{min-height:0}
+
+  /* 토스트 */
+  .toast{
+    position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);
+    background:rgba(25,31,40,.94);color:#fff;
+    font-size:13.5px;font-weight:700;letter-spacing:-.01em;
+    padding:13px 18px;border-radius:14px;
+    box-shadow:0 10px 30px rgba(0,0,0,.24);
+    opacity:0;pointer-events:none;transition:opacity .22s ease, transform .22s ease;
+    z-index:100;max-width:calc(100vw - 40px);text-align:center;
+  }
+  .toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <button class="icon-btn" id="backBtn" aria-label="뒤로 가기" hidden>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true">₩</span>
+        <span>연말정산 30초 계산기</span>
+      </div>
+      <span class="step-pill" id="stepPill" hidden>1 / 5</span>
+    </div>
+    <div class="progress" role="progressbar" aria-label="진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressWrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- ============ 시작 화면 ============ -->
+    <section class="screen is-active" id="screenIntro" aria-label="시작">
+      <div class="intro">
+        <span class="eyebrow">🎯 2026년 12월 기준 · 5문항</span>
+        <h1>12월 31일 지나면<br><span class="hl">그냥 0원</span>이 되는 돈</h1>
+        <p class="lead">5개만 눌러 주세요. 30초 뒤에 내가 이번 달에 챙길 수 있는 돈이 얼마인지 알려드릴게요.</p>
+
+        <div class="preview-list">
+          <div class="pl"><span class="pl-ico" aria-hidden="true">🦷</span><span class="pl-t">건강검진·스케일링</span><span class="pl-d">12.31 마감</span></div>
+          <div class="pl"><span class="pl-ico" aria-hidden="true">🏠</span><span class="pl-t">월세 세액공제</span><span class="pl-d">15~17%</span></div>
+          <div class="pl"><span class="pl-ico" aria-hidden="true">💳</span><span class="pl-t">카드 소득공제</span><span class="pl-d">신용 15%·체크 30%</span></div>
+          <div class="pl"><span class="pl-ico" aria-hidden="true">🎁</span><span class="pl-t">고향사랑기부</span><span class="pl-d">10만 원 전액 공제</span></div>
+          <div class="pl"><span class="pl-ico" aria-hidden="true">⚡</span><span class="pl-t">한전 에너지캐시백</span><span class="pl-d">최대 120원/kWh</span></div>
+        </div>
+
+        <div class="intro-illus">
+          <span class="big" aria-hidden="true">💰</span>
+          <div class="txt">12월 31일 지나면 <b>그냥 0원</b>이에요.<br><b>30초면 내 금액이 나옵니다.</b></div>
+        </div>
+
+        <div class="intro-foot">
+          <button class="btn btn-primary" id="startBtn">30초 만에 계산하기 →</button>
+          <p class="fine">무료 · 회원가입 없음 · 개인정보 저장 안 함</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 질문 화면 ============ -->
+    <section class="screen" id="screenQ" aria-label="질문">
+      <div class="question">
+        <div class="q-head">
+          <span class="q-no" id="qNo">Q1</span>
+          <h2 class="q-title" id="qTitle"></h2>
+          <p class="q-sub" id="qSub"></p>
+        </div>
+        <div class="options" id="qOptions" role="radiogroup" aria-labelledby="qTitle"></div>
+        <div class="q-foot inline">
+          <p class="fine">정확히 몰라도 괜찮아요. 비슷한 쪽을 고르면 됩니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 결과 화면 ============ -->
+    <section class="screen" id="screenResult" aria-label="결과">
+      <div class="result" id="resultRoot">
+
+        <div class="hero">
+          <div class="hero-label"><span aria-hidden="true">💸</span> 12월 31일 전에 챙길 돈</div>
+          <div class="hero-amount num"><span id="totalAmount">0</span><span class="unit">원</span></div>
+          <div class="hero-sub" id="heroSub"></div>
+          <div class="hero-split">
+            <div class="chip">
+              <span class="k">12월 안에 행동</span>
+              <span class="v num" id="decAmount">0<small>원</small></span>
+            </div>
+            <div class="chip">
+              <span class="k">연말정산 환급</span>
+              <span class="v num" id="yearAmount">0<small>원</small></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ====================================================================
+             [AdSense] 광고 슬롯 (2) — 결과 상단
+             승인 후 아래 주석을 풀고 data-ad-slot 값을 채우세요.
+             <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+                  data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+             <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+             ==================================================================== -->
+        <div class="ad-slot" aria-hidden="true"></div>
+
+        <div class="section-head">
+          <h2>바로 실행 체크리스트</h2>
+          <span class="count" id="doneCount">0 / 6 완료</span>
+        </div>
+        <div id="itemsRoot"></div>
+
+        <div class="bonus">
+          <span class="ico" aria-hidden="true">🎁</span>
+          <div class="bx">
+            <span class="bt">보너스 · 잊고 있던 카드포인트 찾기</span>
+            <span class="bd">카드포인트는 적립일부터 5년이 지나면 매달 조금씩 사라져요. 통합조회로 한 번에 확인하고 계좌로 받으세요.</span>
+            <a href="https://www.cardpoint.or.kr" target="_blank" rel="noopener">카드포인트 통합조회 바로가기 <span class="arr">↗</span></a>
+          </div>
+        </div>
+
+        <!-- 정밀 조정 -->
+        <div class="refine" id="refine">
+          <button class="refine-head" id="refineHead" aria-expanded="false" aria-controls="refineBody">
+            <span class="rt">내 금액으로 더 정확하게</span>
+            <span class="rd" id="refineNote">기본값 사용 중</span>
+            <span class="caret" aria-hidden="true">▼</span>
+          </button>
+          <div class="refine-body" id="refineBody">
+            <div class="field">
+              <div class="fl"><span>연 총급여</span><em>월급 × 12 기준</em></div>
+              <div class="chips" data-field="salary">
+                <button class="chip-btn" data-val="30000000">3,000만</button>
+                <button class="chip-btn" data-val="40000000">4,000만</button>
+                <button class="chip-btn" data-val="50000000">5,000만</button>
+                <button class="chip-btn" data-val="60000000">6,000만</button>
+                <button class="chip-btn" data-val="70000000">7,000만</button>
+                <button class="chip-btn" data-val="85000000">8,500만</button>
+              </div>
+            </div>
+            <div class="field" id="fieldRent">
+              <div class="fl"><span>한 달 월세</span><em>관리비 제외</em></div>
+              <div class="chips" data-field="rent">
+                <button class="chip-btn" data-val="300000">30만</button>
+                <button class="chip-btn" data-val="400000">40만</button>
+                <button class="chip-btn" data-val="500000">50만</button>
+                <button class="chip-btn" data-val="600000">60만</button>
+                <button class="chip-btn" data-val="700000">70만</button>
+                <button class="chip-btn" data-val="800000">80만</button>
+                <button class="chip-btn" data-val="1000000">100만</button>
+              </div>
+            </div>
+            <div class="field">
+              <div class="fl"><span>한 해 카드·현금영수증 사용액</span><em>대략이면 OK</em></div>
+              <div class="chips" data-field="spend">
+                <button class="chip-btn" data-val="12000000">1,200만</button>
+                <button class="chip-btn" data-val="18000000">1,800만</button>
+                <button class="chip-btn" data-val="24000000">2,400만</button>
+                <button class="chip-btn" data-val="36000000">3,600만</button>
+                <button class="chip-btn" data-val="48000000">4,800만</button>
+              </div>
+            </div>
+            <div class="switch-row">
+              <span class="sl">올해 스케일링은 이미 받았어요</span>
+              <button class="switch" id="scalingSwitch" role="switch" aria-checked="false" aria-label="올해 스케일링 수진 여부"></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 공유 -->
+        <div class="share-box">
+          <span class="sh">결과 공유하기</span>
+          <span class="sd">친구가 이 링크로 열면 같은 결과가 나와요.</span>
+          <div class="share-grid">
+            <button class="btn btn-outline" id="copyLink">링크 복사</button>
+            <button class="btn btn-outline" id="copyText">공유 문구 복사</button>
+            <button class="btn btn-line wide" id="shareBtn">카카오톡·SNS로 공유하기</button>
+          </div>
+        </div>
+
+        <!-- ====================================================================
+             [AdSense] 광고 슬롯 (3) — 공유 박스 아래
+             <ins class="adsbygoogle" style="display:block" ...></ins>
+             ==================================================================== -->
+        <div class="ad-slot" aria-hidden="true"></div>
+
+        <a class="yt" href="https://youtu.be/0-QREraYGhc" target="_blank" rel="noopener">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="ytx">
+            <span class="ytt">돈버는 1분꿀팁<br>2분 총정리 영상 보기</span>
+            <span class="yts">이 계산기 항목을 영상으로 한 번에</span>
+          </span>
+          <span class="arr" aria-hidden="true">›</span>
+        </a>
+
+        <button class="btn btn-ghost" id="restartBtn">다시 계산하기</button>
+
+        <p class="disclaimer">
+          <b>이 계산기는 2026년 12월 15일 기준 공개 자료로 만든 참고용 도구예요.</b>
+          금액은 소득·지출·가구 상황에 따라 달라지는 <b>추정치</b>이고, 일부 항목(검진비 상당액, 절감률)은 평균값을 가정했습니다.
+          세액공제는 실제 결정세액을 넘을 수 없으며, 최종 금액은
+          <a href="https://www.hometax.go.kr" target="_blank" rel="noopener">홈택스</a> 연말정산 미리보기나 회사 정산으로 확인하세요.
+          세무 자문이 아닙니다.
+        </p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* =========================================================
+     1. 상태
+     ========================================================= */
+  var DEFAULTS = { salary: 40000000, rent: 500000, spend: 24000000 };
+
+  var state = {
+    birth: null,      // 'even' | 'odd'
+    housing: null,    // 'rent_low' | 'rent_high' | 'own'
+    pay: null,        // 'credit' | 'check' | 'half'
+    gift: null,       // 'none' | 'under10' | 'over10'
+    cashback: null,   // 'yes' | 'no'
+    salary: DEFAULTS.salary,
+    rent: DEFAULTS.rent,
+    spend: DEFAULTS.spend,
+    scalingDone: false
+  };
+
+  /* =========================================================
+     2. 질문 정의
+     ========================================================= */
+  var QUESTIONS = [
+    {
+      key: 'birth',
+      title: '태어난 해는 짝수년인가요?',
+      sub: '2026년 국가건강검진은 짝수년도 출생자가 대상이에요.',
+      options: [
+        { v:'even', emoji:'🗓️', label:'짝수년', hint:'예: 1998 · 2000 · 2002 · 2004년생' },
+        { v:'odd',  emoji:'🗓️', label:'홀수년', hint:'예: 1997 · 1999 · 2001 · 2003년생' }
+      ]
+    },
+    {
+      key: 'housing',
+      title: '지금 사는 집은요?',
+      sub: '월세 세액공제는 총급여 8천만 원 이하 무주택 세대주(세대원)가 대상이에요.',
+      options: [
+        { v:'rent_low',  emoji:'🏠', label:'월세 살아요', hint:'총급여 8천만 원 이하' },
+        { v:'rent_high', emoji:'🏠', label:'월세지만 총급여 8천만 원 초과', hint:'월세 공제는 대상 아님' },
+        { v:'own',       emoji:'🏡', label:'자가·전세예요', hint:'월세 공제 없음' }
+      ]
+    },
+    {
+      key: 'pay',
+      title: '주로 쓰는 결제 수단은?',
+      sub: '신용카드 15%, 체크카드·현금영수증 30% — 공제율이 두 배 차이예요.',
+      options: [
+        { v:'credit', emoji:'💳', label:'신용카드 위주', hint:'한 달 지출의 80% 이상' },
+        { v:'check',  emoji:'🏧', label:'체크카드·현금영수증 위주', hint:'한 달 지출의 70% 이상' },
+        { v:'half',   emoji:'⚖️', label:'반반 써요', hint:'신용·체크 비슷하게' }
+      ]
+    },
+    {
+      key: 'gift',
+      title: '올해 고향사랑기부 했나요?',
+      sub: '10만 원까지 전액, 10~20만 원은 44% 세액공제. 12월 31일까지가 올해 몫이에요.',
+      options: [
+        { v:'none',    emoji:'🎁', label:'아직 안 했어요', hint:'지금 10만 원이 가장 이득' },
+        { v:'under10', emoji:'🎁', label:'10만 원 이하로 했어요', hint:'10만 원 더 넣으면 44% 구간' },
+        { v:'over10',  emoji:'🎁', label:'10만 원 넘게 했어요', hint:'이미 최대 구간 활용' }
+      ]
+    },
+    {
+      key: 'cashback',
+      title: '한전 에너지캐시백, 가입했나요?',
+      sub: '12월 검침분까지 1kWh당 최대 120원(한시 확대). 12월이 마지막이에요.',
+      options: [
+        { v:'yes', emoji:'⚡', label:'가입했어요', hint:'12월 검침분까지 자동 적용' },
+        { v:'no',  emoji:'⚡', label:'안 했어요 · 잘 모르겠어요', hint:'검침일 전에 신청하면 OK' }
+      ]
+    }
+  ];
+
+  /* =========================================================
+     3. DOM
+     ========================================================= */
+  var $ = function(id){ return document.getElementById(id); };
+  var screens = { intro: $('screenIntro'), q: $('screenQ'), result: $('screenResult') };
+  var qNoEl = $('qNo'), qTitleEl = $('qTitle'), qSubEl = $('qSub'), qOptionsEl = $('qOptions');
+  var stepPill = $('stepPill'), progressBar = $('progressBar'), progressWrap = $('progressWrap');
+  var backBtn = $('backBtn'), topbar = $('topbar');
+  var toastEl = $('toast');
+
+  var current = -1;        // 현재 질문 인덱스
+  var lastRendered = null; // 결과 재계산용
+  var doneMap = {};        // 체크리스트 완료 상태
+
+  /* =========================================================
+     4. 유틸
+     ========================================================= */
+  function fmt(n){
+    return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function man(n){
+    var v = Math.round(n / 10000);
+    return fmt(v) + '만 원';
+  }
+  function clamp(n, min, max){ return Math.max(min, Math.min(max, n)); }
+
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('is-on'); }, 2200);
+  }
+
+  /* =========================================================
+     5. 화면 전환
+     ========================================================= */
+  function showScreen(name, isBack){
+    Object.keys(screens).forEach(function(k){
+      var el = screens[k];
+      el.classList.remove('is-active');
+      el.classList.remove('is-back');
+    });
+    var el = screens[name];
+    el.classList.add('is-active');
+    if (isBack) el.classList.add('is-back');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+
+    // 상단바 상태
+    if (name === 'intro'){
+      stepPill.hidden = true;
+      backBtn.hidden = true;
+      setProgress(0);
+    } else if (name === 'q'){
+      stepPill.hidden = false;
+      backBtn.hidden = false;
+      syncQuestionChrome();
+    } else {
+      stepPill.hidden = true;
+      backBtn.hidden = false;
+      setProgress(100);
+    }
+  }
+  function setProgress(pct){
+    progressBar.style.width = pct + '%';
+    progressWrap.setAttribute('aria-valuenow', String(Math.round(pct)));
+  }
+  function syncQuestionChrome(){
+    stepPill.textContent = (current + 1) + ' / ' + QUESTIONS.length;
+    setProgress((current / QUESTIONS.length) * 100 + 4);
+  }
+
+  /* =========================================================
+     6. 질문 렌더
+     ========================================================= */
+  function renderQuestion(i, isBack){
+    current = i;
+    var q = QUESTIONS[i];
+    qNoEl.textContent = 'Q' + (i + 1);
+    qTitleEl.textContent = q.title;
+    qSubEl.textContent = q.sub;
+    qOptionsEl.innerHTML = '';
+
+    q.options.forEach(function(opt){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt' + (state[q.key] === opt.v ? ' is-selected' : '');
+      b.setAttribute('role', 'radio');
+      b.setAttribute('aria-checked', state[q.key] === opt.v ? 'true' : 'false');
+      b.innerHTML =
+        '<span class="emoji" aria-hidden="true">' + opt.emoji + '</span>' +
+        '<span class="body">' +
+          '<span class="label">' + opt.label + '</span>' +
+          '<span class="hint">' + opt.hint + '</span>' +
+        '</span>' +
+        '<span class="radio" aria-hidden="true"></span>';
+      b.addEventListener('click', function(){
+        state[q.key] = opt.v;
+        Array.prototype.forEach.call(qOptionsEl.children, function(c){
+          c.classList.remove('is-selected');
+          c.setAttribute('aria-checked','false');
+        });
+        b.classList.add('is-selected');
+        b.setAttribute('aria-checked','true');
+        // 선택 후 자동 진행 (짧은 지연으로 선택이 보이게)
+        setTimeout(function(){ advance(); }, 190);
+      });
+      qOptionsEl.appendChild(b);
+    });
+
+    showScreen('q', isBack);
+  }
+
+  function advance(){
+    if (current < QUESTIONS.length - 1){
+      renderQuestion(current + 1, false);
+    } else {
+      openResult();
+    }
+  }
+
+  /* =========================================================
+     7. 계산 로직
+     ========================================================= */
+  function cardDeduction(salary, credit, check){
+    var minUse = salary * 0.25;
+    var raw;
+    if (credit >= minUse){
+      raw = credit * 0.15 + check * 0.30 - minUse * 0.15;
+    } else {
+      raw = credit * 0.15 + check * 0.30 - (credit * 0.15 + (minUse - credit) * 0.30);
+    }
+    var cap = salary <= 70000000 ? 3000000 : 2500000;
+    return Math.max(0, Math.min(raw, cap));
+  }
+
+  function paySplit(pay, total){
+    if (pay === 'credit') return { credit: total * 0.80, check: total * 0.20 };
+    if (pay === 'check')  return { credit: total * 0.30, check: total * 0.70 };
+    return { credit: total * 0.50, check: total * 0.50 };
+  }
+
+  function calc(){
+    var s = state;
+    var items = [];
+
+    /* ---- ① 건강검진 + 스케일링 ---- */
+    // 스케일링: 만 19세 이상 연 1회, 본인부담 30% ≈ 1만 8천 원 (총 진료비 6만 원 기준 → 보험 부담 4만 2천 원)
+    var scalingAmt = s.scalingDone ? 0 : 42000;
+    items.push({
+      id: 'scaling',
+      emoji: '🦷',
+      title: '건강보험 스케일링 1회',
+      amount: scalingAmt,
+      kind: 'dec',
+      action: s.scalingDone
+        ? '올해 이미 받으셨네요. 이 항목은 0원으로 계산했어요.'
+        : '12월 31일 전에 치과 한 번. 본인부담 약 1만 8천 원만 내면 돼요.',
+      detail: '<p>만 19세 이상이면 건강보험이 적용돼 <b>연 1회</b> 스케일링을 받을 수 있어요. 기간은 1월 1일~12월 31일이고 <b>다음 해로 넘어가지 않아요(이월 없음)</b>.</p>' +
+              '<p>본인부담은 30%로 약 <b>1만 8천 원</b>, 나머지 약 <b>4만 2천 원은 건강보험이 부담</b>합니다(총 진료비 약 6만 원 기준 추정). 위 금액이 그 보험 부담분이에요.</p>',
+      steps: [
+        '치과에 "스케일링 건강보험 적용"으로 예약 (12월은 마감이 빨라요)',
+        '신분증 지참, 본인부담 약 1만 8천 원 결제',
+        '올해 이미 받았다면 재적용이 안 되니 수진 이력 확인'
+      ],
+      link: { label: '건강보험공단에서 확인', url: 'https://www.nhis.or.kr' }
+    });
+
+    // 국가건강검진: 2026년 대상 = 짝수년 출생자
+    if (s.birth === 'even'){
+      items.push({
+        id: 'checkup',
+        emoji: '🩺',
+        title: '2026 국가건강검진',
+        amount: 60000,
+        kind: 'dec',
+        action: '짝수년 출생자는 올해 일반·구강검진이 무료예요. 12월 31일까지 마감.',
+        detail: '<p>2026년 일반건강검진·구강검진 대상은 <b>짝수년도 출생자</b>예요. 검진기간은 1.1~12.31이고 <b>따로 연장되지 않아요</b>.</p>' +
+                '<p>검진 비용은 전액 공단 부담이라 내는 돈은 0원. 민간 검진 기준 <b>약 6만 원 상당(추정)</b>으로 계산했어요.</p>',
+        steps: [
+          'The건강보험 앱 또는 1577-1000에서 대상 여부·검진기관 확인',
+          '12월은 예약이 몰려요 — 먼저 전화로 자리 확인',
+          '검진 전날 밤 9시 이후 금식'
+        ],
+        link: { label: 'The건강보험 바로가기', url: 'https://www.nhis.or.kr' }
+      });
+    } else if (s.birth === 'odd'){
+      items.push({
+        id: 'checkup',
+        emoji: '🩺',
+        title: '국가건강검진',
+        amount: 0,
+        kind: 'dec',
+        action: '홀수년 출생자는 2026년 검진 대상이 아니에요. (2027년 대상)',
+        detail: '<p>국가건강검진은 출생 연도 짝·홀수로 해마다 대상이 바뀌어요. 올해는 대상이 아니라 <b>0원</b>으로 계산했어요.</p>' +
+                '<p>대신 스케일링은 출생 연도와 상관없이 <b>올해도 받을 수 있어요</b>.</p>',
+        steps: [ '2027년 검진 대상 — 내년 1월에 미리 예약해 두기' ],
+        link: null
+      });
+    }
+
+    /* ---- ② 월세 세액공제 ---- */
+    var rentCredit = 0;
+    var rentRate = 0;
+    var rentBase = 0;
+    if (s.housing === 'rent_low' && s.salary <= 80000000){
+      rentRate = s.salary <= 55000000 ? 0.17 : 0.15;
+      rentBase = Math.min(s.rent * 12, 10000000);
+      rentCredit = rentBase * rentRate;
+      items.push({
+        id: 'rent',
+        emoji: '🏠',
+        title: '월세 세액공제',
+        amount: rentCredit,
+        kind: 'year',
+        action: '12월 31일까지 낸 월세까지 올해 공제 대상 — 서류만 챙기면 끝.',
+        detail: '<p>총급여 8천만 원 이하 무주택 세대주(세대주가 관련 공제를 받지 않으면 세대원)가 대상이에요. <b>월세액의 ' + (rentRate*100) + '%</b>를 세금에서 직접 깎아 줍니다' +
+                (rentRate === 0.17 ? '(총급여 5,500만 원 이하 구간).' : '(총급여 5,500만 원 초과~8천만 원 이하 구간. 5,500만 원 이하면 17%).') + '</p>' +
+                '<p>연 월세 <b>' + fmt(s.rent*12) + '원</b> → 공제 대상 <b>' + fmt(rentBase) + '원</b>(연 1,000만 원 한도) → 세액공제 <b>' + fmt(rentCredit) + '원</b>. 지방소득세 10%까지 포함하면 실제 환급 효과는 약 ' + fmt(rentCredit * 1.1) + '원이에요.</p>' +
+                '<p>낼 세금이 공제액보다 적으면 그만큼만 줄어들고, 남은 금액이 다음 해로 넘어가지는 않아요.</p>',
+        steps: [
+          '임대차계약서 사본 + 주민등록등본 + 계좌이체 내역 준비',
+          '12월 월세도 12.31까지 계좌이체로 납부 (현금 납부는 증빙이 어려워요)',
+          '연말정산 때 회사에 제출 — 간소화에 없는 민간 임대는 직접 제출'
+        ],
+        link: { label: '홈택스 연말정산 안내', url: 'https://www.hometax.go.kr' }
+      });
+    } else {
+      var why = (s.housing === 'own') ? '자가·전세라 월세 세액공제 대상이 아니에요.'
+              : '총급여 8천만 원을 넘어 월세 세액공제 대상이 아니에요.';
+      items.push({
+        id: 'rent',
+        emoji: '🏠',
+        title: '월세 세액공제',
+        amount: 0,
+        kind: 'year',
+        action: why,
+        detail: '<p>월세 세액공제는 <b>총급여 8천만 원 이하 + 무주택 세대</b>가 요건이에요. 요건에 해당하지 않아 0원으로 계산했어요.</p>' +
+                '<p>대신 전세라면 <b>주택임차차입금 원리금 상환액 소득공제</b>, 자가라면 <b>주택담보대출 이자 소득공제</b>를 확인해 보세요.</p>',
+        steps: [ '홈택스 연말정산 미리보기에서 내 공제 항목 확인' ],
+        link: { label: '홈택스 바로가기', url: 'https://www.hometax.go.kr' }
+      });
+    }
+
+    /* ---- ③ 카드 소득공제 (12월 결제수단 전환) ---- */
+    var split = paySplit(s.pay, s.spend);
+    var ded1 = cardDeduction(s.salary, split.credit, split.check);
+    var switchAmt = s.pay === 'credit' ? 1000000 : (s.pay === 'half' ? 500000 : 0);
+    var ded2 = cardDeduction(s.salary, split.credit - switchAmt, split.check + switchAmt);
+    var extraDed = Math.max(0, ded2 - ded1);
+    var cardBenefit = extraDed * 0.15;   // 한계세율 15% 가정
+    var capAmt = s.salary <= 70000000 ? 3000000 : 2500000;
+
+    var cardAction, cardDetailExtra;
+    if (s.pay === 'check'){
+      cardAction = '이미 체크카드·현금영수증 위주 — 지금 방식이 가장 유리해요.';
+      cardDetailExtra = '<p>이미 공제율 30% 구간을 쓰고 있어서, 12월에 더 바꿔서 얻을 금액은 없어요. <b>한도(연 ' + fmt(capAmt) + '원)를 넘지 않게</b>만 확인하세요.</p>';
+    } else if (extraDed > 0) {
+      cardAction = '12월 남은 지출 ' + man(switchAmt) + '을 체크카드·현금영수증으로 바꿔 보세요.';
+      cardDetailExtra = '<p>같은 돈을 써도 신용카드 15%, 체크카드·현금영수증은 <b>30%</b>가 공제돼요. 12월 남은 지출 ' + man(switchAmt) + '을 체크카드로 돌리면 소득공제가 <b>' + fmt(extraDed) + '원</b> 늘어나요.</p>';
+    } else {
+      cardAction = '지금 조합에선 결제수단을 바꿔도 소득공제가 늘지 않아요.';
+      cardDetailExtra = '<p>총급여의 25%를 넘는 지출에는 이미 <b>체크카드 30%</b> 구간이 적용되고 있어서, 12월에 수단을 바꿔도 늘어나는 공제가 없어요. 대신 <b>전통시장·대중교통(40%)</b>을 쓰면 한도 밖에서 더 공제받을 수 있어요.</p>';
+    }
+    items.push({
+      id: 'card',
+      emoji: '💳',
+      title: '카드 소득공제 · 12월 결제수단',
+      amount: cardBenefit,
+      kind: 'dec',
+      action: cardAction,
+      detail: '<p>총급여의 <b>25%를 넘게 쓴 금액</b>에 대해 신용카드 15%, 체크카드·현금영수증 30%를 소득공제해요(총급여 7천만 원 이하 한도 연 ' + fmt(capAmt) + '원).</p>' +
+              '<p>내 예상: 한 해 사용액 <b>' + fmt(s.spend) + '원</b>(신용 ' + fmt(split.credit) + ' · 체크 ' + fmt(split.check) + ') → 예상 소득공제 <b>' + fmt(ded1) + '원</b>.</p>' +
+              cardDetailExtra +
+              '<p>위 금액은 소득공제 증가분에 한계세율 15%를 적용한 <b>세금 절감 추정치</b>예요.</p>',
+      steps: [
+        '12월 결제는 체크카드·현금영수증으로 (공제율 두 배)',
+        '전통시장·대중교통은 40% — 한도 넘는 부분에 추가 공제',
+        '홈택스 연말정산 미리보기로 지금까지 사용액 확인'
+      ],
+      link: { label: '홈택스에서 사용액 확인', url: 'https://www.hometax.go.kr' }
+    });
+
+    /* ---- ④ 고향사랑기부 ---- */
+    var giftAmt = 0, giftTitle = '고향사랑기부', giftAction = '', giftSteps = [], giftDetail = '';
+    if (s.gift === 'none'){
+      giftAmt = 130000;
+      giftAction = '10만 원 기부 → 세액공제 10만 + 답례품 3만. 12월 31일까지.';
+      giftDetail = '<p>10만 원까지는 <b>전액 세액공제</b>(지방소득세 포함 10만 원)에 <b>답례품 3만 원</b>까지 받아요. 그래서 10만 원 기부의 실익은 약 <b>13만 원</b>이에요.</p>' +
+                   '<p>10~20만 원 구간은 44%, 20만 원 초과분은 16.5% 공제. 주민등록상 거주 지역(광역·기초)에는 기부할 수 없고, 연 2,000만 원까지예요. <b>12월 31일까지 기부해야 올해 공제</b>됩니다.</p>';
+      giftSteps = [
+        '고향사랑e음에서 지역 고르고 10만 원 기부(카드 결제)',
+        '답례품 3만 원어치 선택 (한우·쌀·과일·지역상품권 등)',
+        '기부 내역은 연말정산 간소화에 자동 반영'
+      ];
+    } else if (s.gift === 'under10'){
+      giftAmt = 74000;
+      giftTitle = '고향사랑기부 10만 원 추가';
+      giftAction = '10~20만 원 구간은 44% — 10만 원 더 넣으면 공제 4.4만 + 답례품 3만.';
+      giftDetail = '<p>이미 10만 원 이하로 기부했으니, <b>10만 원을 더 넣으면 10~20만 원 구간 44%</b>가 적용돼요. 세액공제 4만 4천 원 + 답례품 3만 원 = 약 <b>7만 4천 원</b>.</p>' +
+                   '<p>다만 10만 원 → 20만 원으로 늘리면 실제 부담은 5만 6천 원 늘고 답례품은 3만 원만 늘어나요. 실익만 보면 10만 원이 가장 좋아요.</p>';
+      giftSteps = [
+        '고향사랑e음에서 10만 원 추가 기부 (다른 지자체도 누적 합산)',
+        '답례품 3만 원어치 추가 선택',
+        '12월 31일까지 기부해야 2026년 귀속 공제'
+      ];
+    } else {
+      giftAmt = 0;
+      giftTitle = '고향사랑기부';
+      giftAction = '이미 10만 원 넘게 기부 — 올해 몫은 최대 구간까지 활용했어요.';
+      giftDetail = '<p>10만 원 초과 20만 원 이하 구간(44%)까지 활용한 상태예요. 20만 원 초과분은 16.5% 공제라 실익이 줄어들어 <b>0원</b>으로 계산했어요.</p>' +
+                   '<p>답례품(기부액의 30% 한도)을 아직 안 받았다면 고향사랑e음에서 확인해 보세요. 답례품 포인트는 5년간 쓸 수 있어요.</p>';
+      giftSteps = [
+        '고향사랑e음에서 답례품 포인트·유효기간 확인',
+        '내년 기부는 1월부터 새 한도(연 2,000만 원)로 다시 시작'
+      ];
+    }
+    items.push({
+      id: 'gift', emoji: '🎁', title: giftTitle, amount: giftAmt, kind: 'dec',
+      action: giftAction, detail: giftDetail, steps: giftSteps,
+      link: { label: '고향사랑e음 바로가기', url: 'https://www.ilovegohyang.go.kr' }
+    });
+
+    /* ---- ⑤ 에너지캐시백 ---- */
+    // 12월 검침분 한시 확대: 절감률 1~3% 30원 … 20~30% 120원. 지난 2년 평균 350kWh, 5% 절감 가정 → 17.5kWh × 80원
+    var cbBase = 350, cbCut = 0.05, cbUnit = 80;
+    var cbAmt = Math.round(cbBase * cbCut * cbUnit);
+    items.push({
+      id: 'cashback',
+      emoji: '⚡',
+      title: '한전 에너지캐시백',
+      amount: s.cashback === 'no' ? cbAmt : 0,
+      kind: 'dec',
+      action: s.cashback === 'no'
+        ? '우리 집 검침일 전날까지 가입하면 12월 검침분부터 확대 단가가 적용돼요.'
+        : '이미 가입 — 12월 검침분까지 확대 단가 자동 적용. 검침일만 확인하세요.',
+      detail: '<p>2026년 7~12월 검침분에 한해 <b>1kWh당 30~120원</b>으로 확대됐고, <b>1%만 덜 써도</b> 지급돼요(원래는 3% 이상). 12월 검침분이 마지막이에요.</p>' +
+              '<p>지난 2년 같은 기간 평균 350kWh인 집이 5% 줄였다고 가정하면 약 <b>' + fmt(cbAmt) + '원</b>(80원/kWh). 많이 아끼면 최대 120원/kWh까지 올라가요. 다음 달 전기요금에서 차감됩니다.</p>' +
+              '<p>신청한 날이 포함된 검침 기간부터 계산되고 <b>지나간 기간은 소급되지 않아요</b>. 검침일이 15일이면 12월 14일까지 신청해야 12월 검침분을 받아요.</p>',
+      steps: [
+        '전기요금 고지서나 한전ON에서 우리 집 검침일 확인',
+        '에너지마켓플레이스(en-ter.co.kr)에서 무료 가입 — 검침일 전날까지',
+        '12월은 조명·대기전력·세탁만 줄여도 3~5% 가능'
+      ],
+      link: { label: '에너지마켓플레이스 바로가기', url: 'https://en-ter.co.kr' }
+    });
+
+    var total = items.reduce(function(a, it){ return a + it.amount; }, 0);
+    var decTotal = items.filter(function(it){ return it.kind === 'dec'; }).reduce(function(a, it){ return a + it.amount; }, 0);
+    var yearTotal = items.filter(function(it){ return it.kind === 'year'; }).reduce(function(a, it){ return a + it.amount; }, 0);
+
+    return { items: items, total: total, dec: decTotal, year: yearTotal };
+  }
+
+  /* =========================================================
+     8. 결과 렌더
+     ========================================================= */
+  var animatedTotal = 0;
+
+  function countUp(el, to){
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || to === 0){ el.textContent = fmt(to); return; }
+    var from = animatedTotal;
+    var start = null;
+    var dur = 900;
+    function step(ts){
+      if (!start) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(from + (to - from) * e);
+      if (p < 1) requestAnimationFrame(step);
+      else { el.textContent = fmt(to); animatedTotal = to; }
+    }
+    requestAnimationFrame(step);
+  }
+
+  function renderResult(animate){
+    var r = calc();
+    lastRendered = r;
+
+    $('heroSub').textContent = '체크리스트 ' + r.items.length + '개 · 12월 31일까지 순서대로 하나씩';
+    if (animate === false) $('totalAmount').textContent = fmt(r.total);
+    else countUp($('totalAmount'), r.total);
+    $('decAmount').innerHTML = fmt(r.dec) + '<small>원</small>';
+    $('yearAmount').innerHTML = fmt(r.year) + '<small>원</small>';
+
+    // 체크리스트
+    var root = $('itemsRoot');
+    root.innerHTML = '';
+    r.items.forEach(function(it){
+      var isDone = !!doneMap[it.id];
+      var card = document.createElement('div');
+      card.className = 'item' + (isDone ? ' is-done' : '') + (isDone ? '' : '');
+      card.setAttribute('data-id', it.id);
+
+      var kindTag = it.kind === 'dec'
+        ? '<span class="tag dec">12월 안에</span>'
+        : '<span class="tag year">연말정산</span>';
+      var estTag = '<span class="tag est">추정</span>';
+
+      card.innerHTML =
+        '<div class="item-head">' +
+          '<button class="check" type="button" aria-pressed="' + (isDone ? 'true' : 'false') + '" aria-label="' + it.title + ' 완료 표시">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.2 5.2L20 7"/></svg>' +
+          '</button>' +
+          '<div class="item-main">' +
+            '<div class="item-top">' +
+              '<div class="item-title"><span class="ico" aria-hidden="true">' + it.emoji + '</span>' + it.title + '</div>' +
+              '<div class="item-amount' + (it.amount === 0 ? ' zero' : '') + ' num">' + (it.amount === 0 ? '0원' : '+' + fmt(it.amount) + '원') + '</div>' +
+            '</div>' +
+            '<div class="item-action">' + it.action + '</div>' +
+            '<div class="item-meta">' + kindTag + estTag +
+              '<button class="item-toggle" type="button" aria-expanded="false">자세히 <span class="caret" aria-hidden="true">▼</span></button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="item-body">' + it.detail +
+          (it.steps && it.steps.length
+            ? '<ol class="steps">' + it.steps.map(function(s, i){
+                return '<li><span class="n">' + (i+1) + '</span>' + s + '</li>';
+              }).join('') + '</ol>'
+            : '') +
+              (it.link ? '<a class="go-link" href="' + it.link.url + '" target="_blank" rel="noopener">' + it.link.label + ' <span class="arr">↗</span></a>' : '') +
+        '</div>';
+
+      // 체크 토글
+      card.querySelector('.check').addEventListener('click', function(e){
+        e.stopPropagation();
+        doneMap[it.id] = !doneMap[it.id];
+        card.classList.toggle('is-done', !!doneMap[it.id]);
+        this.setAttribute('aria-pressed', doneMap[it.id] ? 'true' : 'false');
+        updateDoneCount();
+      });
+
+      // 펼치기
+      var toggle = card.querySelector('.item-toggle');
+      toggle.addEventListener('click', function(){
+        card.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', card.classList.contains('is-open') ? 'true' : 'false');
+      });
+
+      root.appendChild(card);
+    });
+
+    updateDoneCount();
+    syncRefineChips();
+  }
+
+  function updateDoneCount(){
+    var total = lastRendered ? lastRendered.items.length : 6;
+    var n = Object.keys(doneMap).filter(function(k){ return doneMap[k]; }).length;
+    $('doneCount').textContent = n + ' / ' + total + ' 완료';
+  }
+
+  /* =========================================================
+     9. 정밀 조정
+     ========================================================= */
+  function syncRefineChips(){
+    // 총급여
+    var qa = function(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); };
+    qa('.chips[data-field="salary"] .chip-btn').forEach(function(b){
+      b.classList.toggle('is-on', Number(b.dataset.val) === state.salary);
+    });
+    qa('.chips[data-field="rent"] .chip-btn').forEach(function(b){
+      b.classList.toggle('is-on', Number(b.dataset.val) === state.rent);
+    });
+    qa('.chips[data-field="spend"] .chip-btn').forEach(function(b){
+      b.classList.toggle('is-on', Number(b.dataset.val) === state.spend);
+    });
+    $('fieldRent').style.display = (state.housing === 'rent_low' || state.housing === 'rent_high') ? '' : 'none';
+
+    var isDefault = state.salary === DEFAULTS.salary && state.rent === DEFAULTS.rent &&
+                    state.spend === DEFAULTS.spend && !state.scalingDone;
+    $('refineNote').textContent = isDefault ? '기본값 사용 중' : '내 값 반영됨';
+    $('scalingSwitch').setAttribute('aria-checked', state.scalingDone ? 'true' : 'false');
+  }
+
+  function bindRefine(){
+    Array.prototype.slice.call(document.querySelectorAll('.chips')).forEach(function(group){
+      var field = group.dataset.field;
+      Array.prototype.slice.call(group.querySelectorAll('.chip-btn')).forEach(function(b){
+        b.addEventListener('click', function(){
+          var v = Number(b.dataset.val);
+          if (field === 'salary') state.salary = v;
+          if (field === 'rent') state.rent = v;
+          if (field === 'spend') state.spend = v;
+          renderResult();
+        });
+      });
+    });
+    $('refineHead').addEventListener('click', function(){
+      var box = $('refine');
+      var open = box.classList.toggle('is-open');
+      this.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    $('scalingSwitch').addEventListener('click', function(){
+      state.scalingDone = !state.scalingDone;
+      renderResult();
+    });
+  }
+
+  /* =========================================================
+     10. 결과 열기 + 공유
+     ========================================================= */
+  function openResult(){
+    animatedTotal = 0;
+    renderResult(false);
+    $('totalAmount').textContent = '0';
+    showScreen('result', false);
+    countUp($('totalAmount'), lastRendered.total);
+    if (history.replaceState) {
+      try { history.replaceState(null, '', location.pathname + '?' + shareQuery() + '#result'); } catch(e){}
+    }
+  }
+
+  function shareQuery(){
+    var p = new URLSearchParams();
+    p.set('b', state.birth || '');
+    p.set('h', state.housing || '');
+    p.set('p', state.pay || '');
+    p.set('g', state.gift || '');
+    p.set('c', state.cashback || '');
+    p.set('s', state.salary);
+    p.set('r', state.rent);
+    p.set('x', state.spend);
+    if (state.scalingDone) p.set('sd', '1');
+    return p.toString();
+  }
+
+  function shareUrl(){
+    var base = location.origin + location.pathname;
+    if (location.protocol === 'file:') base = location.href.split('?')[0];
+    return base + '?' + shareQuery();
+  }
+
+  function shareText(){
+    var total = lastRendered ? lastRendered.total : 0;
+    return '12월 31일 지나면 그냥 0원 💸\n' +
+           '내가 챙길 돈 계산해 보니 ' + fmt(total) + '원 나왔어요.\n' +
+           '30초면 끝 👇\n' + shareUrl() + '\n\n' +
+           '#연말정산 #12월 #돈버는1분꿀팁';
+  }
+
+  function copy(text, okMsg){
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); toast(okMsg); } catch(e){ toast('복사가 안 됐어요. 길게 눌러 복사해 주세요.'); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast(okMsg); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  function bindShare(){
+    $('copyLink').addEventListener('click', function(){
+      copy(shareUrl(), '링크를 복사했어요. 붙여넣기만 하면 돼요!');
+    });
+    $('copyText').addEventListener('click', function(){
+      copy(shareText(), '공유 문구를 복사했어요!');
+    });
+    $('shareBtn').addEventListener('click', function(){
+      var data = {
+        title: '12월 31일 전에 챙길 돈, 30초 계산기',
+        text: shareText(),
+        url: shareUrl()
+      };
+      if (navigator.share){
+        navigator.share(data).catch(function(){});
+      } else {
+        copy(shareText(), '공유 문구를 복사했어요. 카카오톡에 붙여넣어 주세요!');
+      }
+    });
+  }
+
+  /* =========================================================
+     11. URL 복원
+     ========================================================= */
+  function restoreFromUrl(){
+    if (!location.search || location.search.length < 4) return false;
+    var p = new URLSearchParams(location.search);
+    var keys = { b:'birth', h:'housing', p:'pay', g:'gift', c:'cashback' };
+    var ok = true;
+    Object.keys(keys).forEach(function(k){
+      var v = p.get(k);
+      if (v) state[keys[k]] = v;
+      else if (k !== 'c') ok = false;
+    });
+    if (!state.birth || !state.housing || !state.pay || !state.gift || !state.cashback) return false;
+    if (p.get('s')) state.salary = clamp(Number(p.get('s')) || DEFAULTS.salary, 0, 300000000);
+    if (p.get('r')) state.rent = clamp(Number(p.get('r')) || DEFAULTS.rent, 0, 5000000);
+    if (p.get('x')) state.spend = clamp(Number(p.get('x')) || DEFAULTS.spend, 0, 300000000);
+    if (p.get('sd') === '1') state.scalingDone = true;
+    return ok;
+  }
+
+  /* =========================================================
+     12. 초기화
+     ========================================================= */
+  function init(){
+    $('startBtn').addEventListener('click', function(){
+      renderQuestion(0, false);
+    });
+    backBtn.addEventListener('click', function(){
+      if (screens.result.classList.contains('is-active')){
+        renderQuestion(QUESTIONS.length - 1, true);
+        return;
+      }
+      if (current > 0){
+        renderQuestion(current - 1, true);
+      } else {
+        showScreen('intro', true);
+      }
+    });
+    $('restartBtn').addEventListener('click', function(){
+      state.birth = state.housing = state.pay = state.gift = state.cashback = null;
+      state.salary = DEFAULTS.salary;
+      state.rent = DEFAULTS.rent;
+      state.spend = DEFAULTS.spend;
+      state.scalingDone = false;
+      doneMap = {};
+      animatedTotal = 0;
+      if (history.replaceState) { try { history.replaceState(null, '', location.pathname); } catch(e){} }
+      showScreen('intro', true);
+    });
+
+    window.addEventListener('scroll', function(){
+      topbar.classList.toggle('scrolled', window.scrollY > 4);
+    }, { passive: true });
+
+    bindRefine();
+    bindShare();
+
+    if (restoreFromUrl()){
+      openResult();
+    } else {
+      showScreen('intro', false);
+    }
+  }
+
+  if (document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
