@@ -1,0 +1,61 @@
+{
+  "name": "돈버는 1분꿀팁 — 무료 도구 5종",
+  "short_name": "1분꿀팁 도구함",
+  "description": "설치·가입 없이 바로 쓰는 무료 웹도구 모음. 고교 내신 등급·수능 D-day 계산기, 학교생활 밈 캐릭터 테스트, 연말정산·놓친 돈 30초 계산기, 연말 썸·연애 타입 테스트, 영수증 A4 자동 정리.",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F2F4F6",
+  "theme_color": "#3182F6",
+  "categories": ["utilities", "productivity", "education"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "고교 내신 등급 · 수능 D-day 계산기",
+      "short_name": "내신 계산기",
+      "url": "/grade-calc/",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "2026 학교생활 밈 캐릭터 테스트",
+      "short_name": "학교 밈 테스트",
+      "url": "/school-meme-test/",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "12월 연말정산 · 놓친 돈 30초 계산기",
+      "short_name": "연말정산 계산기",
+      "url": "/yearend-money-check/",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "연말 썸 · 연애 타입 테스트",
+      "short_name": "연애 타입 테스트",
+      "url": "/love-type-test/",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "영수증 A4 자동 정리",
+      "short_name": "영수증 정리",
+      "url": "/receipt-a4-organizer/",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+/* 돈버는 1분꿀팁 — PWA 공용 스타일 (설치 안내 배너 + 안내 시트) */
+
+.pwa-install{
+  position:relative;
+  display:flex;align-items:center;
+  box-sizing:border-box;
+  width:calc(100% - 32px);max-width:600px;
+  margin:18px auto 26px;
+  padding:12px 12px 12px 14px;
+  background:#FFFFFF;color:#191F28;
+  border:1px solid rgba(25,31,40,.08);
+  border-radius:18px;
+  box-shadow:0 2px 8px rgba(17,24,39,.05),0 12px 28px rgba(17,24,39,.07);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif;
+  font-size:14px;line-height:1.4;letter-spacing:-.3px;
+  text-align:left;
+  z-index:5;
+}
+.wrap > .pwa-install{
+  width:100%;max-width:none;margin:0 0 6px;
+}
+
+.pwa-install-main{
+  all:unset;
+  box-sizing:border-box;
+  display:flex;align-items:center;gap:12px;
+  flex:1 1 auto;min-width:0;
+  cursor:pointer;
+  font:inherit;color:inherit;text-align:left;
+  border-radius:12px;
+  -webkit-tap-highlight-color:transparent;
+}
+.pwa-install-main:focus-visible{outline:3px solid rgba(49,130,246,.4);outline-offset:4px;}
+.pwa-install-ico{
+  flex:0 0 auto;width:40px;height:40px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  background:#E8F3FF;font-size:20px;line-height:1;
+}
+.pwa-install-copy{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto;}
+.pwa-install-copy strong{
+  font-size:14.5px;font-weight:800;letter-spacing:-.4px;color:#191F28;line-height:1.3;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.pwa-install-copy small{
+  font-size:12px;font-weight:600;color:#8B95A1;letter-spacing:-.2px;line-height:1.35;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.pwa-install-cta{
+  flex:0 0 auto;margin-left:auto;
+  padding:7px 13px;border-radius:999px;
+  background:#3182F6;color:#FFFFFF;
+  font-size:12.5px;font-weight:800;letter-spacing:-.2px;line-height:1.2;
+  box-shadow:0 2px 6px rgba(49,130,246,.28);
+}
+.pwa-install-close{
+  all:unset;
+  box-sizing:border-box;
+  flex:0 0 auto;
+  display:flex;align-items:center;justify-content:center;
+  width:24px;height:24px;margin-left:8px;
+  border-radius:50%;
+  background:#F2F4F6;color:#8B95A1;
+  font-family:inherit;font-size:11px;font-weight:800;line-height:1;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.pwa-install-close:focus-visible{outline:3px solid rgba(49,130,246,.4);outline-offset:2px;}
+
+/* ── 안내 시트 ── */
+.pwa-sheet-back{
+  position:fixed;inset:0;z-index:2147483000;
+  display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(15,23,42,.48);
+  opacity:0;transition:opacity .16s ease;
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif;
+  color:#191F28;text-align:left;letter-spacing:-.3px;line-height:1.55;
+}
+.pwa-sheet-back.is-open{opacity:1;}
+.pwa-sheet{
+  box-sizing:border-box;
+  width:100%;max-width:480px;
+  background:#FFFFFF;
+  border-radius:24px 24px 0 0;
+  padding:22px 20px calc(20px + env(safe-area-inset-bottom));
+  box-shadow:0 -8px 40px rgba(15,23,42,.18);
+  transform:translateY(18px);transition:transform .18s ease;
+  max-height:88vh;overflow-y:auto;
+}
+.pwa-sheet-back.is-open .pwa-sheet{transform:translateY(0);}
+.pwa-sheet-emoji{
+  width:44px;height:44px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  background:#E8F3FF;font-size:22px;line-height:1;
+  margin-bottom:12px;
+}
+.pwa-sheet h3{
+  margin:0 0 6px;font-size:19px;font-weight:800;letter-spacing:-.6px;line-height:1.35;color:#191F28;
+}
+.pwa-sheet-lead{
+  margin:0 0 14px;font-size:13.5px;font-weight:600;color:#4E5968;letter-spacing:-.2px;line-height:1.55;
+}
+.pwa-sheet-steps{
+  margin:0 0 18px;padding:0;list-style:none;counter-reset:pwa-step;
+  display:flex;flex-direction:column;gap:9px;
+}
+.pwa-sheet-steps li{
+  counter-increment:pwa-step;
+  position:relative;padding-left:32px;
+  font-size:14px;font-weight:600;color:#333D4B;letter-spacing:-.25px;line-height:1.5;
+}
+.pwa-sheet-steps li::before{
+  content:counter(pwa-step);
+  position:absolute;left:0;top:1px;
+  width:22px;height:22px;border-radius:50%;
+  background:#E8F3FF;color:#1B64DA;
+  font-size:12px;font-weight:800;line-height:22px;text-align:center;
+}
+.pwa-sheet-steps b{font-weight:800;color:#191F28;}
+.pwa-sheet-steps .pwa-share{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:20px;height:20px;margin:0 2px;vertical-align:-3px;
+  border:1.5px solid #3182F6;border-radius:6px;
+  color:#3182F6;font-size:11px;font-weight:800;line-height:1;
+}
+.pwa-sheet-ok{
+  all:unset;
+  box-sizing:border-box;
+  display:block;width:100%;
+  padding:14px 16px;border-radius:14px;
+  background:#3182F6;color:#FFFFFF;
+  font:inherit;font-size:15px;font-weight:800;letter-spacing:-.3px;text-align:center;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  box-shadow:0 4px 12px rgba(49,130,246,.28);
+}
+.pwa-sheet-ok:focus-visible{outline:3px solid rgba(49,130,246,.4);outline-offset:3px;}
+
+@media (min-width:600px){
+  .pwa-sheet-back{align-items:center;padding:24px;}
+  .pwa-sheet{border-radius:24px;padding-bottom:22px;}
+}
+@media (prefers-reduced-motion:reduce){
+  .pwa-sheet-back,.pwa-sheet{transition:none;}
+}
