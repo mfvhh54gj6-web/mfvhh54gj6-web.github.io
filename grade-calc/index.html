@@ -751,10 +751,14 @@
     // 1등급씩 올린다고 가정 → 필요한 과목 수
     var k = Math.ceil(need - 1e-9);
     var after = (sum - k) / n;
-    el.simOut.innerHTML = "지금 <b>" + avg.toFixed(2) + "등급</b> → 목표 <b>" + target.toFixed(2) +
-      "등급</b>까지 등급 총합을 " + (Math.round(need * 10) / 10) + "만큼 낮춰야 해요.<br>" +
-      "쉽게 말해 <b>" + k + "과목</b>에서 등급을 1씩 올리면 평균 <b>" + after.toFixed(2) +
-      "등급</b>이 돼요.";
+    var head = "지금 <b>" + avg.toFixed(2) + "등급</b> → 목표 <b>" + target.toFixed(2) + "등급</b>";
+    if (k === 1) {
+      el.simOut.innerHTML = head + "까지 <b>1과목</b>에서 등급 하나만 올리면 평균 <b>" + after.toFixed(2) +
+        "등급</b>이 돼요.";
+    } else {
+      el.simOut.innerHTML = head + "까지 등급 총합을 " + (Math.round(need * 10) / 10) + "만큼 낮춰야 해요.<br>" +
+        "쉽게 말해 <b>" + k + "과목</b>에서 등급을 1씩 올리면 평균 <b>" + after.toFixed(2) + "등급</b>이 돼요.";
+    }
   }
 
   /* ───────────────── 기준표 ───────────────── */
