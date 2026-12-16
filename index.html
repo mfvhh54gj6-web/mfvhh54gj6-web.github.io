@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>무료 도구 3종 | 돈버는 1분꿀팁</title>
-<meta name="description" content="설치·가입 없이 바로 쓰는 무료 웹도구 모음. 12월 연말정산·놓친 돈 30초 계산기, 연말 썸·연애 타입 테스트, 영수증 A4 자동 정리까지.">
+<title>무료 도구 5종 | 돈버는 1분꿀팁</title>
+<meta name="description" content="설치·가입 없이 바로 쓰는 무료 웹도구 모음. 고교 내신 등급·수능 D-day 계산기, 학교생활 밈 캐릭터 테스트, 연말정산·놓친 돈 30초 계산기, 연말 썸·연애 타입 테스트, 영수증 A4 자동 정리까지.">
 <meta name="theme-color" content="#F2F4F6">
 <meta property="og:type" content="website">
-<meta property="og:title" content="무료 도구 3종 | 돈버는 1분꿀팁">
-<meta property="og:description" content="연말정산 계산기 · 연애 타입 테스트 · 영수증 A4 정리. 가입 없이 바로, 휴대폰에서도.">
+<meta property="og:title" content="무료 도구 5종 | 돈버는 1분꿀팁">
+<meta property="og:description" content="내신 등급·수능 D-day 계산기 · 학교생활 밈 테스트 · 연말정산 계산기 · 연애 타입 테스트 · 영수증 A4 정리. 가입 없이 바로, 휴대폰에서도.">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%B0%3C/text%3E%3C/svg%3E">
@@ -24,6 +24,10 @@
     --coral-soft:#FFEFF1;
     --slate:#2F6BFF;
     --slate-soft:#EAF0FF;
+    --mint:#00A98F;
+    --mint-soft:#E3F8F3;
+    --grape:#7C5CFF;
+    --grape-soft:#F0ECFF;
     --ink:#191F28;
     --ink-2:#4E5968;
     --ink-3:#8B95A1;
@@ -92,6 +96,8 @@
   .badge.blue{background:var(--blue-soft)}
   .badge.coral{background:var(--coral-soft)}
   .badge.slate{background:var(--slate-soft)}
+  .badge.mint{background:var(--mint-soft)}
+  .badge.grape{background:var(--grape-soft)}
   .tool h2{
     font-size:17.5px;font-weight:800;letter-spacing:-.6px;line-height:1.35;
     margin:0;
@@ -111,6 +117,8 @@
   .go b{color:var(--blue)}
   .tool.coral .go b{color:var(--coral)}
   .tool.slate .go b{color:var(--slate)}
+  .tool.mint .go b{color:var(--mint)}
+  .tool.grape .go b{color:var(--grape)}
   .arrow{
     width:26px;height:26px;border-radius:50%;
     display:flex;align-items:center;justify-content:center;
@@ -168,7 +176,38 @@
   </header>
 
   <section class="section">
-    <h2 class="section-title">도구 <span>3개</span></h2>
+    <h2 class="section-title">학생용 <span>2개 · 단톡방 공유용</span></h2>
+    <div class="cards">
+
+      <a class="tool mint" href="./grade-calc/">
+        <div class="top">
+          <div class="badge mint">📊</div>
+          <div>
+            <h2>고교 내신 등급<br>· 수능 D-day 계산기</h2>
+            <span class="tag">5등급제·9등급제 · 무제한 과목</span>
+          </div>
+        </div>
+        <p>등수나 원점수만 넣으면 과목별 내신 등급과 평균 내신이 바로 나와요. 목표 등급까지 몇 과목을 올려야 하는지, 수능 D-day까지 한 화면에.</p>
+        <div class="go"><b>내신 계산하기</b><span class="arrow">→</span></div>
+      </a>
+
+      <a class="tool grape" href="./school-meme-test/">
+        <div class="top">
+          <div class="badge grape">🏫</div>
+          <div>
+            <h2>2026 학교생활<br>밈 캐릭터 테스트</h2>
+            <span class="tag">10문항 · 1분 · 결과 8유형</span>
+          </div>
+        </div>
+        <p>급식·쉬는 시간·수행평가·단톡방으로 알아보는 교실 속 내 포지션. 찰떡 친구와 살짝 안 맞는 친구 유형까지, 결과는 카톡 공유.</p>
+        <div class="go"><b>테스트 시작하기</b><span class="arrow">→</span></div>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">생활 도구 <span>3개</span></h2>
     <div class="cards">
 
       <a class="tool blue wide" href="./yearend-money-check/">
@@ -237,6 +276,7 @@
 
   <footer>
     <b>쓰는 방법</b> — 위 도구를 누르면 바로 열려요. 즐겨찾기나 카톡 '나에게 보내기'로 저장해 두면 필요할 때 1분 만에 꺼내 쓸 수 있어요.<br>
+    <b>친구에게</b> — 내신 계산기 결과나 밈 테스트 결과는 버튼 한 번으로 카톡·인스타에 공유할 수 있어요.<br>
     <b>개인정보</b> — 모든 계산과 이미지 처리는 이용자의 브라우저 안에서만 이루어지며, 입력값과 사진은 어디에도 저장·전송되지 않습니다. 쿠키·광고 정책은 <a href="./privacy/" style="color:#1B64DA;font-weight:700;text-decoration:underline">개인정보처리방침</a>에서 확인하세요.<br>
     © 2026 돈버는 1분꿀팁
   </footer>

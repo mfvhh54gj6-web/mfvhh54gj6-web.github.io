@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>고교 내신 등급 계산기 · 수능 D-day (5등급제·9등급제) | 무료</title>
+<meta name="description" content="과목별 석차·수강자수 또는 원점수·평균·표준편차만 넣으면 내신 등급(5등급제·9등급제)과 평균 내신이 바로 계산됩니다. 2028·2029학년도 수능 D-day와 목표 등급 시뮬레이션까지. 가입 없이 무료.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="📊 고교 내신 등급 계산기 · 수능 D-day">
+<meta property="og:description" content="등수만 넣으면 5등급제·9등급제 내신 등급과 평균 내신이 3초 만에. 수능 D-day까지 한 화면에.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F2F4F6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%8A%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --blue:#3182F6;
+    --blue-strong:#1B64DA;
+    --blue-soft:#E8F3FF;
+    --green:#0E9F6E;
+    --green-soft:#E7F7EF;
+    --amber:#C77700;
+    --amber-soft:#FFF4E5;
+    --red:#D14343;
+    --red-soft:#FFEFF1;
+    --ink:#191F28;
+    --ink-2:#4E5968;
+    --ink-3:#8B95A1;
+    --line:#E5E8EB;
+    --line-2:#F2F4F6;
+    --card:#FFFFFF;
+    --bg:#F2F4F6;
+    --radius:20px;
+    --shadow:0 1px 2px rgba(17,24,39,.04), 0 8px 24px rgba(17,24,39,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.55;
+    word-break:keep-all;overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+    padding-bottom:104px;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:720px;margin:0 auto;padding:0 18px 40px}
+  .card{
+    background:var(--card);border-radius:var(--radius);
+    border:1px solid rgba(229,232,235,.9);
+    box-shadow:var(--shadow);
+    padding:18px;margin-top:12px;
+  }
+  h1,h2,h3{margin:0;letter-spacing:-.6px}
+  .topnav{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:16px 2px 0;font-size:13.5px;color:var(--ink-2);font-weight:700;
+  }
+  .topnav a{display:inline-flex;align-items:center;gap:5px;padding:6px 2px}
+  .topnav .chip{
+    font-size:11.5px;font-weight:800;color:var(--blue-strong);
+    background:var(--blue-soft);border-radius:999px;padding:5px 10px;letter-spacing:-.2px;
+  }
+  header.hero{padding:22px 2px 4px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:12.5px;font-weight:800;letter-spacing:-.2px;
+    color:var(--blue-strong);background:var(--blue-soft);
+    padding:6px 11px;border-radius:999px;
+  }
+  .hero h1{font-size:29px;line-height:1.28;font-weight:800;margin:12px 0 8px;letter-spacing:-1.1px}
+  .hero h1 em{font-style:normal;color:var(--blue)}
+  .hero p{margin:0;color:var(--ink-2);font-size:14.5px;letter-spacing:-.3px}
+
+  /* ---------- D-day ---------- */
+  .dday{display:block;padding:16px 18px 14px}
+  .dday .top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .dday .k{display:block;font-size:12.5px;font-weight:800;color:var(--ink-3);letter-spacing:-.1px}
+  .dday strong{
+    display:block;font-size:38px;line-height:1.1;font-weight:800;letter-spacing:-1.6px;
+    font-variant-numeric:tabular-nums;margin-top:2px;
+  }
+  .dday .sub{display:block;font-size:12.5px;color:var(--ink-3);margin-top:4px;letter-spacing:-.2px}
+  .dday select{
+    flex:0 0 auto;max-width:150px;
+    font:inherit;font-size:12.5px;font-weight:800;color:var(--ink-2);letter-spacing:-.2px;
+    border:1px solid var(--line);background:#FAFBFC;border-radius:12px;
+    padding:9px 10px;appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238B95A1'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 10px center;padding-right:24px;
+  }
+  .sat{color:var(--red);font-weight:800}
+
+  /* ---------- section head ---------- */
+  .row-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .row-head h2{font-size:15.5px;font-weight:800;letter-spacing:-.4px}
+  .hint{font-size:12px;color:var(--ink-3);letter-spacing:-.2px;line-height:1.5}
+  .row-head .hint{text-align:right}
+
+  /* ---------- segmented ---------- */
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--line-2);border-radius:14px;padding:5px}
+  .seg button{
+    font:inherit;font-size:13.5px;font-weight:800;letter-spacing:-.3px;color:var(--ink-3);
+    background:transparent;border:0;border-radius:10px;padding:10px 6px;cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.3;
+    transition:background .15s ease,color .15s ease,box-shadow .15s ease;
+  }
+  .seg button small{font-size:10.5px;font-weight:700;opacity:.75;letter-spacing:-.1px}
+  .seg button.on{background:#fff;color:var(--blue-strong);box-shadow:0 1px 3px rgba(17,24,39,.08)}
+  .seg.sm{margin-top:2px}
+
+  /* ---------- subject rows ---------- */
+  .srow{border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:9px;background:#FCFCFD}
+  .srow.bad{border-color:#F6C9CD;background:#FFFCFC}
+  .srow-top{display:flex;align-items:center;gap:8px}
+  .srow-top .name{
+    flex:1;min-width:0;font:inherit;font-size:14.5px;font-weight:800;letter-spacing:-.3px;
+    border:0;background:transparent;padding:4px 2px;color:var(--ink);
+    border-bottom:1px dashed transparent;
+  }
+  .srow-top .name:focus{outline:none;border-bottom-color:var(--line)}
+  .gchip{
+    flex:0 0 auto;font-size:13px;font-weight:800;letter-spacing:-.3px;
+    padding:5px 10px;border-radius:999px;background:var(--line-2);color:var(--ink-3);
+    font-variant-numeric:tabular-nums;
+  }
+  .del{
+    flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:0;background:transparent;
+    color:var(--ink-3);font-size:18px;line-height:1;cursor:pointer;font-family:inherit;
+  }
+  .del:hover{background:var(--line-2);color:var(--ink-2)}
+  .fields{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:9px}
+  .fields label{display:block;font-size:11.5px;font-weight:700;color:var(--ink-3);letter-spacing:-.1px}
+  .fields input{
+    width:100%;margin-top:3px;font:inherit;font-size:15px;font-weight:700;
+    font-variant-numeric:tabular-nums;color:var(--ink);
+    border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 10px;
+    appearance:none;-moz-appearance:textfield;
+  }
+  .fields input::-webkit-outer-spin-button,
+  .fields input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .fields input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(49,130,246,.12)}
+  .fields input::placeholder{color:#C3CAD3;font-weight:600}
+  .srow .pct{font-size:11.5px;font-weight:700;color:var(--ink-3);margin-top:7px;letter-spacing:-.1px}
+  .srow .pct b{color:var(--blue-strong);font-weight:800}
+  .addrow{display:flex;gap:8px;margin-top:12px}
+  .btn{
+    font:inherit;font-weight:800;letter-spacing:-.3px;border:0;cursor:pointer;
+    border-radius:14px;padding:13px 16px;font-size:14.5px;
+  }
+  .btn.block{display:block;width:100%}
+  .btn.ghost{background:#F4F6F8;color:var(--ink-2);flex:1;font-size:13.5px;padding:11px 12px}
+  .btn.ghost:active{background:#EBEFF3}
+  .btn.primary{background:var(--blue);color:#fff}
+  .btn.primary:active{background:var(--blue-strong)}
+  .fine{font-size:11.5px;color:var(--ink-3);margin:10px 0 0;letter-spacing:-.2px;line-height:1.5}
+
+  /* ---------- result ---------- */
+  .result{padding:20px 18px 18px;background:linear-gradient(180deg,#fff 0%,#FBFCFE 100%)}
+  .avgwrap{display:flex;align-items:flex-end;gap:8px}
+  .avgwrap .lbl{font-size:13px;font-weight:800;color:var(--ink-3);letter-spacing:-.2px;padding-bottom:7px}
+  .avgwrap strong{
+    font-size:46px;line-height:1;font-weight:800;letter-spacing:-2px;color:var(--blue-strong);
+    font-variant-numeric:tabular-nums;
+  }
+  .avgwrap .u{font-size:16px;font-weight:800;color:var(--blue-strong);padding-bottom:5px;letter-spacing:-.4px}
+  .avgsub{font-size:12.5px;color:var(--ink-3);margin-top:7px;letter-spacing:-.2px}
+  .avgsub b{color:var(--ink-2);font-weight:800}
+  .wline{font-size:12.5px;color:var(--ink-2);margin-top:3px;letter-spacing:-.2px}
+  .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+  .chips span{
+    font-size:12px;font-weight:800;letter-spacing:-.2px;padding:5px 9px;border-radius:9px;
+    background:var(--line-2);color:var(--ink-2);font-variant-numeric:tabular-nums;
+  }
+  .sim{margin-top:16px;padding-top:14px;border-top:1px solid var(--line-2)}
+  .sim .t{font-size:13.5px;font-weight:800;letter-spacing:-.3px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .sim .t input{
+    width:86px;font:inherit;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;
+    text-align:right;color:var(--blue-strong);
+    border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;appearance:none;
+  }
+  .sim .t input:focus{outline:none;border-color:var(--blue)}
+  .sim p{margin:9px 0 0;font-size:13px;color:var(--ink-2);line-height:1.6;letter-spacing:-.2px}
+  .sim p b{color:var(--ink);font-weight:800}
+  .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+  .btns .btn{padding:13px 10px;font-size:14px}
+
+  /* ---------- table ---------- */
+  details.card{padding:0;overflow:hidden}
+  details.card > summary{
+    list-style:none;cursor:pointer;padding:16px 18px;font-size:14.5px;font-weight:800;letter-spacing:-.4px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  details.card > summary::-webkit-details-marker{display:none}
+  details.card > summary::after{content:"＋";color:var(--ink-3);font-weight:700}
+  details.card[open] > summary::after{content:"－"}
+  .tbl{padding:0 14px 16px;overflow-x:auto}
+  table{border-collapse:collapse;width:100%;font-size:12.5px;font-variant-numeric:tabular-nums}
+  th,td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--line-2);letter-spacing:-.2px}
+  th{color:var(--ink-3);font-weight:800;font-size:11.5px;background:#FAFBFC;border-bottom:1px solid var(--line)}
+  td:first-child,th:first-child{text-align:left;font-weight:800}
+  tr.on td{background:#F5F9FF}
+  .tblnote{font-size:11.5px;color:var(--ink-3);padding:0 18px 16px;margin:0;line-height:1.6}
+  .ad-slot{margin-top:12px}
+
+  /* ---------- sticky ---------- */
+  .sticky{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;
+    display:none;align-items:center;gap:10px;
+    padding:12px max(18px,env(safe-area-inset-left)) calc(12px + env(safe-area-inset-bottom));
+    background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(12px);
+    border-top:1px solid var(--line);
+  }
+  .sticky.show{display:flex;justify-content:center}
+  .sticky .inner{display:flex;align-items:baseline;gap:8px;max-width:720px;width:100%;justify-content:center}
+  .sticky span{font-size:13px;font-weight:800;color:var(--ink-3);letter-spacing:-.2px}
+  .sticky b{font-size:26px;font-weight:800;letter-spacing:-1px;color:var(--blue-strong);font-variant-numeric:tabular-nums}
+  .sticky em{font-style:normal;font-size:12.5px;color:var(--ink-3);font-weight:700}
+
+  /* ---------- footer ---------- */
+  footer{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-3);line-height:1.75;letter-spacing:-.2px}
+  footer b{color:var(--ink-2);font-weight:800}
+  footer .fl{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;font-weight:800}
+  footer .fl a{color:var(--blue-strong)}
+
+  .toast{
+    position:fixed;left:50%;bottom:96px;transform:translate(-50%,12px);
+    background:rgba(25,31,40,.94);color:#fff;font-size:13.5px;font-weight:800;letter-spacing:-.2px;
+    padding:11px 16px;border-radius:14px;opacity:0;pointer-events:none;
+    transition:opacity .2s ease,transform .2s ease;z-index:40;max-width:88vw;text-align:center;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (min-width:620px){
+    .hero h1{font-size:36px}
+    .hero p{font-size:15.5px}
+    .dday strong{font-size:44px}
+    .fields{grid-template-columns:repeat(4,1fr)}
+    .fields.f3{grid-template-columns:repeat(4,1fr)}
+    body{padding-bottom:60px}
+    .sticky{position:static;background:transparent;border:0;padding:0;backdrop-filter:none}
+    .sticky.show{justify-content:flex-start;margin-top:10px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<!-- AdSense (사이트 소유권 확인 + 광고 로드) -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5931515168703925" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="topnav">
+    <a href="../">← 무료 도구 모음</a>
+    <span class="chip">고등학생 · 가입 없이 무료</span>
+  </nav>
+
+  <header class="hero">
+    <span class="eyebrow">📊 내신 · 수능</span>
+    <h1>내신 등급,<br><em>3초</em> 만에 계산</h1>
+    <p>등수나 점수만 넣으면 5등급제·9등급제로 바로 계산돼요.<br>평균 내신과 수능 D-day까지 한 화면에.</p>
+  </header>
+
+  <!-- ════════ D-day ════════ -->
+  <section class="card dday" aria-label="수능 D-day">
+    <div class="top">
+      <div>
+        <span class="k">수능까지</span>
+        <strong id="ddayNum">D-—</strong>
+        <span class="sub" id="ddayDate">날짜 불러오는 중…</span>
+      </div>
+      <select id="examSel" aria-label="수능 회차 선택"></select>
+    </div>
+  </section>
+
+  <!-- ════════ 등급제 ════════ -->
+  <section class="card" aria-label="등급제 선택">
+    <div class="row-head">
+      <h2>등급제</h2>
+      <span class="hint" id="sysHint">2025년 입학생부터 5등급제</span>
+    </div>
+    <div class="seg" id="sysSeg" role="tablist">
+      <button type="button" class="on" data-sys="5" role="tab" aria-selected="true">5등급제 <small>2025년 입학~</small></button>
+      <button type="button" data-sys="9" role="tab" aria-selected="false">9등급제 <small>2024년 입학 이전</small></button>
+    </div>
+  </section>
+
+  <!-- ════════ 입력 ════════ -->
+  <section class="card" aria-label="과목 입력">
+    <div class="row-head">
+      <h2>과목 입력</h2>
+      <span class="hint">성적표 한 줄이면 충분해요</span>
+    </div>
+    <div class="seg sm" id="modeSeg">
+      <button type="button" class="on" data-mode="rank">등수로 계산 <small>석차 · 수강자수</small></button>
+      <button type="button" data-mode="score">점수로 계산 <small>원점수 · 평균 · 표준편차</small></button>
+    </div>
+    <p class="hint" id="modeHint" style="margin:10px 0 0">석차와 수강자수를 넣으면 학교생활기록부와 같은 방식(누적 인원)으로 등급을 계산해요.</p>
+
+    <div id="rows"></div>
+
+    <div class="addrow">
+      <button type="button" class="btn ghost" id="btnAdd">+ 과목 추가</button>
+      <button type="button" class="btn ghost" id="btnReset">전체 지우기</button>
+    </div>
+    <p class="fine">입력한 값은 이 폰 브라우저에만 저장되고 서버로 전송되지 않아요.</p>
+  </section>
+
+  <!-- ════════ 결과 ════════ -->
+  <section class="card result" aria-label="계산 결과" aria-live="polite">
+    <div class="avgwrap">
+      <span class="lbl">평균 내신</span>
+      <strong id="avgVal">—</strong>
+      <span class="u">등급</span>
+    </div>
+    <div class="avgsub" id="avgSub">과목을 1개 이상 입력하면 바로 계산돼요</div>
+    <div class="wline" id="wAvg" hidden></div>
+    <div class="chips" id="chips"></div>
+
+    <div class="sim">
+      <div class="t">
+        <span>목표 평균 등급</span>
+        <input id="target" type="number" inputmode="decimal" min="1" step="0.05" value="2.0" aria-label="목표 평균 등급">
+      </div>
+      <p id="simOut">목표 등급을 넣으면 몇 과목을 올려야 하는지 알려드려요.</p>
+    </div>
+
+    <div class="btns">
+      <button type="button" class="btn ghost" id="btnCopy">결과 복사</button>
+      <button type="button" class="btn primary" id="btnShare">공유하기</button>
+    </div>
+  </section>
+
+  <!-- ════════ 기준표 ════════ -->
+  <details class="card">
+    <summary>등급 기준표 보기</summary>
+    <div class="tbl" id="tblBox"></div>
+    <p class="tblnote">교육부 「2028 대학입시제도 개편 확정안」 기준. 실제 등급은 학교의 동점자 처리 규정에 따라 달라질 수 있어요. 사회·과학 융합 선택과목 등 석차등급을 산출하지 않는 과목은 계산에서 빼세요.</p>
+  </details>
+
+  <!-- ==========================================================
+       [광고 슬롯] 결과 카드 아래 (수익률이 가장 좋은 자리)
+       AdSense 광고 단위를 만든 뒤 아래 .ad-slot 안에 붙여넣으세요.
+       예) <ins class="adsbygoogle" style="display:block"
+             data-ad-client="ca-pub-5931515168703925"
+             data-ad-slot="0000000000"
+             data-ad-format="auto" data-full-width-responsive="true"></ins>
+           <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+       ========================================================== -->
+  <div class="ad-slot" data-ad-slot="grade-bottom" aria-hidden="true"></div>
+
+  <footer>
+    <b>이렇게 써요</b> — 성적표의 석차·수강자수를 그대로 넣거나, 원점수·평균·표준편차로 예상 등급을 뽑아 보세요. 입력값은 이 폰에 저장돼서 다음에 열면 그대로 남아 있어요.<br>
+    <b>참고</b> — 계산 결과는 참고용이에요. 학교생활기록부에 기재된 등급이 항상 우선입니다.
+    <div class="fl">
+      <a href="../">← 무료 도구 모음</a>
+      <a href="../privacy/">개인정보처리방침</a>
+    </div>
+    © 2026 돈버는 1분꿀팁
+  </footer>
+
+</div>
+
+<div class="sticky" id="sticky" aria-hidden="true">
+  <div class="inner">
+    <span>평균 내신</span><b id="stickyVal">—</b><em id="stickySub"></em>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ───────────────── 등급제 정의 ───────────────── */
+  // cum: 석차누적비율(%), code: 등급별 비율(%)
+  var SYSTEMS = {
+    "5": { label: "5등급제", max: 5, cum: [10, 34, 66, 90, 100], code: [10, 24, 32, 24, 10] },
+    "9": { label: "9등급제", max: 9, cum: [4, 11, 23, 40, 60, 77, 89, 96, 100], code: [4, 7, 12, 17, 20, 17, 12, 7, 4] }
+  };
+
+  /* 수능 시행일 — 교육부·한국교육과정평가원 발표 기준 */
+  var EXAMS = [
+    { year: "2027학년도", date: "2026-11-19", who: "현 고3" },
+    { year: "2028학년도", date: "2027-11-18", who: "현 고2" },
+    { year: "2029학년도", date: "2028-11-16", who: "현 고1" }
+  ];
+
+  var state = { sys: "5", mode: "rank", target: "2.0", subjects: [] };
+  var KEY = "nagyeong_grade_calc_v1";
+
+  var el = {
+    examSel: document.getElementById("examSel"),
+    ddayNum: document.getElementById("ddayNum"),
+    ddayDate: document.getElementById("ddayDate"),
+    sysSeg: document.getElementById("sysSeg"),
+    sysHint: document.getElementById("sysHint"),
+    modeSeg: document.getElementById("modeSeg"),
+    modeHint: document.getElementById("modeHint"),
+    rows: document.getElementById("rows"),
+    btnAdd: document.getElementById("btnAdd"),
+    btnReset: document.getElementById("btnReset"),
+    avgVal: document.getElementById("avgVal"),
+    avgSub: document.getElementById("avgSub"),
+    wAvg: document.getElementById("wAvg"),
+    chips: document.getElementById("chips"),
+    target: document.getElementById("target"),
+    simOut: document.getElementById("simOut"),
+    btnCopy: document.getElementById("btnCopy"),
+    btnShare: document.getElementById("btnShare"),
+    tblBox: document.getElementById("tblBox"),
+    sticky: document.getElementById("sticky"),
+    stickyVal: document.getElementById("stickyVal"),
+    stickySub: document.getElementById("stickySub"),
+    toast: document.getElementById("toast")
+  };
+
+  var toastTimer = null;
+  function toast(msg) {
+    el.toast.textContent = msg;
+    el.toast.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.toast.classList.remove("on"); }, 2000);
+  }
+
+  /* ───────────────── 날짜 · D-day ───────────────── */
+  function pad(n) { return n < 10 ? "0" + n : String(n); }
+  function todayStr(d) {
+    d = d || new Date();
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  }
+  function daysUntil(dateStr) {
+    var p = dateStr.split("-");
+    var now = new Date();
+    var a = Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    var b = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    return Math.round((a - b) / 86400000);
+  }
+  function prettyDate(dateStr) {
+    var p = dateStr.split("-");
+    var dt = new Date(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2])));
+    var w = ["일", "월", "화", "수", "목", "금", "토"][dt.getUTCDay()];
+    return Number(p[0]) + "." + p[1] + "." + p[2] + " (" + w + ")";
+  }
+  function buildExamSelect() {
+    var html = "";
+    for (var i = 0; i < EXAMS.length; i++) {
+      html += '<option value="' + i + '">' + EXAMS[i].year + " · " + EXAMS[i].who + "</option>";
+    }
+    el.examSel.innerHTML = html;
+    // 오늘 이후 첫 회차를 기본 선택
+    var pick = EXAMS.length - 1;
+    for (var j = 0; j < EXAMS.length; j++) {
+      if (daysUntil(EXAMS[j].date) >= 0) { pick = j; break; }
+    }
+    el.examSel.value = String(pick);
+    renderDday();
+  }
+  function renderDday() {
+    var ex = EXAMS[Number(el.examSel.value) || 0];
+    var d = daysUntil(ex.date);
+    var label = d > 0 ? ("D-" + d) : (d === 0 ? "D-DAY" : ("D+" + Math.abs(d)));
+    el.ddayNum.textContent = label;
+    el.ddayNum.style.color = d < 0 ? "#8B95A1" : (d <= 30 ? "#D14343" : "#191F28");
+    var tail = d > 0 ? (d + "일 남았어요") : (d === 0 ? "오늘이에요!" : ("지난 시험이에요 · " + Math.abs(d) + "일 지남"));
+    el.ddayDate.innerHTML = ex.year + " · " + prettyDate(ex.date) + " <br>" + tail;
+  }
+
+  /* ───────────────── 등급 계산 ───────────────── */
+  function gradeFromPct(pct, sysKey) {
+    var cum = SYSTEMS[sysKey].cum;
+    for (var i = 0; i < cum.length; i++) {
+      if (pct <= cum[i] + 1e-9) { return i + 1; }
+    }
+    return cum.length;
+  }
+  // 학교생활기록부 방식: 누적 인원 = 반올림(수강자수 × 누적비율)
+  function gradeFromRank(rank, total, sysKey) {
+    var cum = SYSTEMS[sysKey].cum;
+    var n = Math.max(1, Math.round(total));
+    var prev = 0;
+    for (var i = 0; i < cum.length; i++) {
+      var c = (i === cum.length - 1) ? n : Math.round(n * cum[i] / 100);
+      if (c < prev) { c = prev; }
+      if (rank <= c) { return i + 1; }
+      prev = c;
+    }
+    return cum.length;
+  }
+  // 표준정규분포 누적확률
+  function normCdf(z) {
+    var t = 1 / (1 + 0.2316419 * Math.abs(z));
+    var d = 0.3989423 * Math.exp(-z * z / 2);
+    var p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+    return z > 0 ? 1 - p : p;
+  }
+  function num(v) {
+    if (v === null || v === undefined) { return NaN; }
+    var s = String(v).replace(/[^0-9.\-]/g, "");
+    if (s === "" || s === "." || s === "-") { return NaN; }
+    var n = Number(s);
+    return isFinite(n) ? n : NaN;
+  }
+
+  // 한 과목 계산 → {grade, pct, bad}
+  function computeRow(s, sysKey, mode) {
+    if (mode === "rank") {
+      var r = num(s.rank), t = num(s.tot);
+      if (!isFinite(r) || !isFinite(t) || t <= 0 || r < 0.5) { return null; }
+      var bad = r > t;
+      var pct = Math.min(100, (r / t) * 100);
+      return { grade: gradeFromRank(r, t, sysKey), pct: pct, bad: bad };
+    }
+    var sc = num(s.score), mean = num(s.mean), sd = num(s.sd);
+    if (!isFinite(sc) || !isFinite(mean) || !isFinite(sd) || sd <= 0) { return null; }
+    var z = (sc - mean) / sd;
+    var pct2 = (1 - normCdf(z)) * 100;
+    pct2 = Math.max(0.1, Math.min(99.9, pct2));
+    return { grade: gradeFromPct(pct2, sysKey), pct: pct2, bad: false };
+  }
+
+  function gradeStyle(g, max) {
+    var r = max > 1 ? (g - 1) / (max - 1) : 0;
+    if (r < 0.2) { return { bg: "#E7F7EF", fg: "#0E9F6E" }; }
+    if (r < 0.45) { return { bg: "#E8F3FF", fg: "#1B64DA" }; }
+    if (r < 0.7) { return { bg: "#FFF4E5", fg: "#C77700" }; }
+    return { bg: "#FFEFF1", fg: "#D14343" };
+  }
+
+  /* ───────────────── 렌더 · 저장 ───────────────── */
+  function blankSubject(name) {
+    return { name: name || "", rank: "", tot: "", cred: "", score: "", mean: "", sd: "" };
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) { return false; }
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== "object") { return false; }
+      if (o.sys === "5" || o.sys === "9") { state.sys = o.sys; }
+      if (o.mode === "rank" || o.mode === "score") { state.mode = o.mode; }
+      if (o.target) { state.target = String(o.target); }
+      if (Array.isArray(o.subjects) && o.subjects.length) {
+        state.subjects = o.subjects.slice(0, 12).map(function (s) {
+          return {
+            name: (s && s.name) || "", rank: (s && s.rank) || "", tot: (s && s.tot) || "",
+            cred: (s && s.cred) || "", score: (s && s.score) || "", mean: (s && s.mean) || "",
+            sd: (s && s.sd) || ""
+          };
+        });
+        return true;
+      }
+      return false;
+    } catch (e) { return false; }
+  }
+
+  var DEFAULT_NAMES = ["국어", "수학", "영어", "한국사", "통합사회", "통합과학"];
+
+  function renderRows() {
+    var html = "";
+    for (var i = 0; i < state.subjects.length; i++) {
+      html += rowHtml(state.subjects[i], i);
+    }
+    el.rows.innerHTML = html;
+    bindRows();
+    recalc();
+  }
+  function rowHtml(s, i) {
+    var isRank = state.mode === "rank";
+    var nameVal = (s.name || "").replace(/"/g, "&quot;");
+    var h = '<div class="srow" data-i="' + i + '">' +
+      '<div class="srow-top">' +
+        '<input class="name" type="text" value="' + nameVal + '" placeholder="과목명 (예: 수학Ⅰ)" aria-label="과목명" maxlength="20">' +
+        '<span class="gchip" data-out="chip">—</span>' +
+        '<button type="button" class="del" data-act="del" aria-label="이 과목 삭제">×</button>' +
+      "</div>";
+    if (isRank) {
+      h += '<div class="fields">' +
+        '<label>석차<input type="number" inputmode="numeric" min="1" step="1" data-f="rank" value="' + s.rank + '" placeholder="12"></label>' +
+        '<label>수강자수<input type="number" inputmode="numeric" min="1" step="1" data-f="tot" value="' + s.tot + '" placeholder="180"></label>' +
+        '<label>이수단위<input type="number" inputmode="numeric" min="1" step="1" data-f="cred" value="' + s.cred + '" placeholder="3"></label>' +
+        "</div>";
+    } else {
+      h += '<div class="fields">' +
+        '<label>원점수<input type="number" inputmode="decimal" step="0.1" data-f="score" value="' + s.score + '" placeholder="88"></label>' +
+        '<label>평균<input type="number" inputmode="decimal" step="0.1" data-f="mean" value="' + s.mean + '" placeholder="64.5"></label>' +
+        '<label>표준편차<input type="number" inputmode="decimal" step="0.1" data-f="sd" value="' + s.sd + '" placeholder="18.2"></label>' +
+        '<label>이수단위<input type="number" inputmode="numeric" min="1" step="1" data-f="cred" value="' + s.cred + '" placeholder="3"></label>' +
+        "</div>";
+    }
+    h += '<div class="pct" data-out="pct"></div></div>';
+    return h;
+  }
+
+  function bindRows() {
+    var nodes = el.rows.querySelectorAll(".srow");
+    Array.prototype.forEach.call(nodes, function (node) {
+      var i = Number(node.getAttribute("data-i"));
+      var nameInput = node.querySelector(".name");
+      nameInput.addEventListener("input", function () {
+        state.subjects[i].name = nameInput.value;
+        save();
+        renderShareText();
+      });
+      var fields = node.querySelectorAll("[data-f]");
+      Array.prototype.forEach.call(fields, function (inp) {
+        inp.addEventListener("input", function () {
+          state.subjects[i][inp.getAttribute("data-f")] = inp.value;
+          save();
+          recalc();
+        });
+        inp.addEventListener("focus", function () { inp.select && inp.select(); });
+      });
+      node.querySelector('[data-act="del"]').addEventListener("click", function () {
+        state.subjects.splice(i, 1);
+        if (!state.subjects.length) { state.subjects.push(blankSubject("국어")); }
+        save();
+        renderRows();
+      });
+    });
+  }
+
+  /* ───────────────── 계산 · 표시 ───────────────── */
+  function collect() {
+    var sys = state.sys;
+    var out = [];
+    for (var i = 0; i < state.subjects.length; i++) {
+      var r = computeRow(state.subjects[i], sys, state.mode);
+      if (r) {
+        var cred = num(state.subjects[i].cred);
+        r.cred = isFinite(cred) && cred > 0 ? cred : 1;
+        r.credGiven = isFinite(cred) && cred > 0;
+        r.name = (state.subjects[i].name || "").trim();
+        r.index = i;
+        out.push(r);
+      }
+    }
+    return out;
+  }
+
+  var lastResult = null;
+
+  function recalc() {
+    var sys = SYSTEMS[state.sys];
+    var list = collect();
+
+    // 과목별 칩
+    Array.prototype.forEach.call(el.rows.querySelectorAll(".srow"), function (node) {
+      node.classList.remove("bad");
+    });
+    for (var i = 0; i < list.length; i++) {
+      var node = el.rows.querySelector('.srow[data-i="' + list[i].index + '"]');
+      if (!node) { continue; }
+      var chip = node.querySelector('[data-out="chip"]');
+      var pctEl = node.querySelector('[data-out="pct"]');
+      var st = gradeStyle(list[i].grade, sys.max);
+      chip.textContent = list[i].grade + "등급";
+      chip.style.background = st.bg;
+      chip.style.color = st.fg;
+      pctEl.innerHTML = "석차 상위 <b>" + (Math.round(list[i].pct * 10) / 10) + "%</b> · " + sys.label;
+      if (list[i].bad) {
+        node.classList.add("bad");
+        pctEl.innerHTML = '<span style="color:#D14343">석차가 수강자수보다 커요. 다시 확인해 주세요.</span>';
+      }
+    }
+
+    var n = list.length;
+    if (!n) {
+      el.avgVal.textContent = "—";
+      el.avgSub.textContent = "과목을 1개 이상 입력하면 바로 계산돼요";
+      el.wAvg.hidden = true;
+      el.chips.innerHTML = "";
+      el.sticky.classList.remove("show");
+      el.simOut.textContent = "목표 등급을 넣으면 몇 과목을 올려야 하는지 알려드려요.";
+      lastResult = null;
+      renderShareText();
+      return;
+    }
+
+    var sum = 0, wsum = 0, wtot = 0, allCred = true;
+    for (var j = 0; j < n; j++) {
+      sum += list[j].grade;
+      wsum += list[j].grade * list[j].cred;
+      wtot += list[j].cred;
+      if (!list[j].credGiven) { allCred = false; }
+    }
+    var avg = sum / n;
+    var wavg = wavgCalc(wsum, wtot);
+    lastResult = { list: list, avg: avg, wavg: wavg, n: n, conf: allCred };
+
+    el.avgVal.textContent = avg.toFixed(2);
+    el.avgSub.innerHTML = "<b>" + n + "과목</b> · " + sys.label +
+      (state.mode === "rank" ? " · 석차 기준" : " · 표준정규분포 추정");
+    if (allCred && Math.abs(wavg - avg) >= 0.005) {
+      el.wAvg.hidden = false;
+      el.wAvg.innerHTML = "이수단위 반영하면 <b>" + wavg.toFixed(2) + "등급</b>이에요";
+    } else {
+      el.wAvg.hidden = true;
+    }
+
+    var chips = "";
+    for (var k = 0; k < n; k++) {
+      var nm = list[k].name || ("과목" + (k + 1));
+      chips += "<span>" + escapeHtml(nm) + " " + list[k].grade + "등급</span>";
+    }
+    el.chips.innerHTML = chips;
+
+    el.stickyVal.textContent = avg.toFixed(2);
+    el.stickySub.textContent = "등급 · " + n + "과목";
+    el.sticky.classList.add("show");
+
+    renderSim(list, avg, wavg, n, sys);
+    renderShareText();
+  }
+  function wavgCalc(a, b) { return b > 0 ? a / b : 0; }
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
+
+  function renderSim(list, avg, wavg, n, sys) {
+    var target = num(el.target.value);
+    if (!isFinite(target) || target < 1) {
+      el.simOut.textContent = "목표 등급을 넣으면 몇 과목을 올려야 하는지 알려드려요.";
+      return;
+    }
+    target = Math.max(1, Math.min(sys.max, target));
+    var diff = avg - target;
+    if (diff <= 0.004) {
+      el.simOut.innerHTML = "이미 목표를 넘었어요. 지금 평균 <b>" + avg.toFixed(2) + "등급</b> · 목표 " +
+        target.toFixed(2) + "등급이에요. 유지하면 돼요 👍";
+      return;
+    }
+    var sum = 0;
+    for (var i = 0; i < list.length; i++) { sum += list[i].grade; }
+    var need = diff * n; // 총 등급을 이만큼 낮춰야 함
+    var canDrop = 0;
+    for (var j = 0; j < list.length; j++) { canDrop += Math.max(0, list[j].grade - 1); }
+    if (canDrop < need) {
+      el.simOut.innerHTML = "전 과목 1등급이어도 평균 <b>1.00등급</b>까지예요. 지금은 <b>" + avg.toFixed(2) +
+        "등급</b>. 목표 " + target.toFixed(2) + "등급은 이번 과목 수로는 조금 빡세요.";
+      return;
+    }
+    // 1등급씩 올린다고 가정 → 필요한 과목 수
+    var k = Math.ceil(need - 1e-9);
+    var after = (sum - k) / n;
+    el.simOut.innerHTML = "지금 <b>" + avg.toFixed(2) + "등급</b> → 목표 <b>" + target.toFixed(2) +
+      "등급</b>까지 등급 총합을 " + (Math.round(need * 10) / 10) + "만큼 낮춰야 해요.<br>" +
+      "쉽게 말해 <b>" + k + "과목</b>에서 등급을 1씩 올리면 평균 <b>" + after.toFixed(2) +
+      "등급</b>이 돼요.";
+  }
+
+  /* ───────────────── 기준표 ───────────────── */
+  function renderTable() {
+    var sys = SYSTEMS[state.sys];
+    var h = "<table><thead><tr><th>등급</th><th>비율</th><th>누적</th><th>100명 중</th></tr></thead><tbody>";
+    for (var i = 0; i < sys.max; i++) {
+      h += "<tr><td>" + (i + 1) + "등급</td><td>" + sys.code[i] + "%</td><td>상위 " + sys.cum[i] +
+        "%</td><td>" + sys.cum[i] + "명 이내</td></tr>";
+    }
+    h += "</tbody></table>";
+    el.tblBox.innerHTML = h;
+  }
+
+  /* ───────────────── 공유 ───────────────── */
+  function shareText() {
+    if (!lastResult) { return ""; }
+    var sys = SYSTEMS[state.sys];
+    var names = [];
+    for (var i = 0; i < lastResult.list.length; i++) {
+      var s = lastResult.list[i];
+      names.push((s.name || ("과목" + (i + 1))) + " " + s.grade + "등급");
+    }
+    var ex = EXAMS[Number(el.examSel.value) || 0];
+    var d = daysUntil(ex.date);
+    var dd = d > 0 ? ("D-" + d) : (d === 0 ? "D-DAY" : ("D+" + Math.abs(d)));
+    var lines = [];
+    lines.push("📊 내신 등급 계산 결과 (" + sys.label + ")");
+    lines.push(names.join(" · "));
+    lines.push("평균 내신 " + lastResult.avg.toFixed(2) + "등급 (" + lastResult.n + "과목)");
+    if (lastResult.conf && Math.abs(lastResult.wavg - lastResult.avg) >= 0.005) {
+      lines.push("이수단위 반영 " + lastResult.wavg.toFixed(2) + "등급");
+    }
+    lines.push(ex.year + " 수능 " + dd + " (" + prettyDate(ex.date) + ")");
+    lines.push("https://mfvhh54gj6-web.github.io/grade-calc/");
+    return lines.join("\n");
+  }
+  var currentShareText = "";
+  function renderShareText() { currentShareText = shareText(); }
+
+  function copyText(text, okMsg) {
+    if (!text) { toast("먼저 과목을 입력해 주세요"); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(okMsg || "복사했어요!"); },
+        function () { fallbackCopy(text, okMsg); });
+    } else {
+      fallbackCopy(text, okMsg);
+    }
+  }
+  function fallbackCopy(text, okMsg) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); toast(okMsg || "복사했어요!"); }
+    catch (e) { toast("복사가 안 됐어요. 길게 눌러 복사해 주세요."); }
+    document.body.removeChild(ta);
+  }
+
+  /* ───────────────── 이벤트 ───────────────── */
+  el.examSel.addEventListener("change", renderDday);
+
+  el.sysSeg.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-sys]");
+    if (!b) { return; }
+    state.sys = b.getAttribute("data-sys");
+    Array.prototype.forEach.call(el.sysSeg.querySelectorAll("button"), function (x) {
+      var on = x === b;
+      x.classList.toggle("on", on);
+      x.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    el.sysHint.textContent = state.sys === "5" ? "2025년 입학생부터 5등급제" : "2024년 입학 이전 9등급제";
+    save();
+    renderTable();
+    recalc();
+  });
+
+  el.modeSeg.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-mode]");
+    if (!b) { return; }
+    state.mode = b.getAttribute("data-mode");
+    Array.prototype.forEach.call(el.modeSeg.querySelectorAll("button"), function (x) {
+      x.classList.toggle("on", x === b);
+    });
+    el.modeHint.textContent = state.mode === "rank"
+      ? "석차와 수강자수를 넣으면 학교생활기록부와 같은 방식(누적 인원)으로 등급을 계산해요."
+      : "원점수·평균·표준편차로 석차백분율을 추정해서 예상 등급을 계산해요. 표준편차는 성적표에 있어요.";
+    save();
+    renderRows();
+  });
+
+  el.btnAdd.addEventListener("click", function () {
+    if (state.subjects.length >= 12) { toast("과목은 12개까지 넣을 수 있어요"); return; }
+    var nm = DEFAULT_NAMES[state.subjects.length] || "";
+    state.subjects.push(blankSubject(nm));
+    save();
+    renderRows();
+    var all = el.rows.querySelectorAll(".srow");
+    if (all.length) {
+      var last = all[all.length - 1];
+      var f = last.querySelector('[data-f="' + (state.mode === "rank" ? "rank" : "score") + '"]');
+      if (f && !nm) { last.querySelector(".name").focus(); } else if (f) { f.focus(); }
+    }
+  });
+
+  el.btnReset.addEventListener("click", function () {
+    if (!state.subjects.length) { return; }
+    if (!confirm("입력한 과목을 모두 지울까요?")) { return; }
+    state.subjects = [blankSubject("국어"), blankSubject("수학"), blankSubject("영어")];
+    save();
+    renderRows();
+    toast("지웠어요");
+  });
+
+  el.target.addEventListener("input", function () {
+    state.target = el.target.value;
+    save();
+    if (lastResult) { renderSim(lastResult.list, lastResult.avg, lastResult.wavg, lastResult.n, SYSTEMS[state.sys]); }
+  });
+
+  el.btnCopy.addEventListener("click", function () {
+    if (!currentShareText) { toast("먼저 과목을 입력해 주세요"); return; }
+    copyText(currentShareText, "결과를 복사했어요");
+  });
+
+  el.btnShare.addEventListener("click", function () {
+    if (!currentShareText) { toast("먼저 과목을 입력해 주세요"); return; }
+    if (navigator.share) {
+      navigator.share({ title: "내신 등급 계산 결과", text: currentShareText }).catch(function () {});
+    } else {
+      copyText(currentShareText, "결과를 복사했어요. 카톡에 붙여넣기!");
+    }
+  });
+
+  /* ───────────────── 시작 ───────────────── */
+  function init() {
+    var restored = load();
+    if (!state.subjects.length) {
+      state.subjects = [blankSubject("국어"), blankSubject("수학"), blankSubject("영어")];
+    }
+    el.target.value = state.target;
+
+    // 등급제 탭 상태
+    Array.prototype.forEach.call(el.sysSeg.querySelectorAll("button"), function (b) {
+      var on = b.getAttribute("data-sys") === state.sys;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    el.sysHint.textContent = state.sys === "5" ? "2025년 입학생부터 5등급제" : "2024년 입학 이전 9등급제";
+
+    // 모드 탭 상태
+    Array.prototype.forEach.call(el.modeSeg.querySelectorAll("button"), function (b) {
+      b.classList.toggle("on", b.getAttribute("data-mode") === state.mode);
+    });
+    el.modeHint.textContent = state.mode === "rank"
+      ? "석차와 수강자수를 넣으면 학교생활기록부와 같은 방식(누적 인원)으로 등급을 계산해요."
+      : "원점수·평균·표준편차로 석차백분율을 추정해서 예상 등급을 계산해요. 표준편차는 성적표에 있어요.";
+
+    buildExamSelect();
+    renderTable();
+    renderRows();
+    if (restored) { toast("지난번에 입력한 값을 불러왔어요"); }
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>

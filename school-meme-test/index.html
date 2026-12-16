@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026 학교생활 밈 캐릭터 테스트 | 교실 속 내 포지션은?</title>
+<meta name="description" content="급식·쉬는 시간·수행평가·단톡방… 10문항으로 알아보는 교실 속 내 포지션. 8가지 학교생활 밈 캐릭터와 찰떡 친구 유형까지. 1분이면 끝, 결과는 카톡으로 공유.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="🏫 2026 학교생활 밈 캐릭터 테스트">
+<meta property="og:description" content="급식·쉬는 시간·수행평가·단톡방으로 알아보는 교실 속 내 포지션은? 10문항 1분, 결과 8유형.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#FBF6EC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%AB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --bg:#FBF6EC;
+    --ink:#17151C;
+    --ink-2:#4A4655;
+    --ink-3:#8A8494;
+    --purple:#6B4EFF;
+    --purple-soft:#ECE7FF;
+    --yellow:#FFD84D;
+    --lime:#C8F169;
+    --pink:#FF9FB0;
+    --card:#FFFFFF;
+    --line:#17151C;
+    --r:22px;
+    --sh:5px 5px 0 var(--ink);
+    --sh-sm:3px 3px 0 var(--ink);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.6;
+    word-break:keep-all;overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;min-height:100dvh;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(107,78,255,.10) 0, transparent 42%),
+      radial-gradient(circle at 88% 4%, rgba(255,216,77,.22) 0, transparent 38%),
+      radial-gradient(circle at 50% 100%, rgba(200,241,105,.18) 0, transparent 45%);
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{position:relative;z-index:1;max-width:600px;margin:0 auto;padding:0 18px 44px}
+
+  /* ---------- top nav ---------- */
+  .topnav{display:flex;align-items:center;justify-content:space-between;padding:16px 2px 0;font-size:13px;font-weight:800;color:var(--ink-2)}
+  .topnav a{display:inline-flex;align-items:center;gap:4px;padding:6px 0}
+  .topnav .chip{font-size:11px;font-weight:900;background:var(--yellow);border:2px solid var(--ink);border-radius:999px;padding:4px 9px;box-shadow:2px 2px 0 var(--ink)}
+
+  /* ---------- screens ---------- */
+  .screen{display:none;animation:in .28s ease both}
+  .screen.on{display:block}
+  @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* ---------- start ---------- */
+  .hero{padding:26px 0 6px}
+  .eyebrow{display:inline-block;font-size:12px;font-weight:900;letter-spacing:-.2px;
+    background:var(--lime);border:2px solid var(--ink);border-radius:999px;padding:6px 11px;box-shadow:2px 2px 0 var(--ink)}
+  .hero h1{
+    font-size:34px;line-height:1.24;font-weight:900;letter-spacing:-1.6px;margin:16px 0 10px;
+  }
+  .hero h1 .hl{
+    position:relative;display:inline-block;z-index:1;white-space:nowrap;
+  }
+  .hero h1 .hl::after{
+    content:"";position:absolute;left:-3px;right:-3px;bottom:2px;height:37%;
+    background:var(--yellow);z-index:-1;border-radius:3px;transform:rotate(-1deg);
+  }
+  .hero p{margin:0;font-size:14.5px;color:var(--ink-2);letter-spacing:-.3px;line-height:1.65}
+  .meta{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0 0}
+  .meta span{
+    font-size:12px;font-weight:900;letter-spacing:-.2px;background:#fff;
+    border:2px solid var(--ink);border-radius:999px;padding:6px 11px;box-shadow:2px 2px 0 var(--ink);
+  }
+  .meta span b{color:var(--purple)}
+  .preview{
+    margin-top:20px;background:#fff;border:2.5px solid var(--ink);border-radius:var(--r);
+    box-shadow:var(--sh);padding:16px 18px;transform:rotate(-.6deg);
+  }
+  .preview .q{font-size:15px;font-weight:900;letter-spacing:-.4px;margin:0 0 8px}
+  .preview .opts{display:grid;gap:6px}
+  .preview .opts div{
+    font-size:13px;font-weight:700;color:var(--ink-2);background:#F7F5FF;
+    border:1.5px solid #E3DDFF;border-radius:12px;padding:9px 11px;
+  }
+  .preview .opts div:nth-child(2){background:var(--purple-soft);border-color:var(--purple);color:var(--ink);font-weight:800}
+  .cta{
+    display:block;width:100%;margin-top:20px;
+    font:inherit;font-size:18px;font-weight:900;letter-spacing:-.5px;
+    background:var(--purple);color:#fff;border:2.5px solid var(--ink);border-radius:18px;
+    padding:17px 18px;box-shadow:var(--sh);cursor:pointer;
+    transition:transform .1s ease,box-shadow .1s ease;
+  }
+  .cta:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+  .cta small{display:block;font-size:12px;font-weight:800;opacity:.85;margin-top:2px;letter-spacing:0}
+  .fineprint{font-size:11.5px;color:var(--ink-3);margin:14px 0 0;line-height:1.6;letter-spacing:-.2px;text-align:center}
+
+  /* ---------- type list ---------- */
+  details.types{
+    margin-top:18px;background:#fff;border:2px solid var(--ink);border-radius:18px;
+    box-shadow:var(--sh-sm);overflow:hidden;
+  }
+  details.types > summary{
+    list-style:none;cursor:pointer;padding:14px 16px;font-size:13.5px;font-weight:900;letter-spacing:-.3px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  details.types > summary::-webkit-details-marker{display:none}
+  details.types > summary::after{content:"▼";font-size:10px;color:var(--ink-3)}
+  details.types[open] > summary::after{content:"▲"}
+  .tlist{padding:0 16px 14px;display:grid;gap:7px}
+  .tlist div{font-size:12.5px;color:var(--ink-2);line-height:1.5;letter-spacing:-.2px}
+  .tlist div b{color:var(--ink);font-weight:900}
+
+  /* ---------- quiz ---------- */
+  .qhead{display:flex;align-items:center;gap:10px;margin:20px 0 12px}
+  .qback{
+    width:38px;height:38px;flex:0 0 auto;border-radius:50%;border:2px solid var(--ink);
+    background:#fff;box-shadow:2px 2px 0 var(--ink);font:inherit;font-size:16px;font-weight:900;
+    color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;
+  }
+  .qback:active{transform:translate(2px,2px);box-shadow:none}
+  .qcount{font-size:12.5px;font-weight:900;color:var(--ink-2);letter-spacing:-.2px}
+  .qcount b{color:var(--purple);font-size:16px}
+  .bar{height:12px;background:#fff;border:2px solid var(--ink);border-radius:999px;overflow:hidden;box-shadow:2px 2px 0 var(--ink)}
+  .bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--purple) 0 8px,#7E63FF 8px 16px);border-radius:999px;transition:width .3s ease}
+
+  .qcard{
+    margin-top:16px;background:#fff;border:2.5px solid var(--ink);border-radius:var(--r);
+    box-shadow:var(--sh);padding:20px 18px 18px;
+  }
+  .qtag{font-size:11px;font-weight:900;letter-spacing:0;color:var(--purple);background:var(--purple-soft);
+    border:1.5px solid var(--purple);border-radius:999px;padding:4px 9px;display:inline-block}
+  .qtext{font-size:22px;line-height:1.4;font-weight:900;letter-spacing:-.9px;margin:12px 0 16px}
+  .opts{display:grid;gap:9px}
+  .opt{
+    display:flex;align-items:flex-start;gap:11px;text-align:left;
+    font:inherit;font-size:15px;font-weight:800;letter-spacing:-.4px;line-height:1.45;
+    background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:16px;
+    padding:14px 14px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);
+    transition:transform .1s ease,box-shadow .1s ease,background .12s ease;
+  }
+  .opt .ab{
+    flex:0 0 auto;width:24px;height:24px;border-radius:8px;border:2px solid var(--ink);
+    display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:900;
+    background:var(--yellow);
+  }
+  .opt:nth-child(2) .ab{background:var(--lime)}
+  .opt:nth-child(3) .ab{background:var(--pink)}
+  .opt:nth-child(4) .ab{background:#BFE3FF}
+  .opt:active{transform:translate(3px,3px);box-shadow:none}
+  .opt.sel{background:var(--purple);color:#fff}
+  .opt.sel .ab{background:#fff}
+  .opt .txt{padding-top:2px}
+
+  /* ---------- result ---------- */
+  .rlbl{margin:24px 0 0;text-align:center;font-size:12.5px;font-weight:900;letter-spacing:0;color:var(--ink-2);
+    background:#fff;border:2px solid var(--ink);border-radius:999px;padding:6px 14px;display:inline-block;box-shadow:2px 2px 0 var(--ink)}
+  .rlblwrap{text-align:center}
+  .rcard{
+    position:relative;margin-top:14px;background:#fff;border:2.5px solid var(--ink);border-radius:26px;
+    box-shadow:8px 8px 0 var(--ink);padding:26px 20px 22px;text-align:center;overflow:hidden;
+  }
+  .rcard::after{
+    content:"";position:absolute;top:-30px;right:-30px;width:120px;height:120px;border-radius:50%;
+    background:var(--yellow);opacity:.55;z-index:0;
+  }
+  .rface{
+    position:relative;z-index:1;width:104px;height:104px;margin:0 auto 6px;border-radius:34px;
+    background:var(--purple-soft);border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);
+    display:flex;align-items:center;justify-content:center;font-size:54px;line-height:1;
+    transform:rotate(-3deg);
+  }
+  .rname{position:relative;z-index:1;font-size:29px;font-weight:900;letter-spacing:-1.4px;line-height:1.25;margin:14px 0 4px}
+  .rtag{position:relative;z-index:1;font-size:13.5px;font-weight:800;color:var(--purple);letter-spacing:-.3px}
+  .rline{
+    position:relative;z-index:1;margin:16px 0 0;font-size:14px;font-weight:900;letter-spacing:-.4px;
+    background:var(--lime);border:2px solid var(--ink);border-radius:999px;padding:8px 14px;display:inline-block;
+    box-shadow:2px 2px 0 var(--ink);transform:rotate(-.8deg);
+  }
+  .rdesc{margin:18px 0 0;font-size:14px;color:var(--ink-2);line-height:1.75;letter-spacing:-.3px;text-align:left;
+    background:#FAF8FF;border:1.5px dashed #D9D0FF;border-radius:16px;padding:14px 15px}
+
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+  .mini{background:#fff;border:2px solid var(--ink);border-radius:16px;box-shadow:var(--sh-sm);padding:12px 12px 13px;text-align:left}
+  .mini .lbl{display:block;font-size:10.5px;font-weight:900;color:var(--ink-3);letter-spacing:0}
+  .mini b{display:block;font-size:13.5px;font-weight:900;letter-spacing:-.4px;margin-top:4px;line-height:1.35}
+  .mini.good{background:#F4FFE4}
+  .mini.bad{background:#FFF3F5}
+
+  .dist{margin-top:14px;background:#fff;border:2px solid var(--ink);border-radius:18px;box-shadow:var(--sh-sm);padding:14px 15px}
+  .dist h3{margin:0 0 10px;font-size:12.5px;font-weight:900;letter-spacing:-.2px;color:var(--ink-2)}
+  .drow{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:12px;font-weight:800;letter-spacing:-.2px}
+  .drow .nm{flex:0 0 auto;width:104px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .drow .track{flex:1;height:11px;background:#F1EEF9;border-radius:999px;overflow:hidden}
+  .drow .track i{display:block;height:100%;background:var(--purple);border-radius:999px}
+  .drow.top .track i{background:var(--purple)}
+  .drow .pc{flex:0 0 auto;width:34px;text-align:right;color:var(--ink-3);font-size:11px}
+
+  .btns{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+  .btn{
+    font:inherit;font-size:14.5px;font-weight:900;letter-spacing:-.4px;
+    border:2.5px solid var(--ink);border-radius:16px;padding:14px 10px;cursor:pointer;
+    background:#fff;color:var(--ink);box-shadow:3px 3px 0 var(--ink);
+    transition:transform .1s ease,box-shadow .1s ease;
+  }
+  .btn:active{transform:translate(3px,3px);box-shadow:none}
+  .btn.primary{background:var(--purple);color:#fff}
+  .btn.wide{grid-column:1 / -1}
+  .btn.yellow{background:var(--yellow)}
+  .sharenote{font-size:11.5px;color:var(--ink-3);text-align:center;margin:12px 0 0;line-height:1.6;letter-spacing:-.2px}
+  .friendbar{
+    margin-top:16px;background:var(--lime);border:2px solid var(--ink);border-radius:16px;
+    box-shadow:var(--sh-sm);padding:13px 15px;font-size:13px;font-weight:800;letter-spacing:-.3px;line-height:1.6;
+  }
+  .friendbar button{
+    font:inherit;font-size:12.5px;font-weight:900;margin-top:9px;display:block;width:100%;
+    background:#fff;border:2px solid var(--ink);border-radius:12px;padding:10px;cursor:pointer;
+    box-shadow:2px 2px 0 var(--ink);
+  }
+
+  /* ---------- footer ---------- */
+  footer{margin-top:26px;padding-top:18px;border-top:2px dashed #DCD5C6;font-size:11.5px;color:var(--ink-3);line-height:1.75;letter-spacing:-.2px;text-align:center}
+  footer a{color:var(--purple);font-weight:900;text-decoration:underline}
+  .ad-slot{margin-top:16px}
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,12px);
+    background:var(--ink);color:#fff;font-size:13px;font-weight:900;letter-spacing:-.2px;
+    padding:12px 16px;border-radius:14px;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;
+    z-index:40;max-width:88vw;text-align:center;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:360px){
+    .hero h1{font-size:29px}
+    .qtext{font-size:19.5px}
+    .opt{font-size:14px;padding:12px 12px}
+    .drow .nm{width:88px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<!-- AdSense (사이트 소유권 확인 + 광고 로드) -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5931515168703925" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="topnav">
+    <a href="../">← 무료 도구 모음</a>
+    <span class="chip">2026 학교생활</span>
+  </nav>
+
+  <!-- ══════════ 시작 ══════════ -->
+  <section class="screen on" id="screen-start">
+    <header class="hero">
+      <span class="eyebrow">🏫 10문항 · 1분 · 결과 8유형</span>
+      <h1>교실 속<br><span class="hl">내 포지션</span>은?</h1>
+      <p>급식·쉬는 시간·수행평가·단톡방까지.<br>10개 질문으로 내 학교생활 캐릭터를 찾아드려요.</p>
+      <div class="meta">
+        <span><b>10</b>문항</span>
+        <span>약 <b>1</b>분</span>
+        <span>결과 <b>8</b>유형</span>
+        <span>가입 없이 <b>무료</b></span>
+      </div>
+    </header>
+
+    <div class="preview">
+      <p class="q">Q. 쉬는 시간 10분, 나는?</p>
+      <div class="opts">
+        <div>A. 매점·급식 메뉴부터 확인</div>
+        <div>B. "5분만…" 하고 책상 위 수면</div>
+        <div>C. 폰 들고 단톡·릴스 정주행</div>
+      </div>
+    </div>
+
+    <button class="cta" id="btn-start" type="button">테스트 시작하기 →<small>정답은 없어요, 1분이면 끝</small></button>
+    <p class="fineprint">답변은 저장·전송되지 않아요.<br>결과는 카톡·인스타에 바로 공유할 수 있어요 🎈</p>
+
+    <details class="types">
+      <summary>결과 8유형 미리 보기</summary>
+      <div class="tlist" id="typeList"></div>
+    </details>
+
+    <!-- ==========================================================
+         [광고 슬롯 1] 시작 화면 하단
+         AdSense 광고 단위를 만든 뒤 아래 .ad-slot 안에 붙여넣으세요.
+         예) <ins class="adsbygoogle" style="display:block"
+               data-ad-client="ca-pub-5931515168703925"
+               data-ad-slot="0000000000"
+               data-ad-format="auto" data-full-width-responsive="true"></ins>
+             <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+         ========================================================== -->
+    <div class="ad-slot" data-ad-slot="meme-start" aria-hidden="true"></div>
+
+    <footer>
+      재미로 보는 테스트예요 · 정답은 없어요 🌈<br>
+      <a href="../">무료 도구 모음</a> · <a href="../privacy/">개인정보처리방침</a> · © 2026 돈버는 1분꿀팁
+    </footer>
+  </section>
+
+  <!-- ══════════ 퀴즈 ══════════ -->
+  <section class="screen" id="screen-quiz">
+    <div class="qhead">
+      <button class="qback" id="btn-back" type="button" aria-label="이전 질문">←</button>
+      <div class="qcount"><b id="q-now">1</b> / 10</div>
+    </div>
+    <div class="bar" role="progressbar" aria-label="진행률" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1"><i id="progress-fill"></i></div>
+
+    <div class="qcard">
+      <span class="qtag" id="q-tag">Q1</span>
+      <h2 class="qtext" id="q-text">질문</h2>
+      <div class="opts" id="opt-box"></div>
+    </div>
+
+    <p class="sharenote">마음에 드는 답 하나를 누르면 다음으로 넘어가요</p>
+  </section>
+
+  <!-- ══════════ 결과 ══════════ -->
+  <section class="screen" id="screen-result">
+    <div class="rlblwrap"><span class="rlbl" id="r-lbl">내 포지션은</span></div>
+
+    <div class="rcard">
+      <div class="rface" id="r-face">🎒</div>
+      <h2 class="rname" id="r-name">유형</h2>
+      <p class="rtag" id="r-tag">한 줄 소개</p>
+      <span class="rline" id="r-line">"한 줄 요약"</span>
+      <p class="rdesc" id="r-desc">설명</p>
+    </div>
+
+    <div class="duo">
+      <div class="mini good">
+        <span class="lbl">찰떡 친구</span>
+        <b id="r-match">—</b>
+      </div>
+      <div class="mini bad">
+        <span class="lbl">살짝 안 맞는 친구</span>
+        <b id="r-clash">—</b>
+      </div>
+    </div>
+
+    <div class="dist" id="r-dist">
+      <h3>나의 유형 분포</h3>
+      <div id="r-dist-rows"></div>
+    </div>
+
+    <div id="r-friend" hidden>
+      <div class="friendbar" id="r-friend-txt">
+        친구가 보낸 결과를 보고 있어요 👀
+        <button type="button" id="btn-myown">내 결과도 보러 가기</button>
+      </div>
+    </div>
+
+    <div class="btns">
+      <button class="btn primary wide" id="btn-share" type="button">카톡으로 결과 공유하기</button>
+      <button class="btn" id="btn-copy" type="button">결과 텍스트 복사</button>
+      <button class="btn" id="btn-link" type="button">링크 복사</button>
+      <button class="btn yellow wide" id="btn-restart" type="button">다시 해보기</button>
+    </div>
+    <p class="sharenote">친구 결과랑 비교하면 더 재밌어요 🎉<br>같은 유형이면 단톡방이 시끄러워질지도.</p>
+
+    <!-- ==========================================================
+         [광고 슬롯 2] 결과 화면 하단 (수익률이 가장 좋은 자리)
+         AdSense 광고 단위를 만든 뒤 아래 .ad-slot 안에 붙여넣으세요.
+         ========================================================== -->
+    <div class="ad-slot" data-ad-slot="meme-result" aria-hidden="true"></div>
+
+    <footer>
+      재미로 보는 테스트 · 정답은 없어요 🌈<br>
+      <a href="../">무료 도구 모음</a> · <a href="../privacy/">개인정보처리방침</a> · © 2026 돈버는 1분꿀팁
+    </footer>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+var DATA = {"types":[{"id":"meal","emoji":"🍚","name":"급식 리뷰어","tag":"오늘 급식은 내가 평가한다","desc":"메뉴표는 이미 3일치 외우고 있고, 급식실 문 열기 전에 오늘의 메인 메뉴를 1초컷으로 판별해요. 맛없는 날엔 매점 루트까지 머릿속에 준비 완료.","match":"chat","clash":"ghost","line":"점심시간이 내 하루의 하이라이트"},{"id":"sleep","emoji":"😴","name":"10분 수면 마스터","tag":"쉬는 시간은 내 꿈속","desc":"책상에 엎드리면 3초 만에 잠드는 재능. 그런데 진짜 필요할 땐 5분 만에 일어나서 수행평가를 끝내요. 휴식의 달인.","match":"music","clash":"hype","line":"엎드리면 3초컷, 일어나면 5분컷"},{"id":"chat","emoji":"📢","name":"단톡 알림 담당","tag":"답장 속도 0.3초","desc":"알림이 오면 손이 먼저 움직여요. 반 소식은 이 친구가 제일 빨라요. 다만 '읽씹 불가' 병 때문에 숙제가 자꾸 밀려요.","match":"hype","clash":"ghost","line":"안 읽은 카톡 0개가 내 자존심"},{"id":"cram","emoji":"✏️","name":"벼락치기 장인","tag":"마감 전날 밤이 황금시간","desc":"3주 계획표를 세우지만 늘 마감 전날 밤에 빛나요. 새벽 3시의 집중력은 반에서 톱3. 결과는 신기하게 잘 나와요.","match":"music","clash":"mom","line":"새벽 3시의 나는 다 계획이 있다"},{"id":"music","emoji":"🎧","name":"이어폰 인생","tag":"세상 소리는 볼륨으로 조절","desc":"쉬는 시간, 시험 끝난 직후, 야자 시간까지 이어폰은 몸의 일부예요. 말 걸면 한쪽만 빼서 들어주는 다정함.","match":"ghost","clash":"hype","line":"한쪽 이어폰은 늘 비워둠 (예의)"},{"id":"mom","emoji":"🧹","name":"반의 엄마","tag":"준비물·공지·일정은 내가 챙긴다","desc":"부반장이 아니어도 반장 일을 하는 사람. 조별 과제에선 혼자 다 끝내고, 친구들 준비물까지 챙겨요. 고맙다는 말은 잘 못 들어요.","match":"cram","clash":"sleep","line":"내가 없으면 조별 과제는 시작도 안 됨"},{"id":"ghost","emoji":"👀","name":"조용한 관찰자","tag":"말은 없지만 다 보고 있음","desc":"교실 뒷자리에서 반 전체를 관찰해요. 평소엔 조용한데, 한 번 말 걸면 의외로 제일 웃긴 얘기를 꺼내는 타입.","match":"music","clash":"chat","line":"조용한 애가 제일 무섭다더니"},{"id":"hype","emoji":"🔥","name":"텐션 담당","tag":"교실 공기가 가라앉으면 내 차례","desc":"체육·행사·쉬는 시간 분위기는 이 친구가 살려요. 반 단톡에 'ㅋㅋㅋㅋ'이 3초 안에 뜨면 이 친구일 확률 90%.","match":"chat","clash":"ghost","line":"내 텐션은 교실 난방보다 뜨겁다"}],"questions":[{"q":"아침에 교실 문 열고 제일 먼저 하는 건?","opts":[{"t":"오늘 급식 뭐야? (제일 궁금함)","w":{"meal":2,"chat":1}},{"t":"가방 던지고 책상에 엎드린다","w":{"sleep":2,"ghost":1}},{"t":"\"단톡 봤어? 난리 났던데\"","w":{"chat":2,"hype":1}},{"t":"\"오늘 수행 있지? 진짜?\"","w":{"cram":2,"mom":1}}]},{"q":"쉬는 시간 10분, 나는?","opts":[{"t":"매점·급식 메뉴부터 확인","w":{"meal":2,"hype":1}},{"t":"\"5분만…\" 하고 책상 위 수면","w":{"sleep":2,"music":1}},{"t":"폰 들고 단톡·릴스 정주행","w":{"chat":2,"music":1}},{"t":"복도에서 친구들 모아 떠들기","w":{"hype":2,"chat":1}}]},{"q":"수행평가 마감 하루 전, 내 상태는?","opts":[{"t":"3주 전에 끝냈고 오늘은 검토만","w":{"mom":2,"cram":1}},{"t":"밤 11시에 시작해서 새벽 3시 완성","w":{"cram":2,"music":1}},{"t":"\"몇 점짜리였지?\" 주제부터 확인","w":{"ghost":2,"sleep":1}},{"t":"단톡으로 자료 공유하며 같이 함","w":{"chat":2,"mom":1}}]},{"q":"체육 시간, 팀 나누기 직전 나는?","opts":[{"t":"제일 앞에서 규칙 설명하고 팀 짠다","w":{"hype":2,"mom":1}},{"t":"\"난 아무 데나 좋아\" 하며 맨 뒤","w":{"ghost":2,"sleep":1}},{"t":"이어폰 끼고 혼자 슛 연습","w":{"music":2,"ghost":1}},{"t":"\"지는 팀이 음료 쏘기\" 내기 걸기","w":{"hype":2,"meal":1}}]},{"q":"시험 전날 밤 11시, 나는?","opts":[{"t":"오답노트 정리 끝, 이제 잘 시간","w":{"mom":2,"sleep":1}},{"t":"유튜브 보다가 \"지금 자면 4시간…\"","w":{"sleep":2,"music":1}},{"t":"이어폰 끼고 노래 들으며 벼락치기","w":{"music":2,"cram":1}},{"t":"친구랑 서로 문제 내주는 단톡","w":{"chat":2,"sleep":1}}]},{"q":"반 단톡방에 선생님이 들어오셨다!","opts":[{"t":"바로 \"여기 조용히! 공지 확인\" 띄움","w":{"mom":2,"chat":1}},{"t":"원래 알림 꺼둠, 3시간 뒤에 확인","w":{"ghost":2,"sleep":1}},{"t":"\"ㅋㅋㅋㅋㅋㅋ\" 제일 먼저 보냄","w":{"chat":2,"hype":1}},{"t":"새 단톡방 파자고 함","w":{"hype":2,"chat":1}}]},{"q":"급식 줄이 20m, 나는?","opts":[{"t":"메뉴 미리 보고 \"오늘 별로\" 평가","w":{"meal":2,"mom":1}},{"t":"맨 뒤에서 음악 들으며 기다림","w":{"ghost":2,"music":1}},{"t":"새치기하는 애한테 한마디 함","w":{"hype":2,"mom":1}},{"t":"\"이 시간엔 매점이 빨라\" 정보 공유","w":{"mom":2,"chat":1}}]},{"q":"조별 과제에서 내 역할은?","opts":[{"t":"총괄·자료조사·PPT 다 함","w":{"mom":2,"cram":1}},{"t":"마감 전날 밤에 절반 만듦","w":{"cram":2,"sleep":1}},{"t":"조용히 있다가 \"발표는 제가\"","w":{"ghost":2,"music":1}},{"t":"아이스브레이킹·분위기 담당","w":{"hype":2,"chat":1}}]},{"q":"시험이 끝난 직후 교실, 나는?","opts":[{"t":"정답 맞추며 소리 지름","w":{"hype":2,"chat":1}},{"t":"이어폰 꽂고 창밖 봄","w":{"music":2,"ghost":1}},{"t":"몇 개 틀렸는지 조용히 계산","w":{"mom":2,"cram":1}},{"t":"\"끝났다\" 하고 바로 엎드려 잠","w":{"sleep":2,"ghost":1}}]},{"q":"내 폰 배경화면은?","opts":[{"t":"최애 아이돌·캐릭터","w":{"music":2,"hype":1}},{"t":"오늘 급식 메뉴 캡처","w":{"meal":2,"mom":1}},{"t":"\"시험 D-3\" 메모","w":{"cram":2,"mom":1}},{"t":"그냥 기본 배경 (바꾸기 귀찮음)","w":{"sleep":2,"ghost":1}}]}]};
+</script>
+<script>
+(function () {
+  "use strict";
+  var TYPES = {};
+  for (var i = 0; i < DATA.types.length; i++) { TYPES[DATA.types[i].id] = DATA.types[i]; }
+  var TYPE_ORDER = DATA.types.map(function (t) { return t.id; });
+  var QS = DATA.questions;
+  var TOTAL = QS.length;
+
+  /* 유형별 최대 획득 가능 점수 (정규화용) */
+  var MAXP = {};
+  TYPE_ORDER.forEach(function (id) {
+    var m = 0;
+    for (var q = 0; q < TOTAL; q++) {
+      var best = 0;
+      for (var o = 0; o < QS[q].opts.length; o++) {
+        var v = QS[q].opts[o].w[id] || 0;
+        if (v > best) { best = v; }
+      }
+      m += best;
+    }
+    MAXP[id] = m || 1;
+  });
+
+  var state = { step: 0, answers: [], resultId: null, shared: false };
+  var el = {
+    start: document.getElementById("screen-start"),
+    quiz: document.getElementById("screen-quiz"),
+    result: document.getElementById("screen-result"),
+    typeList: document.getElementById("typeList"),
+    qNow: document.getElementById("q-now"),
+    qTag: document.getElementById("q-tag"),
+    qText: document.getElementById("q-text"),
+    optBox: document.getElementById("opt-box"),
+    fill: document.getElementById("progress-fill"),
+    rFace: document.getElementById("r-face"),
+    rName: document.getElementById("r-name"),
+    rTag: document.getElementById("r-tag"),
+    rLine: document.getElementById("r-line"),
+    rDesc: document.getElementById("r-desc"),
+    rMatch: document.getElementById("r-match"),
+    rClash: document.getElementById("r-clash"),
+    rDist: document.getElementById("r-dist"),
+    rDistRows: document.getElementById("r-dist-rows"),
+    rFriend: document.getElementById("r-friend"),
+    rLbl: document.getElementById("r-lbl"),
+    toast: document.getElementById("toast")
+  };
+
+  var toastTimer = null;
+  function toast(msg) {
+    el.toast.textContent = msg;
+    el.toast.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.toast.classList.remove("on"); }, 1900);
+  }
+  function show(which) {
+    [el.start, el.quiz, el.result].forEach(function (s) { s.classList.remove("on"); });
+    which.classList.add("on");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  /* ── 유형 미리보기 ── */
+  (function listTypes() {
+    var h = "";
+    for (var i = 0; i < DATA.types.length; i++) {
+      var t = DATA.types[i];
+      h += "<div>" + t.emoji + " <b>" + t.name + "</b> — " + t.tag + "</div>";
+    }
+    el.typeList.innerHTML = h;
+  })();
+
+  /* ── 퀴즈 ── */
+  function renderQuestion() {
+    var q = QS[state.step];
+    el.qNow.textContent = String(state.step + 1);
+    el.qTag.textContent = "Q" + (state.step + 1);
+    el.qText.textContent = q.q;
+    var pct = Math.round((state.step) / TOTAL * 100);
+    el.fill.style.width = Math.max(6, pct) + "%";
+    document.querySelector(".bar").setAttribute("aria-valuenow", String(state.step + 1));
+
+    var h = "";
+    var letters = ["A", "B", "C", "D"];
+    for (var i = 0; i < q.opts.length; i++) {
+      var picked = state.answers[state.step] === i;
+      h += '<button type="button" class="opt' + (picked ? " sel" : "") + '" data-i="' + i + '">' +
+        '<span class="ab">' + letters[i] + "</span>" +
+        '<span class="txt">' + q.opts[i].t + "</span>" +
+        "</button>";
+    }
+    el.optBox.innerHTML = h;
+    Array.prototype.forEach.call(el.optBox.querySelectorAll(".opt"), function (b) {
+      b.addEventListener("click", function () { pick(Number(b.getAttribute("data-i"))); });
+    });
+  }
+
+  var locked = false;
+  function pick(i) {
+    if (locked) { return; }
+    locked = true;
+    state.answers[state.step] = i;
+    var nodes = Array.prototype.slice.call(el.optBox.querySelectorAll(".opt"));
+    nodes.forEach(function (b, k) { b.classList.toggle("sel", k === i); });
+    setTimeout(function () {
+      locked = false;
+      if (state.step + 1 >= TOTAL) {
+        finish();
+      } else {
+        state.step += 1;
+        renderQuestion();
+      }
+    }, 200);
+  }
+
+  /* ── 점수 ── */
+  function scoreNow() {
+    var raw = {};
+    TYPE_ORDER.forEach(function (id) { raw[id] = 0; });
+    for (var q = 0; q < TOTAL; q++) {
+      var a = state.answers[q];
+      if (a === undefined) { continue; }
+      var w = QS[q].opts[a].w;
+      for (var k in w) {
+        if (Object.prototype.hasOwnProperty.call(w, k)) { raw[k] = (raw[k] || 0) + w[k]; }
+      }
+    }
+    return raw;
+  }
+  function normalize(raw) {
+    var out = {};
+    TYPE_ORDER.forEach(function (id) { out[id] = (raw[id] || 0) / MAXP[id]; });
+    return out;
+  }
+  function pickWinner(raw) {
+    var n = normalize(raw);
+    var best = TYPE_ORDER[0];
+    for (var i = 1; i < TYPE_ORDER.length; i++) {
+      var id = TYPE_ORDER[i];
+      if (n[id] > n[best] + 1e-9) { best = id; }
+      else if (Math.abs(n[id] - n[best]) <= 1e-9 && (raw[id] || 0) > (raw[best] || 0)) { best = id; }
+    }
+    return best;
+  }
+
+  function finish() {
+    var raw = scoreNow();
+    state.resultId = pickWinner(raw);
+    state.shared = false;
+    renderResult(state.resultId, raw, false);
+    show(el.result);
+    try { history.replaceState(null, "", location.pathname + "?r=" + state.resultId); } catch (e) {}
+  }
+
+  function typeLabel(id) {
+    var t = TYPES[id];
+    return t ? (t.emoji + " " + t.name) : "—";
+  }
+
+  function renderResult(id, raw, fromFriend) {
+    var t = TYPES[id];
+    if (!t) { return; }
+    el.rLbl.textContent = fromFriend ? "친구가 보낸 결과" : "내 포지션은";
+    el.rFace.textContent = t.emoji;
+    el.rName.textContent = t.name;
+    el.rTag.textContent = t.tag;
+    el.rLine.textContent = "\u201C" + t.line + "\u201D";
+    el.rDesc.textContent = t.desc;
+    el.rMatch.textContent = typeLabel(t.match);
+    el.rClash.textContent = typeLabel(t.clash);
+    el.rFriend.hidden = !fromFriend;
+
+    if (raw) {
+      el.rDist.hidden = false;
+      var n = normalize(raw);
+      var sum = 0;
+      TYPE_ORDER.forEach(function (k) { sum += n[k]; });
+      var rows = TYPE_ORDER.map(function (k) { return { id: k, v: n[k] }; })
+        .sort(function (a, b) { return b.v - a.v; }).slice(0, 3);
+      var h = "";
+      rows.forEach(function (r, idx) {
+        var pct = sum > 0 ? Math.round(r.v / sum * 100) : 0;
+        h += '<div class="drow' + (idx === 0 ? " top" : "") + '">' +
+          '<span class="nm">' + TYPES[r.id].emoji + " " + TYPES[r.id].name + "</span>" +
+          '<span class="track"><i style="width:' + Math.max(4, pct) + '%"></i></span>' +
+          '<span class="pc">' + pct + "%</span></div>";
+      });
+      el.rDistRows.innerHTML = h;
+    } else {
+      el.rDist.hidden = true;
+    }
+  }
+
+  /* ── 공유 ── */
+  function shareUrl(id) {
+    var base = location.origin + location.pathname;
+    return base + (id ? "?r=" + id : "");
+  }
+  function shareText(id) {
+    var t = TYPES[id];
+    return "🏫 2026 학교생활 밈 테스트\n\n내 포지션: " + t.emoji + " " + t.name + "\n\u201C" + t.line + "\u201D\n찰떡 친구: " + typeLabel(t.match) + "\n\n너도 해봐 → " + shareUrl(id);
+  }
+  function copyText(text, msg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(msg); }, function () { fallback(text, msg); });
+    } else { fallback(text, msg); }
+  }
+  function fallback(text, msg) {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.top = "-1000px";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); toast(msg); }
+    catch (e) { toast("복사가 안 됐어요. 길게 눌러 복사해 주세요."); }
+    document.body.removeChild(ta);
+  }
+
+  /* ── 이벤트 ── */
+  document.getElementById("btn-start").addEventListener("click", function () {
+    state.step = 0; state.answers = []; state.resultId = null;
+    renderQuestion();
+    show(el.quiz);
+  });
+
+  document.getElementById("btn-back").addEventListener("click", function () {
+    if (locked) { return; }
+    if (state.step === 0) { show(el.start); return; }
+    state.step -= 1;
+    renderQuestion();
+  });
+
+  document.getElementById("btn-share").addEventListener("click", function () {
+    if (!state.resultId) { return; }
+    var text = shareText(state.resultId);
+    if (navigator.share) {
+      navigator.share({ title: "2026 학교생활 밈 테스트", text: text }).catch(function () {});
+    } else {
+      copyText(text, "결과를 복사했어요. 카톡에 붙여넣기!");
+    }
+  });
+
+  document.getElementById("btn-copy").addEventListener("click", function () {
+    if (!state.resultId) { return; }
+    copyText(shareText(state.resultId), "결과 텍스트를 복사했어요");
+  });
+
+  document.getElementById("btn-link").addEventListener("click", function () {
+    if (!state.resultId) { return; }
+    copyText(shareUrl(state.resultId), "링크를 복사했어요");
+  });
+
+  document.getElementById("btn-restart").addEventListener("click", function () {
+    state.step = 0; state.answers = []; state.resultId = null;
+    try { history.replaceState(null, "", location.pathname); } catch (e) {}
+    show(el.start);
+  });
+
+  document.getElementById("btn-myown").addEventListener("click", function () {
+    state.step = 0; state.answers = []; state.resultId = null;
+    try { history.replaceState(null, "", location.pathname); } catch (e) {}
+    show(el.start);
+  });
+
+  /* ── 친구가 보낸 결과 링크 처리 ── */
+  (function initFromUrl() {
+    var m = /[?&]r=([a-z]+)/.exec(location.search || "");
+    if (m && TYPES[m[1]]) {
+      state.resultId = m[1];
+      renderResult(m[1], null, true);
+      show(el.result);
+    }
+    el.qNow.textContent = "1";
+  })();
+})();
+</script>
+</body>
+</html>
