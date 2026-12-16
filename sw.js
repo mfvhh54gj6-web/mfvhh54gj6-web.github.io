@@ -2,7 +2,7 @@
  * · Google AdSense(googlesyndication.com, googleads, ads.txt)와 외부 요청은 절대 가로채지 않는다.
  * · 동일 출처라도 광고·추적 관련 요청은 그대로 네트워크로 통과시킨다.
  */
-const CACHE_NAME = '1min-tools-shell-v1';
+const CACHE_NAME = '1min-tools-shell-v2';
 
 const SHELL_URLS = [
   '/',

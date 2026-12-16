@@ -82,6 +82,7 @@
   }
 
   function closeSheet() {
+    document.removeEventListener('keydown', onKeydown);
     if (!sheet) return;
     var back = sheet;
     sheet = null;
