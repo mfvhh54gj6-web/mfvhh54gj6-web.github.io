@@ -633,7 +633,7 @@
     showStage('s-wait',
       '<div class="pulse" aria-hidden="true"></div>' +
       '<div class="lbl">Wait for green</div>' +
-      '<div class="hint">Round ' + (round + 1) + ' of ' + ROUNDS + ' — clicking now is a false start.</div>');
+      '<div class="hint">Round ' + (times.length + 1) + ' of ' + ROUNDS + ' — clicking now is a false start.</div>');
     clearTimeout(waitTimer);
     waitTimer = setTimeout(turnGreen, base);
   }
