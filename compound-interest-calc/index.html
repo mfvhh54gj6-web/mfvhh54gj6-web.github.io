@@ -270,6 +270,18 @@
     .chartbox{height:250px}
     .card{padding:20px}
   }
+  /* narrow screens: an article table reflowed as stacked rows, so the page
+     never gains a sideways scrollbar */
+  @media (max-width:520px){
+    .atable thead{display:none}
+    .atable,.atable tbody,.atable tr,.atable td{display:block;width:100%}
+    .atable tr{padding:9px 0;border-bottom:1px solid var(--line)}
+    .atable tr:last-child{border-bottom:0}
+    .atable td{border:0;padding:1px 0}
+    .atable td:first-child{white-space:normal;font-size:13.5px;color:var(--ink)}
+    .atable td:nth-child(2){font-family:var(--mono);font-size:12.5px;font-weight:700;color:#067A54}
+    .atable td:nth-child(3){font-size:12.5px;color:var(--ink-3);padding-bottom:4px}
+  }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -601,6 +613,7 @@
   }
 
   function renderTable(m) {
+    if (!tableReady) { lastTableModel = m; return; }
     var tb = $('yrTable').querySelector('tbody');
     var html = '';
     var step = state.years > 30 ? 5 : (state.years > 15 ? 2 : 1);
@@ -837,6 +850,22 @@
 
   window.addEventListener('resize', function () {
     if (model) drawChart(model, -1);
+  });
+
+  /* the year-by-year table is built only once it is opened: a closed
+     <details> still lays its content out in Chrome, so an empty tbody keeps
+     the closed panel from widening the page on phones */
+  var tableReady = false;
+  var lastTableModel = null;
+  var tblDetails = document.querySelector('details.tbl');
+  tblDetails.addEventListener('toggle', function () {
+    if (tblDetails.open) {
+      tableReady = true;
+      renderTable(model || lastTableModel);
+    } else {
+      tableReady = false;
+      $('yrTable').querySelector('tbody').innerHTML = '';
+    }
   });
 
   /* ---------- share ---------- */
