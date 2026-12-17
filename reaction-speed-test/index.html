@@ -559,6 +559,11 @@
     { name: 'House cat*', ms: 60 }
   ];
 
+  function ordinal(n) {
+    var s = ['th', 'st', 'nd', 'rd'], v = n % 100;
+    return n + (s[(v - 20) % 10] || s[v] || s[0]);
+  }
+
   function fmt(v) { return Math.round(v); }
 
   function gradeFor(avg) {
@@ -710,7 +715,7 @@
     document.getElementById('datePill').textContent = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
     document.getElementById('avgVal').innerHTML = fmt(avg) + '<small>ms</small>';
     document.getElementById('gradeTitle').textContent = g.title;
-    document.getElementById('gradeNote').textContent = g.note + ' Estimated ' + p + 'th percentile among this test’s players.';
+    document.getElementById('gradeNote').textContent = g.note + ' Estimated ' + ordinal(p) + ' percentile among this test’s players.';
     document.getElementById('sBest').textContent = fmt(best) + ' ms';
     document.getElementById('sWorst').textContent = fmt(worst) + ' ms';
     document.getElementById('sFalse').textContent = String(falseStarts);
