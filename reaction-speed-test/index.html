@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reaction Time Test — Free Human Reflex Speed Test (5 Rounds)</title>
+<meta name="description" content="Free reaction time test in your browser. 5 rounds, wait for green, click as fast as you can. Get your average reflex speed in milliseconds, a rank (F1 driver, gamer, cat-like, needs coffee) and your percentile. No sign-up.">
+<meta name="keywords" content="reaction time test, reflex test, human benchmark, reaction speed, click speed test, average reaction time">
+<meta property="og:type" content="website">
+<meta property="og:title" content="⚡ Reaction Time Test — How fast are your reflexes?">
+<meta property="og:description" content="5 rounds. Wait for green, then click. Average reaction time in ms, your rank and percentile. Free, no sign-up, works on phone and desktop.">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://mfvhh54gj6-web.github.io/reaction-speed-test/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="⚡ Reaction Time Test — How fast are your reflexes?">
+<meta name="twitter:description" content="5 rounds. Wait for green, click. Average ms, rank, percentile. Free and instant.">
+<meta name="theme-color" content="#07090F">
+<link rel="canonical" href="https://mfvhh54gj6-web.github.io/reaction-speed-test/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+<!-- AdSense (site verification + ad loading) -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5931515168703925" crossorigin="anonymous"></script>
+<!-- PWA -->
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Reaction Test">
+<style>
+  :root{
+    --bg:#07090F;
+    --bg-2:#0B1020;
+    --panel:#0E1424;
+    --panel-2:#131A2E;
+    --line:#222C44;
+    --line-2:#2F3B58;
+    --ink:#EAF1FF;
+    --ink-2:#A7B3CC;
+    --ink-3:#76839D;
+    --neon:#3BFF9E;
+    --neon-soft:#0E3A28;
+    --red:#FF4D6A;
+    --red-soft:#3A1220;
+    --amber:#FFC94D;
+    --violet:#8B7BFF;
+    --r:20px;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,"JetBrains Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+    overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;min-height:100dvh;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(700px 420px at 50% -8%, rgba(59,255,158,.11), transparent 62%),
+      radial-gradient(560px 380px at 92% 8%, rgba(139,123,255,.11), transparent 60%),
+      linear-gradient(180deg,#07090F 0%,#080B14 46%,#07090F 100%);
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.35;
+    background-image:
+      linear-gradient(rgba(59,255,158,.045) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(59,255,158,.045) 1px,transparent 1px);
+    background-size:44px 44px;
+    mask-image:radial-gradient(circle at 50% 12%,#000 0%,transparent 72%);
+    -webkit-mask-image:radial-gradient(circle at 50% 12%,#000 0%,transparent 72%);
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{position:relative;z-index:1;max-width:660px;margin:0 auto;padding:0 16px 52px}
+
+  /* ---------- nav ---------- */
+  .topnav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 2px 0;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+  .topnav a{display:inline-flex;align-items:center;gap:5px;padding:6px 0;letter-spacing:.2px}
+  .topnav a:hover{color:var(--neon)}
+  .chip{
+    font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.6px;
+    color:var(--neon);background:rgba(59,255,158,.08);
+    border:1px solid rgba(59,255,158,.32);border-radius:999px;padding:4px 9px;white-space:nowrap;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{padding:30px 0 18px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:7px;
+    font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;
+    color:var(--neon);background:rgba(59,255,158,.07);
+    border:1px solid rgba(59,255,158,.28);border-radius:999px;padding:6px 12px;
+  }
+  .hero h1{
+    font-size:clamp(30px,8vw,44px);line-height:1.1;font-weight:800;letter-spacing:-1.6px;
+    margin:16px 0 10px;
+  }
+  .hero h1 em{
+    font-style:normal;color:var(--neon);
+    text-shadow:0 0 26px rgba(59,255,158,.42);
+  }
+  .hero p{margin:0;color:var(--ink-2);font-size:15px;max-width:46ch}
+  .hero p b{color:var(--ink);font-weight:650}
+
+  /* ---------- hud ---------- */
+  .hud{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:7px;
+    margin:18px 0 10px;
+  }
+  .hud-item{
+    background:linear-gradient(180deg,rgba(19,26,46,.9),rgba(11,16,32,.9));
+    border:1px solid var(--line);border-radius:13px;
+    padding:9px 6px;text-align:center;min-width:0;
+  }
+  .hud-item span{
+    display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.9px;
+    text-transform:uppercase;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .hud-item b{
+    display:block;font-family:var(--mono);font-size:15px;font-weight:700;letter-spacing:-.2px;
+    color:var(--ink);margin-top:3px;white-space:nowrap;
+  }
+  .hud-item b.hi{color:var(--neon)}
+  .hud-item b.warn{color:var(--red)}
+
+  /* ---------- stage ---------- */
+  .stage{
+    position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:10px;text-align:center;
+    min-height:clamp(280px,52vh,380px);
+    margin-top:10px;padding:26px 20px;
+    border-radius:var(--r);
+    background:linear-gradient(180deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line-2);
+    cursor:pointer;user-select:none;overflow:hidden;
+    transition:background .12s linear,border-color .12s linear,box-shadow .18s ease,transform .1s ease;
+    -webkit-user-select:none;
+  }
+  .stage:focus-visible{outline:2px solid var(--neon);outline-offset:3px}
+  .stage:active{transform:scale(.994)}
+  .stage .big{
+    font-family:var(--mono);font-size:clamp(40px,13vw,64px);font-weight:700;letter-spacing:-2px;line-height:1;
+  }
+  .stage .big small{font-size:.34em;letter-spacing:0;font-weight:600;opacity:.8;margin-left:4px}
+  .stage .lbl{
+    font-family:var(--mono);font-size:12px;letter-spacing:2.2px;text-transform:uppercase;opacity:.86;
+  }
+  .stage .hint{font-size:13.5px;color:var(--ink-3);max-width:30ch}
+  .stage .keyhint{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.6px;color:var(--ink-3);
+    border:1px solid var(--line);border-radius:7px;padding:3px 7px;
+  }
+  .stage .ico{font-size:30px;line-height:1}
+
+  /* states */
+  .stage.s-idle{background:linear-gradient(180deg,#151D33,#0E1424)}
+  .stage.s-idle .big{color:var(--ink);font-size:clamp(26px,7.6vw,34px);letter-spacing:-.8px}
+  .stage.s-wait{background:linear-gradient(180deg,#2A1220,#1A0B14);border-color:#542033;cursor:pointer}
+  .stage.s-wait .lbl,.stage.s-wait .big{color:#FF819B}
+  .stage.s-go{background:linear-gradient(180deg,#0E5137,#0A3A27);border-color:var(--neon);
+    box-shadow:0 0 0 1px rgba(59,255,158,.5),0 0 60px rgba(59,255,158,.28) inset,0 0 40px rgba(59,255,158,.16);
+    cursor:pointer;animation:flash .28s ease}
+  .stage.s-go .lbl,.stage.s-go .big{color:#EAFFF2}
+  .stage.s-toosoon{background:linear-gradient(180deg,#41101F,#2A0A14);border-color:var(--red);
+    box-shadow:0 0 0 1px rgba(255,77,106,.45);animation:shake .32s ease}
+  .stage.s-toosoon .big{color:#FF98AA;font-size:clamp(28px,8.4vw,40px);letter-spacing:-.6px}
+  .stage.s-done{background:linear-gradient(180deg,#101A31,#0B1020);border-color:var(--line-2);cursor:default}
+  .stage.s-done:active{transform:none}
+  @keyframes flash{from{filter:brightness(1.35)}to{filter:none}}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+  .pulse{width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(255,77,106,.6);animation:pulse 1.1s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 14px rgba(255,77,106,0)}100%{box-shadow:0 0 0 0 rgba(255,77,106,0)}}
+
+  /* round dots */
+  .dots{display:flex;align-items:center;justify-content:center;gap:7px;margin:14px 0 0;flex-wrap:wrap}
+  .dot{
+    width:34px;height:6px;border-radius:99px;background:#1D2740;
+    border:1px solid #243052;transition:background .2s ease,box-shadow .2s ease;
+  }
+  .dot.on{background:var(--neon);box-shadow:0 0 12px rgba(59,255,158,.55);border-color:transparent}
+  .dot.bad{background:var(--red);border-color:transparent}
+  .dot.now{background:#3A4670;border-color:#4A5A8C}
+
+  /* ---------- result ---------- */
+  .card{
+    background:linear-gradient(180deg,rgba(19,26,46,.86),rgba(11,16,32,.92));
+    border:1px solid var(--line);border-radius:var(--r);padding:18px;
+    margin-top:14px;
+  }
+  .result[hidden]{display:none}
+  .result .top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .result .rank{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;font-weight:700;letter-spacing:.2px;
+    padding:5px 11px;border-radius:999px;
+    background:rgba(59,255,158,.1);border:1px solid rgba(59,255,158,.34);color:var(--neon);
+  }
+  .avg{
+    font-family:var(--mono);font-size:clamp(46px,15vw,68px);font-weight:700;letter-spacing:-3px;line-height:1;
+    margin:12px 0 4px;color:#fff;
+  }
+  .avg small{font-size:.26em;letter-spacing:0;font-weight:600;color:var(--ink-2);margin-left:6px}
+  .avg-sub{font-size:13px;color:var(--ink-2);margin:0}
+  .grade-title{font-size:20px;font-weight:800;letter-spacing:-.5px;margin:10px 0 2px}
+  .grade-note{font-size:13.5px;color:var(--ink-3);margin:0}
+  .statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+  .stat{
+    background:rgba(9,13,24,.7);border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center;
+  }
+  .stat span{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--ink-3)}
+  .stat b{display:block;font-family:var(--mono);font-size:16px;margin-top:3px}
+  .rounds{
+    display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;
+  }
+  .pill{
+    font-family:var(--mono);font-size:12px;font-weight:600;
+    background:rgba(59,255,158,.07);border:1px solid rgba(59,255,158,.24);
+    color:#CFFFE4;border-radius:8px;padding:4px 8px;
+  }
+  .pill.slow{background:rgba(255,201,77,.07);border-color:rgba(255,201,77,.28);color:#FFE7AE}
+
+  /* benchmark bars */
+  .bench{margin-top:20px}
+  .bench h3{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;
+    color:var(--ink-3);font-weight:600;margin:0 0 10px;
+  }
+  .bar{display:grid;grid-template-columns:112px 1fr 62px;align-items:center;gap:9px;margin-bottom:7px;font-size:12px}
+  .bar .name{color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar .track{height:9px;border-radius:99px;background:#161E33;overflow:hidden}
+  .bar .fill{height:100%;border-radius:99px;background:#33406B;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+  .bar.you .fill{background:linear-gradient(90deg,#3BFF9E,#7CFFC4);box-shadow:0 0 14px rgba(59,255,158,.5)}
+  .bar.you .name{color:var(--neon);font-weight:700}
+  .bar .val{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);text-align:right}
+  .bar.you .val{color:var(--neon)}
+  .bnote{font-size:11px;color:#5F6B85;margin:8px 0 0;line-height:1.55}
+
+  /* buttons */
+  .btns{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+  .btn{
+    appearance:none;border:1px solid var(--line-2);border-radius:12px;
+    background:#141B2C;color:var(--ink);font:inherit;font-weight:700;font-size:14px;
+    padding:13px 12px;cursor:pointer;transition:transform .12s ease,background .16s ease,border-color .16s ease;
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn.primary{
+    background:linear-gradient(180deg,#3BFF9E,#20D97D);color:#04140D;border-color:transparent;
+    box-shadow:0 6px 22px rgba(59,255,158,.24);
+  }
+  .btn.primary:hover{filter:brightness(1.04)}
+  .btn.ghost:hover{border-color:#3C4A70;background:#182137}
+  .btn.wide{grid-column:1 / -1}
+  .btn:focus-visible{outline:2px solid var(--neon);outline-offset:2px}
+
+  /* history */
+  .hist{margin-top:18px}
+  .hist .hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .hist h3{font-family:var(--mono);font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--ink-3);margin:0;font-weight:600}
+  .hist .clr{
+    appearance:none;background:none;border:0;color:var(--ink-3);font:inherit;font-size:11.5px;
+    text-decoration:underline;cursor:pointer;padding:2px 0;
+  }
+  .hist .clr:hover{color:var(--red)}
+  .hlist{list-style:none;margin:10px 0 0;padding:0}
+  .hlist li{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:9px 0;border-bottom:1px solid rgba(34,44,68,.7);font-size:12.5px;color:var(--ink-2);
+  }
+  .hlist li:last-child{border-bottom:0}
+  .hlist .m{font-family:var(--mono);color:var(--ink);font-weight:600}
+  .hlist .d{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+  .empty{font-size:12.5px;color:var(--ink-3);margin:10px 0 0}
+
+  /* ---------- article ---------- */
+  article{margin-top:34px}
+  article h2{
+    font-size:19px;font-weight:800;letter-spacing:-.5px;margin:26px 0 8px;
+    display:flex;align-items:center;gap:8px;
+  }
+  article h2::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--neon);flex:0 0 auto}
+  article p{margin:0 0 12px;font-size:14.5px;color:var(--ink-2)}
+  article ul{margin:0 0 14px;padding-left:0;list-style:none}
+  article ul li{position:relative;padding-left:20px;margin-bottom:9px;font-size:14.5px;color:var(--ink-2)}
+  article ul li::before{content:"";position:absolute;left:4px;top:9px;width:6px;height:6px;border-radius:2px;background:var(--neon);opacity:.8}
+  article b{color:var(--ink);font-weight:650}
+  .table{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0 14px}
+  .table th,.table td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+  .table th{font-family:var(--mono);font-size:10.5px;letter-spacing:.9px;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+  .table td{color:var(--ink-2)}
+  .table td:first-child{color:var(--ink);font-weight:650;white-space:nowrap}
+  .table tr:last-child td{border-bottom:0}
+  details.faq{
+    border:1px solid var(--line);border-radius:14px;background:rgba(15,21,37,.6);
+    padding:0 14px;margin-bottom:8px;
+  }
+  details.faq summary{
+    cursor:pointer;padding:13px 0;font-size:14px;font-weight:700;list-style:none;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::after{content:"+";font-family:var(--mono);color:var(--neon);font-size:17px;line-height:1}
+  details.faq[open] summary::after{content:"–"}
+  details.faq p{margin:0 0 14px;font-size:14px;color:var(--ink-2)}
+
+  /* ad slot */
+  .ad-slot{margin:22px 0 0;min-height:0}
+
+  /* ---------- footer ---------- */
+  footer{
+    margin-top:40px;padding-top:20px;border-top:1px solid var(--line);
+    font-size:12px;color:#67718A;line-height:1.75;
+  }
+  footer b{color:var(--ink-2);font-weight:650}
+  footer a{color:#9AA6BF;text-decoration:underline;text-underline-offset:2px}
+  footer a:hover{color:var(--neon)}
+  .fl{display:flex;gap:14px;flex-wrap:wrap;margin:14px 0 12px}
+  .fl a{font-weight:650;color:var(--neon);text-decoration:none}
+  .fl a:hover{text-decoration:underline}
+
+  /* toast */
+  .toast{
+    position:fixed;left:50%;bottom:22px;transform:translate(-50%,18px);
+    background:#EAF1FF;color:#07090F;font-size:13px;font-weight:700;
+    padding:11px 16px;border-radius:11px;box-shadow:0 10px 34px rgba(0,0,0,.45);
+    opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:60;
+    max-width:calc(100vw - 40px);text-align:center;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (min-width:600px){
+    .wrap{padding:0 24px 64px}
+    .hero{padding:40px 0 20px}
+    .stage{min-height:340px}
+    .btns{grid-template-columns:1fr 1fr 1fr}
+    .btn.wide{grid-column:auto}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="topnav">
+    <a href="../">← All free tools</a>
+    <span class="chip">FREE · NO SIGN-UP</span>
+  </nav>
+
+  <header class="hero">
+    <span class="eyebrow">⚡ 5 rounds · 30 seconds</span>
+    <h1>Human <em>Reaction</em><br>Time Test</h1>
+    <p>Wait for the panel to turn <b>green</b>, then click as fast as you can. Five rounds, one average — plus your rank and an estimate of how you compare to everyone else.</p>
+  </header>
+
+  <main>
+    <div class="hud">
+      <div class="hud-item"><span>Round</span><b id="hudRound">– / 5</b></div>
+      <div class="hud-item"><span>Last</span><b id="hudLast">—</b></div>
+      <div class="hud-item"><span>Best</span><b id="hudBest" class="hi">—</b></div>
+      <div class="hud-item"><span>False start</span><b id="hudFalse">0</b></div>
+    </div>
+
+    <div class="stage s-idle" id="stage" role="button" tabindex="0" aria-live="polite" aria-label="Reaction test area">
+      <div class="ico" aria-hidden="true">⚡</div>
+      <div class="big">Ready?</div>
+      <div class="hint">Tap here to start round 1 of 5.</div>
+      <div class="keyhint">or press SPACE</div>
+    </div>
+
+    <div class="dots" id="dots" aria-hidden="true"></div>
+
+    <!-- ════════ RESULT ════════ -->
+    <section class="result card" id="result" hidden aria-live="polite">
+      <div class="top">
+        <span class="rank" id="rankPill">—</span>
+        <span class="d" style="font-family:var(--mono);font-size:11px;color:var(--ink-3)" id="datePill"></span>
+      </div>
+      <div class="avg" id="avgVal">—<small>ms</small></div>
+      <p class="avg-sub">average reaction time over 5 rounds</p>
+      <div class="grade-title" id="gradeTitle">—</div>
+      <p class="grade-note" id="gradeNote"></p>
+
+      <div class="statrow">
+        <div class="stat"><span>Fastest</span><b id="sBest" style="color:var(--neon)">—</b></div>
+        <div class="stat"><span>Slowest</span><b id="sWorst">—</b></div>
+        <div class="stat"><span>False starts</span><b id="sFalse">0</b></div>
+      </div>
+
+      <div class="rounds" id="roundPills"></div>
+
+      <div class="bench">
+        <h3>How that compares</h3>
+        <div id="bars"></div>
+        <p class="bnote">Bars are scaled 0–600 ms. Reference figures are commonly cited averages for humans and pros, not measurements taken on this page — treat them as a fun yardstick, not science.</p>
+      </div>
+
+      <div class="btns">
+        <button type="button" class="btn primary" id="btnAgain">↻ Try again</button>
+        <button type="button" class="btn ghost" id="btnCopy">⧉ Copy result</button>
+        <button type="button" class="btn ghost" id="btnShare">↗ Share</button>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad-slot="reaction-bottom" aria-hidden="true">
+      <!-- ==========================================================
+           [AD SLOT] Below the result — best-performing position.
+           Create an ad unit in AdSense, then paste it here, e.g.
+           <ins class="adsbygoogle" style="display:block"
+                data-ad-client="ca-pub-5931515168703925"
+                data-ad-slot="0000000000"
+                data-ad-format="auto" data-full-width-responsive="true"></ins>
+           <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+           ========================================================== -->
+    </div>
+
+    <section class="hist" id="histBox" hidden>
+      <div class="hd">
+        <h3>Your last runs</h3>
+        <button type="button" class="clr" id="btnClearHist">Clear history</button>
+      </div>
+      <ul class="hlist" id="histList"></ul>
+    </section>
+
+    <article>
+      <h2>What is a good reaction time?</h2>
+      <p>For a simple visual task like this one — one stimulus, one click, no decision to make — most adults land somewhere between <b>200 and 300 milliseconds</b>. The typical average in browser-based tests sits around <b>270 ms</b>. Under 250 ms is quick, under 220 ms is genuinely fast, and anything below 200 ms is elite territory.</p>
+      <p>Two things set that floor. First, the <b>speed of light and your optic nerve</b>: the signal needs roughly 20–40 ms to reach your visual cortex. Second, the <b>motor command</b> travelling back down to your finger, another 50–100 ms. Add the time your brain takes to decide that the panel really did turn green, and 180 ms is about the physical limit for a human being.</p>
+
+      <table class="table">
+        <thead><tr><th>Average</th><th>Rank</th><th>How it feels</th></tr></thead>
+        <tbody>
+          <tr><td>≤ 210 ms</td><td>F1 Driver</td><td>Top 1% — measured, trained, unreasonably fast</td></tr>
+          <tr><td>211–250 ms</td><td>Pro Gamer</td><td>Top 5% — clearly quicker than the room</td></tr>
+          <tr><td>251–300 ms</td><td>Cat-like</td><td>Top 15% — sharp and consistent</td></tr>
+          <tr><td>301–350 ms</td><td>Sharp</td><td>Above average — normal, healthy reflexes</td></tr>
+          <tr><td>351–420 ms</td><td>Average Human</td><td>Middle of the pack</td></tr>
+          <tr><td>421–500 ms</td><td>Lagging</td><td>Slow today — sleep, screens, or a slow phone</td></tr>
+          <tr><td>&gt; 500 ms</td><td>Needs Coffee</td><td>Time for a break, or an espresso</td></tr>
+        </tbody>
+      </table>
+
+      <h2>How this test works</h2>
+      <ul>
+        <li>Five rounds. Each round the panel sits <b>red</b> while you wait, then turns <b>green</b> after a random delay of 1.2–4 seconds.</li>
+        <li>Timing starts on the frame the green panel is painted and stops when your pointer goes down, so it measures your reflex rather than your click animation.</li>
+        <li>Click before green and you get <b>Too Soon</b>: the round restarts and a <b>+250 ms penalty</b> is added to that round's time, because guessing is not a reflex.</li>
+        <li>Your average is the mean of all five rounds, penalties included. It is stored only in this browser.</li>
+      </ul>
+
+      <h2>Five ways to get a better score</h2>
+      <ul>
+        <li><b>Don't anticipate.</b> Staring at the panel waiting for a pattern you can predict makes you early, and early is a penalty. Watch, don't guess.</li>
+        <li><b>Stay relaxed.</b> A tense hand moves slower than a loose one. Rest your finger on the trackpad or keep your thumb hovering.</li>
+        <li><b>Play on the same device.</b> Touchscreens add ~20–40 ms of digitiser latency, and a 60 Hz screen can add up to 16 ms of display lag, so your phone will always read slower than a wired mouse on a high-refresh monitor.</li>
+        <li><b>Kill background load.</b> A video streaming in another tab can delay the frame that draws the green panel.</li>
+        <li><b>Practice in short bursts.</b> Reaction time improves 5–15% with a few days of consistent practice, and it is better rested than caffeinated — although a single coffee does help a tired brain.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <details class="faq">
+        <summary>What is the average human reaction time?</summary>
+        <p>About 270 ms for a simple visual reaction like this test. Professional esports players average around 200–230 ms, and trained sprinters and racing drivers sit near 200 ms in their discipline-specific tests. Auditory reactions are roughly 20–30 ms faster than visual ones, because sound reaches the brain without the retina's extra processing step.</p>
+      </details>
+      <details class="faq">
+        <summary>Why is my phone slower than my laptop?</summary>
+        <p>Touch digitisers add latency before the input even reaches the browser, and screen refresh rate adds more. Most phones report 20–50 ms slower than a mouse on a desktop monitor. That is the hardware, not you — compare your scores on the same device.</p>
+      </details>
+      <details class="faq">
+        <summary>Does the test use my camera or send my data anywhere?</summary>
+        <p>No. Everything runs in this page with plain JavaScript. No camera, no microphone, no account, no upload — your five round times stay in this browser's local storage so you can see your last runs.</p>
+      </details>
+      <details class="faq">
+        <summary>Can I get a reaction time below 100 ms?</summary>
+        <p>Almost never honestly. Anything under about 120 ms is usually anticipation or a mouse that fired early, which is exactly why the false-start penalty exists. Human visual reaction has a physical floor around 150–180 ms.</p>
+      </details>
+    </article>
+
+    <footer>
+      <b>How to use it</b> — Tap the panel to start, then click the instant it turns green. Five rounds take about 30 seconds and your result appears right here — nothing to sign up for.<br>
+      <b>Privacy</b> — All timing runs in your browser. Your scores and false starts are saved only on this device. Cookies and advertising are described in the <a href="../privacy/">Privacy Policy</a>.
+      <div class="fl">
+        <a href="../">← All free tools</a>
+        <a href="../compound-interest-calc/">Compound Interest Calculator →</a>
+        <a href="../privacy/">Privacy Policy</a>
+      </div>
+      © 2026 Free Web Tools · made for people who like numbers
+    </footer>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var ROUNDS = 5;
+  var PENALTY_MS = 250;
+  var SHARE_URL = 'https://mfvhh54gj6-web.github.io/reaction-speed-test/';
+  var HIST_KEY = 'rst-history-v1';
+
+  var stage = document.getElementById('stage');
+  var hudRound = document.getElementById('hudRound');
+  var hudLast = document.getElementById('hudLast');
+  var hudBest = document.getElementById('hudBest');
+  var hudFalse = document.getElementById('hudFalse');
+  var dots = document.getElementById('dots');
+  var result = document.getElementById('result');
+  var toastEl = document.getElementById('toast');
+
+  var state = 'idle';       // idle | wait | go | toosoon | done | result
+  var round = 0;            // rounds completed (valid)
+  var times = [];           // valid round times (penalty included)
+  var rawTimes = [];        // time before penalty
+  var penalised = [];       // booleans per round
+  var falseStarts = 0;
+  var currentPenalty = 0;
+  var waitTimer = null;
+  var advanceTimer = null;
+  var t0 = 0;
+  var rafId = 0;
+
+  var GRADES = [
+    { max: 210, title: 'F1 Driver',      pct: 'Top 1%',    ico: '🏎️',
+      note: 'Elite. Trained-racer territory — most people never get here, no matter how many times they retry.' },
+    { max: 250, title: 'Pro Gamer',      pct: 'Top 5%',    ico: '🎮',
+      note: 'Faster than almost everyone who takes this test. The kind of reflex that wins a 1v1.' },
+    { max: 300, title: 'Cat-like',       pct: 'Top 15%',   ico: '🐈',
+      note: 'Sharp. You notice things before other people have finished blinking.' },
+    { max: 350, title: 'Sharp',          pct: 'Top 35%',   ico: '🎯',
+      note: 'Solidly above average — normal, healthy, slightly-better-than-most reflexes.' },
+    { max: 420, title: 'Average Human',  pct: 'Around 50%', ico: '🙂',
+      note: 'Right in the middle of the bell curve. Nothing wrong with that — it is where most of us live.' },
+    { max: 500, title: 'Lagging',        pct: 'Bottom 30%', ico: '🐢',
+      note: 'A slow day. Sleep, a hot phone, or a busy browser tab will do this to anyone.' },
+    { max: Infinity, title: 'Needs Coffee', pct: 'Bottom 10%', ico: '☕',
+      note: 'Either the espresso has not kicked in, or the ceiling is very interesting today.' }
+  ];
+
+  var BENCH = [
+    { name: 'You', key: 'you' },
+    { name: 'F1 driver (start)', ms: 200 },
+    { name: 'Pro gamer', ms: 215 },
+    { name: 'Typical human', ms: 273 },
+    { name: 'Casual player', ms: 330 },
+    { name: 'House cat*', ms: 60 }
+  ];
+
+  function fmt(v) { return Math.round(v); }
+
+  function gradeFor(avg) {
+    for (var i = 0; i < GRADES.length; i++) if (avg <= GRADES[i].max) return GRADES[i];
+    return GRADES[GRADES.length - 1];
+  }
+
+  /* estimated percentile — piecewise fit to the rank table above so the
+     badge and the percentile never disagree with each other */
+  var PCT = [[150, 99.5], [210, 99], [250, 95], [300, 85], [350, 65], [420, 50], [500, 30], [600, 15], [800, 5]];
+  function percentile(ms) {
+    if (ms <= PCT[0][0]) return 99;
+    for (var i = 1; i < PCT.length; i++) {
+      if (ms <= PCT[i][0]) {
+        var x0 = PCT[i - 1][0], y0 = PCT[i - 1][1];
+        var x1 = PCT[i][0], y1 = PCT[i][1];
+        var t = (ms - x0) / (x1 - x0);
+        return Math.max(1, Math.min(99, Math.round(y0 + t * (y1 - y0))));
+      }
+    }
+    return 3;
+  }
+
+  function buildDots() {
+    dots.innerHTML = '';
+    for (var i = 0; i < ROUNDS; i++) {
+      var d = document.createElement('i');
+      d.className = 'dot';
+      dots.appendChild(d);
+    }
+    paintDots();
+  }
+
+  function paintDots() {
+    var list = dots.querySelectorAll('.dot');
+    for (var i = 0; i < list.length; i++) {
+      var c = 'dot';
+      if (i < times.length) c += penalised[i] ? ' bad' : ' on';
+      else if (i === times.length && (state === 'wait' || state === 'go')) c += ' now';
+      list[i].className = c;
+    }
+  }
+
+  function updateHud() {
+    if (state === 'idle') {
+      hudRound.textContent = '– / ' + ROUNDS;
+    } else if (state === 'done' || state === 'result-brief') {
+      hudRound.textContent = times.length + ' / ' + ROUNDS;
+    } else {
+      hudRound.textContent = Math.min(ROUNDS, times.length + 1) + ' / ' + ROUNDS;
+    }
+    hudLast.textContent = times.length ? fmt(times[times.length - 1]) + ' ms' : '—';
+    hudBest.textContent = times.length ? fmt(Math.min.apply(null, times)) + ' ms' : '—';
+    hudFalse.textContent = String(falseStarts);
+    hudFalse.className = falseStarts ? 'warn' : '';
+  }
+
+  function showStage(cls, html) {
+    stage.className = 'stage ' + cls;
+    stage.innerHTML = html;
+  }
+
+  function startRun() {
+    clearTimeout(waitTimer); clearTimeout(advanceTimer); cancelAnimationFrame(rafId);
+    round = 0; times = []; rawTimes = []; penalised = [];
+    falseStarts = 0; currentPenalty = 0;
+    result.hidden = true;
+    buildDots();
+    updateHud();
+    beginWait();
+  }
+
+  function beginWait() {
+    state = 'wait';
+    paintDots();
+    updateHud();
+    var base = 1200 + Math.random() * 2200;
+    if (currentPenalty) base += 400; /* false start: the wait gets longer too */
+    showStage('s-wait',
+      '<div class="pulse" aria-hidden="true"></div>' +
+      '<div class="lbl">Wait for green</div>' +
+      '<div class="hint">Round ' + (round + 1) + ' of ' + ROUNDS + ' — clicking now is a false start.</div>');
+    clearTimeout(waitTimer);
+    waitTimer = setTimeout(turnGreen, base);
+  }
+
+  function turnGreen() {
+    state = 'go';
+    paintDots();
+    showStage('s-go',
+      '<div class="big">CLICK!</div>' +
+      '<div class="lbl">Now</div>');
+    rafId = requestAnimationFrame(function () { t0 = performance.now(); });
+  }
+
+  function registerClick() {
+    if (state === 'go') {
+      var ms = performance.now() - t0;
+      if (!isFinite(ms) || ms < 0) ms = 0;
+      var withPenalty = ms + currentPenalty;
+      times.push(withPenalty);
+      rawTimes.push(ms);
+      penalised.push(currentPenalty > 0);
+      var hadPenalty = currentPenalty;
+      currentPenalty = 0;
+      state = 'result-brief';
+      paintDots();
+      updateHud();
+      showStage('s-done',
+        '<div class="lbl" style="color:var(--neon)">Round ' + times.length + ' · ' + fmt(withPenalty) + ' ms</div>' +
+        '<div class="big" style="color:#fff;font-size:clamp(38px,12vw,56px)">' + fmt(ms) + '<small>ms</small></div>' +
+        (hadPenalty ? '<div class="hint" style="color:#FFB3C0">+' + PENALTY_MS + ' ms false-start penalty</div>' : '') +
+        '<div class="hint">' + (times.length < ROUNDS ? 'Next round starting…' : 'Finishing…') + '</div>');
+      advanceTimer = setTimeout(function () {
+        if (times.length >= ROUNDS) finish();
+        else beginWait();
+      }, times.length >= ROUNDS ? 650 : 1000);
+      return;
+    }
+
+    if (state === 'wait') {
+      clearTimeout(waitTimer);
+      falseStarts++;
+      currentPenalty += PENALTY_MS;
+      state = 'toosoon';
+      paintDots();
+      updateHud();
+      showStage('s-toosoon',
+        '<div class="ico" aria-hidden="true">🛑</div>' +
+        '<div class="big">Too Soon!</div>' +
+        '<div class="hint">You clicked before the panel turned green.<br>Round restarts — <b style="color:#FFB4C1">+' + PENALTY_MS + ' ms</b> added to this round.</div>');
+      advanceTimer = setTimeout(beginWait, 1250);
+      return;
+    }
+
+    if (state === 'idle') startRun();
+  }
+
+  function finish() {
+    state = 'done';
+    paintDots();
+    var avg = times.reduce(function (a, b) { return a + b; }, 0) / times.length;
+    var best = Math.min.apply(null, times);
+    var worst = Math.max.apply(null, times);
+    var g = gradeFor(avg);
+    var p = percentile(avg);
+
+    document.getElementById('rankPill').textContent = g.ico + ' ' + g.pct;
+    document.getElementById('datePill').textContent = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    document.getElementById('avgVal').innerHTML = fmt(avg) + '<small>ms</small>';
+    document.getElementById('gradeTitle').textContent = g.title;
+    document.getElementById('gradeNote').textContent = g.note + ' Estimated ' + p + 'th percentile among this test’s players.';
+    document.getElementById('sBest').textContent = fmt(best) + ' ms';
+    document.getElementById('sWorst').textContent = fmt(worst) + ' ms';
+    document.getElementById('sFalse').textContent = String(falseStarts);
+
+    var pills = '';
+    for (var i = 0; i < times.length; i++) {
+      pills += '<span class="pill' + (penalised[i] ? ' slow' : '') + '">R' + (i + 1) + ' ' +
+        fmt(times[i]) + ' ms' + (penalised[i] ? ' +pen' : '') + '</span>';
+    }
+    document.getElementById('roundPills').innerHTML = pills;
+
+    /* benchmark bars, scaled to 600 ms */
+    var bars = '';
+    for (var b = 0; b < BENCH.length; b++) {
+      var row = BENCH[b];
+      var ms = row.key === 'you' ? avg : row.ms;
+      var w = Math.max(3, Math.min(100, (ms / 600) * 100));
+      bars += '<div class="bar' + (row.key === 'you' ? ' you' : '') + '">' +
+        '<span class="name">' + row.name + '</span>' +
+        '<span class="track"><span class="fill" style="width:' + w.toFixed(1) + '%"></span></span>' +
+        '<span class="val">' + fmt(ms) + ' ms</span></div>';
+    }
+    document.getElementById('bars').innerHTML = bars;
+
+    showStage('s-done',
+      '<div class="ico" aria-hidden="true">' + g.ico + '</div>' +
+      '<div class="big" style="color:var(--neon);font-size:clamp(34px,10vw,46px)">' + fmt(avg) + '<small>ms</small></div>' +
+      '<div class="lbl">' + g.title + ' · ' + g.pct + '</div>' +
+      '<div class="hint">Your result is below — try again, or share it.</div>');
+
+    result.hidden = false;
+    saveHistory({ t: Date.now(), avg: Math.round(avg), best: Math.round(best), grade: g.title });
+    if (result.scrollIntoView) {
+      try { result.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) { }
+    }
+  }
+
+  /* ---------- history ---------- */
+  function readHistory() {
+    try {
+      var raw = localStorage.getItem(HIST_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+
+  function saveHistory(entry) {
+    var arr = readHistory();
+    arr.unshift(entry);
+    arr = arr.slice(0, 10);
+    try { localStorage.setItem(HIST_KEY, JSON.stringify(arr)); } catch (e) { }
+    renderHistory();
+  }
+
+  function renderHistory() {
+    var arr = readHistory();
+    var box = document.getElementById('histBox');
+    var list = document.getElementById('histList');
+    if (!arr.length) { box.hidden = true; list.innerHTML = ''; return; }
+    box.hidden = false;
+    var html = '';
+    for (var i = 0; i < arr.length; i++) {
+      var e = arr[i];
+      var d = new Date(e.t);
+      var ds = (d.getMonth() + 1) + '/' + d.getDate() + ' ' +
+        String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+      html += '<li><span class="m">' + e.avg + ' ms</span>' +
+        '<span style="flex:1;text-align:left;padding-left:12px;color:var(--ink-3);font-size:12px">' + e.grade + '</span>' +
+        '<span class="d">' + ds + '</span></li>';
+    }
+    list.innerHTML = html;
+  }
+
+  /* ---------- share ---------- */
+  function resultText() {
+    if (!times.length) return '';
+    var avg = times.reduce(function (a, b) { return a + b; }, 0) / times.length;
+    var g = gradeFor(avg);
+    var p = percentile(avg);
+    return '⚡ Reaction Time Test\n' +
+      'Average: ' + fmt(avg) + ' ms (' + g.title + ' · ' + g.pct + ')\n' +
+      'Faster than about ' + p + '% of players\n' +
+      'Rounds: ' + times.map(function (v) { return fmt(v); }).join(' / ') + ' ms' +
+      (falseStarts ? '\nFalse starts: ' + falseStarts : '') + '\n' +
+      'Test yours: ' + SHARE_URL;
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, 2200);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        ok ? resolve() : reject(new Error('copy failed'));
+      } catch (e) { reject(e); }
+    });
+  }
+
+  /* ---------- events ---------- */
+  stage.addEventListener('pointerdown', function (ev) {
+    if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+    ev.preventDefault();
+    registerClick();
+  });
+  stage.addEventListener('keydown', function (ev) {
+    if (ev.key === ' ' || ev.key === 'Enter' || ev.code === 'Space') {
+      ev.preventDefault();
+      registerClick();
+    }
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (document.activeElement === stage) return;
+    if (ev.code === 'Space' || ev.key === 'Enter') {
+      if (state === 'wait' || state === 'go' || state === 'idle') {
+        ev.preventDefault();
+        registerClick();
+      }
+    }
+  });
+
+  document.getElementById('btnAgain').addEventListener('click', startRun);
+  document.getElementById('btnCopy').addEventListener('click', function () {
+    var text = resultText();
+    if (!text) return;
+    copyText(text).then(function () { toast('Copied — paste it anywhere'); })
+      .catch(function () { toast('Could not copy. Select the text instead.'); });
+  });
+  document.getElementById('btnShare').addEventListener('click', function () {
+    var text = resultText();
+    if (!text) return;
+    if (navigator.share) {
+      navigator.share({ title: 'My reaction time', text: text }).catch(function () { });
+    } else {
+      copyText(text).then(function () { toast('Copied — paste it anywhere'); })
+        .catch(function () { toast('Sharing is not available in this browser.'); });
+    }
+  });
+  document.getElementById('btnClearHist').addEventListener('click', function () {
+    try { localStorage.removeItem(HIST_KEY); } catch (e) { }
+    renderHistory();
+    toast('History cleared');
+  });
+
+  /* ---------- init ---------- */
+  buildDots();
+  updateHud();
+  renderHistory();
+})();
+</script>
+</body>
+</html>

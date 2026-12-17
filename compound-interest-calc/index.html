@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compound Interest Calculator — Monthly Contributions &amp; $10K/$100K/$1M Goal Dates</title>
+<meta name="description" content="Free compound interest calculator with monthly contributions. See your final balance, how much is interest, a year-by-year growth chart, and the year you hit $10K, $100K or $1M. No sign-up.">
+<meta name="keywords" content="compound interest calculator, investment growth calculator, monthly contribution calculator, compound interest formula, savings calculator, 1 million goal">
+<meta property="og:type" content="website">
+<meta property="og:title" content="📈 Compound Interest Calculator — When do you hit $100K?">
+<meta property="og:description" content="Initial investment + monthly contributions + return + years. Final balance, interest share, growth chart and the year you reach $10K / $100K / $1M.">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://mfvhh54gj6-web.github.io/compound-interest-calc/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="📈 Compound Interest &amp; Goal Calculator">
+<meta name="twitter:description" content="See your balance grow month by month, and the year you hit $10K, $100K or $1M.">
+<meta name="theme-color" content="#F4F6FA">
+<link rel="canonical" href="https://mfvhh54gj6-web.github.io/compound-interest-calc/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%88%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<!-- AdSense (site verification + ad loading) -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5931515168703925" crossorigin="anonymous"></script>
+<!-- PWA -->
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Compound Calc">
+<style>
+  :root{
+    --bg:#F4F6FA;
+    --ink:#0F1B2D;
+    --ink-2:#465468;
+    --ink-3:#7C8AA0;
+    --line:#E1E7F0;
+    --card:#FFFFFF;
+    --navy:#0B2545;
+    --green:#0E9F6E;
+    --green-soft:#E4F7EF;
+    --green-line:#B6E9D2;
+    --blue:#2563EB;
+    --blue-soft:#E8F0FF;
+    --gold:#B45309;
+    --gold-soft:#FFF3E0;
+    --r:20px;
+    --sh:0 1px 2px rgba(15,27,45,.04),0 10px 30px rgba(15,27,45,.06);
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.6;
+    overflow-wrap:break-word;-webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px 56px}
+
+  /* ---------- nav ---------- */
+  .topnav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 2px 0;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+  .topnav a{display:inline-flex;align-items:center;gap:5px;padding:6px 0}
+  .topnav a:hover{color:var(--blue)}
+  .chip{font-size:10.5px;font-weight:800;letter-spacing:.5px;color:var(--green);background:var(--green-soft);border:1px solid var(--green-line);border-radius:999px;padding:4px 9px;white-space:nowrap}
+
+  /* ---------- hero ---------- */
+  .hero{padding:28px 0 16px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;
+    color:var(--blue);background:var(--blue-soft);border-radius:999px;padding:6px 11px;
+  }
+  .hero h1{font-size:clamp(29px,7.4vw,40px);line-height:1.14;font-weight:800;letter-spacing:-1.5px;margin:14px 0 10px}
+  .hero h1 em{font-style:normal;color:var(--green)}
+  .hero p{margin:0;color:var(--ink-2);font-size:15px;max-width:52ch}
+  .hero p b{color:var(--ink);font-weight:650}
+
+  /* ---------- layout ---------- */
+  .grid{display:grid;gap:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:18px}
+
+  /* ---------- controls ---------- */
+  .ctrl{margin-bottom:18px}
+  .ctrl:last-child{margin-bottom:0}
+  .ctrl .row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:9px}
+  .ctrl label{font-size:13.5px;font-weight:700;color:var(--ink);letter-spacing:-.1px}
+  .ctrl label span{display:block;font-size:11.5px;font-weight:500;color:var(--ink-3);letter-spacing:0;margin-top:1px}
+  .inp{
+    display:inline-flex;align-items:center;gap:2px;
+    background:#F7F9FC;border:1.5px solid var(--line);border-radius:10px;
+    padding:4px 8px;transition:border-color .15s ease,background .15s ease;
+  }
+  .inp:focus-within{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+  .inp .pre,.inp .suf{font-size:12.5px;font-weight:700;color:var(--ink-3)}
+  .inp input{
+    width:74px;border:0;background:transparent;text-align:right;
+    font-family:var(--mono);font-size:14.5px;font-weight:700;color:var(--ink);
+    padding:2px 0;outline:none;-webkit-appearance:none;appearance:none;
+  }
+  .inp input::-webkit-outer-spin-button,.inp input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .inp input[type=number]{-moz-appearance:textfield}
+
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;height:26px;background:transparent;cursor:pointer;margin:0;
+  }
+  input[type=range]::-webkit-slider-runnable-track{
+    height:6px;border-radius:99px;
+    background:linear-gradient(90deg,var(--blue) 0%,var(--blue) var(--pct,50%),#E6EBF3 var(--pct,50%),#E6EBF3 100%);
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;
+    background:#fff;border:3px solid var(--blue);margin-top:-8px;
+    box-shadow:0 2px 6px rgba(15,27,45,.18);transition:transform .12s ease;
+  }
+  input[type=range]:active::-webkit-slider-thumb{transform:scale(1.1)}
+  input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:#E6EBF3}
+  input[type=range]::-moz-range-progress{height:6px;border-radius:99px;background:var(--blue)}
+  input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--blue);box-shadow:0 2px 6px rgba(15,27,45,.18)}
+  input[type=range]:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:99px}
+
+  .presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:-4px}
+  .presets button{
+    appearance:none;border:1px solid var(--line);background:#F7F9FC;color:var(--ink-2);
+    font:inherit;font-size:11.5px;font-weight:700;padding:5px 9px;border-radius:8px;cursor:pointer;
+    transition:background .14s ease,border-color .14s ease,color .14s ease;
+  }
+  .presets button:hover{background:var(--blue-soft);border-color:#C9DBFF;color:var(--blue)}
+
+  /* ---------- result hero ---------- */
+  .out{
+    background:linear-gradient(165deg,#0B2545 0%,#123057 55%,#0A1F3C 100%);
+    border-radius:var(--r);padding:22px 20px;color:#fff;position:relative;overflow:hidden;
+    box-shadow:0 12px 34px rgba(11,37,69,.24);
+  }
+  .out::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(420px 220px at 88% -20%,rgba(14,159,110,.42),transparent 62%),
+               radial-gradient(360px 200px at 0% 120%,rgba(37,99,235,.36),transparent 60%);
+  }
+  .out .in{position:relative}
+  .out .k{font-size:10.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#8FB4E0}
+  .out .big{
+    font-family:var(--mono);font-size:clamp(34px,10.4vw,48px);font-weight:700;letter-spacing:-2px;line-height:1.05;
+    margin:6px 0 2px;word-break:break-all;
+  }
+  .out .sub{font-size:12.5px;color:#A9C2DE}
+  .out .sub b{color:#7BF2C0;font-weight:700}
+  .out .split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .out .box{background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 12px}
+  .out .box .k{font-size:9.5px;color:#93B6DC;letter-spacing:1px}
+  .out .box .v{font-family:var(--mono);font-size:17px;font-weight:700;margin-top:2px;letter-spacing:-.4px}
+  .out .box.interest .v{color:#7BF2C0}
+  .out .share{display:flex;gap:8px;margin-top:16px}
+  .out .share button{
+    flex:1;appearance:none;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;
+    border-radius:10px;padding:10px 8px;border:1px solid rgba(255,255,255,.22);
+    background:rgba(255,255,255,.1);color:#fff;transition:background .15s ease,transform .1s ease;
+  }
+  .out .share button:hover{background:rgba(255,255,255,.18)}
+  .out .share button:active{transform:scale(.98)}
+  .out .share button.pri{background:#12B981;border-color:#12B981;color:#04241A}
+  .out .share button.pri:hover{background:#16D294}
+
+  /* ---------- chart ---------- */
+  .chartcard{padding:16px 12px 10px}
+  .chartcard .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 4px 8px;flex-wrap:wrap}
+  .chartcard h2{font-size:13px;font-weight:800;margin:0;letter-spacing:-.1px}
+  .legend{display:flex;gap:12px;font-size:11px;color:var(--ink-3);font-weight:600}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:middle}
+  .legend .l1 i{background:#12B981}
+  .legend .l2 i{background:#94A6BF}
+  .chartbox{position:relative;height:230px}
+  canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+  .tip{
+    position:absolute;pointer-events:none;opacity:0;transition:opacity .1s ease;
+    background:#0F1B2D;color:#fff;border-radius:9px;padding:7px 9px;font-size:11px;line-height:1.45;
+    box-shadow:0 8px 22px rgba(15,27,45,.28);white-space:nowrap;z-index:4;transform:translate(-50%,-114%);
+  }
+  .tip b{font-family:var(--mono)}
+  .tip.on{opacity:1}
+  .tip .g{color:#7BF2C0}
+
+  /* ---------- milestones ---------- */
+  .ms h2{font-size:13px;font-weight:800;margin:0 0 10px}
+  .msrow{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid #EEF2F8}
+  .msrow:last-child{border-bottom:0;padding-bottom:0}
+  .msrow .am{
+    flex:0 0 auto;min-width:58px;font-family:var(--mono);font-size:13px;font-weight:700;
+    color:var(--navy);background:#EEF3FA;border-radius:8px;padding:4px 7px;text-align:center;
+  }
+  .msrow .txt{flex:1;min-width:0;font-size:13px;color:var(--ink-2)}
+  .msrow .txt b{color:var(--ink);font-weight:700}
+  .msrow .when{font-size:11.5px;color:var(--ink-3);font-family:var(--mono)}
+  .msrow.done .am{background:var(--green-soft);color:#067A54}
+  .msrow.done .txt b{color:#067A54}
+  .msrow.miss .am{background:#F2F4F8;color:var(--ink-3)}
+  .msrow.miss .txt{color:var(--ink-3)}
+
+  /* ---------- table ---------- */
+  details.tbl{border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--sh);padding:0 16px;margin-top:12px}
+  details.tbl summary{
+    cursor:pointer;list-style:none;padding:15px 0;font-size:13.5px;font-weight:800;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
+  details.tbl summary::-webkit-details-marker{display:none}
+  details.tbl summary::after{content:"+";font-family:var(--mono);color:var(--blue);font-size:18px;line-height:1}
+  details.tbl[open] summary::after{content:"–"}
+  .tblwrap{overflow-x:auto;padding-bottom:14px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:420px}
+  th,td{text-align:right;padding:8px 6px;border-bottom:1px solid #EEF2F8;font-family:var(--mono)}
+  th{font-size:10px;letter-spacing:.7px;text-transform:uppercase;color:var(--ink-3);font-weight:700;font-family:inherit}
+  th:first-child,td:first-child{text-align:left}
+  tbody tr:hover td{background:#F8FAFD}
+  td.g{color:#067A54;font-weight:700}
+  tfoot td{font-weight:700;color:var(--ink);border-bottom:0;padding-top:10px}
+
+  .ad-slot{margin-top:16px}
+
+  /* ---------- article ---------- */
+  article{margin-top:34px}
+  article h2{
+    font-size:19px;font-weight:800;letter-spacing:-.5px;margin:26px 0 8px;
+    display:flex;align-items:center;gap:8px;
+  }
+  article h2::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--green);flex:0 0 auto}
+  article p{margin:0 0 12px;font-size:14.5px;color:var(--ink-2)}
+  article b{color:var(--ink);font-weight:650}
+  .formula{
+    font-family:var(--mono);font-size:13px;background:#0F1B2D;color:#D6E6FA;
+    border-radius:12px;padding:14px 16px;overflow-x:auto;margin:0 0 14px;line-height:1.9;white-space:nowrap;
+  }
+  .formula span{color:#7BF2C0}
+  .atable{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0 14px;font-family:inherit}
+  .atable th,.atable td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-family:inherit}
+  .atable th{font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--ink-3);font-weight:700}
+  .atable td:first-child{font-weight:700;color:var(--ink);white-space:nowrap}
+  .atable td{color:var(--ink-2)}
+  details.faq{border:1px solid var(--line);border-radius:14px;background:#fff;padding:0 15px;margin-bottom:8px}
+  details.faq summary{
+    cursor:pointer;padding:14px 0;font-size:14px;font-weight:700;list-style:none;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::after{content:"+";font-family:var(--mono);color:var(--green);font-size:18px;line-height:1}
+  details.faq[open] summary::after{content:"–"}
+  details.faq p{margin:0 0 14px;font-size:14px;color:var(--ink-2)}
+  .note{font-size:12px;color:var(--ink-3);line-height:1.7;margin:14px 0 0}
+
+  footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-3);line-height:1.75}
+  footer b{color:var(--ink-2);font-weight:650}
+  footer a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+  .fl{display:flex;gap:14px;flex-wrap:wrap;margin:14px 0 12px;font-weight:700}
+  .fl a{text-decoration:none}
+  .fl a:hover{text-decoration:underline}
+
+  .toast{
+    position:fixed;left:50%;bottom:22px;transform:translate(-50%,18px);
+    background:#0F1B2D;color:#fff;font-size:13px;font-weight:700;padding:11px 16px;border-radius:11px;
+    box-shadow:0 10px 34px rgba(15,27,45,.35);opacity:0;pointer-events:none;
+    transition:opacity .2s ease,transform .2s ease;z-index:60;max-width:calc(100vw - 40px);text-align:center;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (min-width:600px){
+    .wrap{padding:0 24px 68px}
+    .hero{padding:38px 0 20px}
+    .grid.two{grid-template-columns:1.15fr .85fr;align-items:start}
+    .chartbox{height:250px}
+    .card{padding:20px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="topnav">
+    <a href="../">← All free tools</a>
+    <span class="chip">FREE · NO SIGN-UP</span>
+  </nav>
+
+  <header class="hero">
+    <span class="eyebrow">📈 Compound interest</span>
+    <h1>Your money, <em>compounding</em><br>year after year</h1>
+    <p>Start with a lump sum, add a little every month, pick a return. This calculator shows the balance, how much of it is <b>interest rather than money you paid in</b>, and the year you reach $10K, $100K or $1M.</p>
+  </header>
+
+  <main>
+    <div class="grid two">
+
+      <!-- ═════════ input card ═════════ -->
+      <section class="card">
+        <div class="ctrl">
+          <div class="row">
+            <label for="initNum">Initial investment <span>Money you already have to invest</span></label>
+            <span class="inp"><span class="pre">$</span><input id="initNum" type="number" min="0" max="10000000" step="500" value="10000" inputmode="numeric" aria-label="Initial investment in dollars"></span>
+          </div>
+          <input id="initRange" type="range" min="0" max="200000" step="500" value="10000" aria-label="Initial investment slider">
+        </div>
+
+        <div class="ctrl">
+          <div class="row">
+            <label for="monNum">Monthly contribution <span>Added at the end of each month</span></label>
+            <span class="inp"><span class="pre">$</span><input id="monNum" type="number" min="0" max="100000" step="25" value="500" inputmode="numeric" aria-label="Monthly contribution in dollars"></span>
+          </div>
+          <input id="monRange" type="range" min="0" max="10000" step="25" value="500" aria-label="Monthly contribution slider">
+        </div>
+
+        <div class="ctrl">
+          <div class="row">
+            <label for="rateNum">Annual return <span>Average per year, before inflation</span></label>
+            <span class="inp"><input id="rateNum" type="number" min="0" max="30" step="0.1" value="7" inputmode="decimal" aria-label="Annual return percent"><span class="suf">%</span></span>
+          </div>
+          <input id="rateRange" type="range" min="0" max="20" step="0.1" value="7" aria-label="Annual return slider">
+          <div class="presets">
+            <button type="button" data-rate="4">Savings 4%</button>
+            <button type="button" data-rate="7">Index fund 7%</button>
+            <button type="button" data-rate="10">S&amp;P 500 ~10%</button>
+          </div>
+        </div>
+
+        <div class="ctrl">
+          <div class="row">
+            <label for="yrNum">Years invested <span>How long the money stays in</span></label>
+            <span class="inp"><input id="yrNum" type="number" min="1" max="60" step="1" value="20" inputmode="numeric" aria-label="Investment period in years"><span class="suf">yr</span></span>
+          </div>
+          <input id="yrRange" type="range" min="1" max="60" step="1" value="20" aria-label="Investment period slider">
+        </div>
+      </section>
+
+      <!-- ═════════ output card ═════════ -->
+      <section class="out">
+        <div class="in">
+          <div class="k">Balance after <span id="outYears">20</span> years</div>
+          <div class="big" id="outTotal">$0</div>
+          <div class="sub">of which <b id="outInterestShort">$0</b> is interest — <span id="outRatio">0%</span> of the total</div>
+          <div class="split">
+            <div class="box"><div class="k">You put in</div><div class="v" id="outPrincipal">$0</div></div>
+            <div class="box interest"><div class="k">Interest earned</div><div class="v" id="outInterest">$0</div></div>
+          </div>
+          <div class="share">
+            <button type="button" class="pri" id="btnCopy">⧉ Copy result</button>
+            <button type="button" id="btnShare">↗ Share</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ═════════ chart ═════════ -->
+    <section class="card chartcard" style="margin-top:12px">
+      <div class="hd">
+        <h2>Growth year by year</h2>
+        <div class="legend">
+          <span class="l1"><i></i>Total balance</span>
+          <span class="l2"><i></i>Money you put in</span>
+        </div>
+      </div>
+      <div class="chartbox" id="chartBox">
+        <canvas id="chart" role="img" aria-label="Line chart of investment balance versus contributions over time"></canvas>
+        <div class="tip" id="tip"></div>
+      </div>
+    </section>
+
+    <!-- ═════════ milestones ═════════ -->
+    <section class="card ms" style="margin-top:12px">
+      <h2>Goal milestones</h2>
+      <div id="msList"></div>
+    </section>
+
+    <details class="tbl">
+      <summary>Year-by-year breakdown</summary>
+      <div class="tblwrap">
+        <table id="yrTable">
+          <thead><tr><th>Year</th><th>Contributed</th><th>Balance</th><th>Interest</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </details>
+
+    <div class="ad-slot" data-ad-slot="compound-bottom" aria-hidden="true">
+      <!-- ==========================================================
+           [AD SLOT] Below the calculator — highest-CPC position for
+           finance keywords. Create an ad unit in AdSense, then paste:
+           <ins class="adsbygoogle" style="display:block"
+                data-ad-client="ca-pub-5931515168703925"
+                data-ad-slot="0000000000"
+                data-ad-format="auto" data-full-width-responsive="true"></ins>
+           <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+           ========================================================== -->
+    </div>
+
+    <article>
+      <h2>How compound interest actually works</h2>
+      <p>Compound interest is interest that earns interest. In the first year your $10,000 at 7% makes $700. In the second year you earn 7% on <b>$10,700</b>, not $10,000, so you make $749. The gap looks tiny for a decade and then stops being tiny: the curve in the chart above is not a straight line because growth is calculated on a balance that keeps growing.</p>
+      <p>The formula this calculator uses, with <b>P</b> as the starting amount, <b>c</b> as the monthly contribution, <b>r</b> as the annual return and <b>n</b> as the number of months:</p>
+      <div class="formula">
+        monthly rate  i = (1 + r)<span>^(1/12)</span> − 1<br>
+        balance(n) = P × (1 + i)<span>^n</span> + c × [((1 + i)<span>^n</span> − 1) ÷ i]
+      </div>
+      <p>Contributions are added at the <b>end</b> of each month, tax and fees are ignored, and the return is smooth — real markets are not. A 7% average return does not arrive as 7% every year; it might be +22%, −18%, +9% in a row and still average out. That is why a calculator like this is a planning tool, not a forecast.</p>
+
+      <h2>What return should you assume?</h2>
+      <p>The single number that changes the answer most is the return rate. Here is the range people usually pick from:</p>
+      <table class="atable">
+        <thead><tr><th>Assumption</th><th>Annual return</th><th>Used for</th></tr></thead>
+        <tbody>
+          <tr><td>High-yield savings</td><td>3–5%</td><td>Money you may need soon; near-zero risk</td></tr>
+          <tr><td>Bonds / balanced</td><td>4–6%</td><td>Lower volatility, shorter horizons</td></tr>
+          <tr><td>Broad index fund</td><td>7–10%</td><td>Long-term stock market average (10% nominal, ~7% after inflation)</td></tr>
+          <tr><td>Aggressive / single stock</td><td>10%+</td><td>Wide range of outcomes — could also be negative</td></tr>
+        </tbody>
+      </table>
+      <p>A useful habit: run the same numbers at <b>7% and at 4%</b>. If the plan only works at the optimistic number, it is not a plan yet.</p>
+
+      <h2>Why monthly contributions matter more than the starting amount</h2>
+      <p>For most people the deposit is the engine and the return is the turbo. $500 a month for 20 years at 7% puts in $120,000 and ends near $260,000. Doubling the monthly amount roughly doubles the end balance, while raising the return from 7% to 10% over the same period adds something closer to a third. The order of operations is boring but reliable: contribute consistently, keep costs low, and let time do the part you cannot rush.</p>
+
+      <h2>The Rule of 72, and when you double</h2>
+      <p>Divide 72 by your annual return to get the rough number of years it takes to double your money: at 7% that is about 10.3 years, at 10% about 7.2 years, at 4% about 18 years. It is accurate enough for mental math and it explains why starting ten years earlier usually beats finding a better fund by a point or two.</p>
+
+      <h2>Frequently asked questions</h2>
+      <details class="faq">
+        <summary>Is the interest compounded monthly or annually?</summary>
+        <p>Monthly. The annual return you enter is converted to an equivalent monthly rate, so 12 months of compounding produce exactly the annual return you typed. Contributions are added at the end of each month, which is slightly conservative compared with investing on the 1st.</p>
+      </details>
+      <details class="faq">
+        <summary>Does this include taxes, fees or inflation?</summary>
+        <p>No. It is a pre-tax, pre-fee, nominal-return projection. To see purchasing power, subtract inflation from the return: with 7% returns and 3% inflation, entering 4% approximates today's dollars. A 0.5–1% fund fee can be mimicked by lowering the return by that amount.</p>
+      </details>
+      <details class="faq">
+        <summary>How is "interest share" calculated?</summary>
+        <p>Interest earned divided by the final balance. If you end with $260,000 and put in $120,000, the other $140,000 is growth — 54% of the balance. That percentage is the clearest single sign that time is doing the work.</p>
+      </details>
+      <details class="faq">
+        <summary>Is my data saved or sent anywhere?</summary>
+        <p>No. The calculation runs entirely in your browser with JavaScript. Nothing is uploaded, there is no account, and the numbers disappear when you close the page.</p>
+      </details>
+
+      <p class="note">This calculator is for education and planning only and is not investment advice. Returns are not guaranteed; investments can lose value. Consider speaking with a licensed financial professional about your own situation.</p>
+    </article>
+
+    <footer>
+      <b>How to use it</b> — Drag the sliders or type exact numbers. The balance, interest split, chart and goal dates update instantly as you change anything.<br>
+      <b>Privacy</b> — Every calculation happens in your browser. Nothing you type is stored or sent. Cookies and advertising are described in the <a href="../privacy/">Privacy Policy</a>.
+      <div class="fl">
+        <a href="../">← All free tools</a>
+        <a href="../reaction-speed-test/">Reaction Time Test →</a>
+        <a href="../privacy/">Privacy Policy</a>
+      </div>
+      © 2026 Free Web Tools · made for people who like numbers
+    </footer>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var SHARE_URL = 'https://mfvhh54gj6-web.github.io/compound-interest-calc/';
+  var MILESTONES = [10000, 100000, 1000000];
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  var initNum = $('initNum'), initRange = $('initRange');
+  var monNum = $('monNum'), monRange = $('monRange');
+  var rateNum = $('rateNum'), rateRange = $('rateRange');
+  var yrNum = $('yrNum'), yrRange = $('yrRange');
+
+  var nf0 = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+
+  function money(v) {
+    if (!isFinite(v)) v = 0;
+    return nf0.format(Math.round(v));
+  }
+  function shortMoney(v) {
+    var a = Math.abs(v);
+    if (a >= 1e9) return '$' + (v / 1e9).toFixed(a >= 1e10 ? 0 : 1).replace(/\.0$/, '') + 'B';
+    if (a >= 1e6) return '$' + (v / 1e6).toFixed(a >= 1e7 ? 0 : 1).replace(/\.0$/, '') + 'M';
+    if (a >= 1e4) return '$' + Math.round(v / 1e3) + 'K';
+    return money(v);
+  }
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+
+  /* ---------- state ---------- */
+  var state = { init: 10000, mon: 500, rate: 7, years: 20 };
+  var model = null;
+
+  function readState() {
+    var i = parseFloat(initNum.value.replace(/[^0-9.]/g, ''));
+    var m = parseFloat(monNum.value.replace(/[^0-9.]/g, ''));
+    var r = parseFloat(rateNum.value.replace(/[^0-9.]/g, ''));
+    var y = parseFloat(yrNum.value.replace(/[^0-9.]/g, ''));
+    state.init = clamp(isFinite(i) ? i : 0, 0, 10000000);
+    state.mon = clamp(isFinite(m) ? m : 0, 0, 100000);
+    state.rate = clamp(isFinite(r) ? r : 0, 0, 30);
+    state.years = clamp(Math.round(isFinite(y) ? y : 1) || 1, 1, 60);
+  }
+
+  function paintSliders() {
+    var pairs = [
+      [initRange, state.init], [monRange, state.mon],
+      [rateRange, state.rate], [yrRange, state.years]
+    ];
+    for (var k = 0; k < pairs.length; k++) {
+      var el = pairs[k][0], v = pairs[k][1];
+      var min = parseFloat(el.min), max = parseFloat(el.max);
+      var shown = Math.min(v, max);
+      el.value = shown;
+      var pct = max > min ? ((shown - min) / (max - min)) * 100 : 0;
+      el.style.setProperty('--pct', pct.toFixed(2) + '%');
+    }
+    if (document.activeElement !== initNum && parseFloat(initNum.value) !== state.init) initNum.value = state.init;
+    if (document.activeElement !== monNum && parseFloat(monNum.value) !== state.mon) monNum.value = state.mon;
+    if (document.activeElement !== rateNum && parseFloat(rateNum.value) !== state.rate) rateNum.value = state.rate;
+    if (document.activeElement !== yrNum && parseFloat(yrNum.value) !== state.years) yrNum.value = state.years;
+  }
+
+  /* ---------- projection ---------- */
+  function project(s) {
+    var i = Math.pow(1 + s.rate / 100, 1 / 12) - 1;
+    var bal = s.init;
+    var paid = s.init;
+    var series = [{ year: 0, total: bal, paid: paid }];
+    var milestones = {};
+    var months = s.years * 12;
+    var m, y;
+
+    for (m = 1; m <= months; m++) {
+      bal = bal * (1 + i) + s.mon;
+      paid += s.mon;
+      for (var t = 0; t < MILESTONES.length; t++) {
+        var target = MILESTONES[t];
+        if (!milestones[target] && bal >= target) {
+          milestones[target] = { month: m, total: bal, paid: paid };
+        }
+      }
+      if (m % 12 === 0) {
+        series.push({ year: m / 12, total: bal, paid: paid });
+      }
+    }
+    /* ensure the last point reflects the exact final year */
+    if (months % 12 !== 0) series.push({ year: months / 12, total: bal, paid: paid });
+
+    return {
+      final: bal,
+      paid: paid,
+      interest: bal - paid,
+      series: series,
+      milestones: milestones,
+      months: months
+    };
+  }
+
+  /* ---------- render text ---------- */
+  function renderNumbers(m) {
+    $('outYears').textContent = String(state.years);
+    $('outTotal').textContent = money(m.final);
+    $('outPrincipal').textContent = money(m.paid);
+    $('outInterest').textContent = money(m.interest);
+    $('outInterestShort').textContent = money(m.interest);
+    var ratio = m.final > 0 ? (m.interest / m.final) * 100 : 0;
+    $('outRatio').textContent = (ratio > 0 ? ratio.toFixed(1) : '0') + '%';
+  }
+
+  function renderMilestones(m) {
+    var html = '';
+    var now = new Date();
+    for (var k = 0; k < MILESTONES.length; k++) {
+      var target = MILESTONES[k];
+      var hit = m.milestones[target];
+      var label = target >= 1000000 ? '$1M' : (target >= 1000 ? '$' + (target / 1000) + 'K' : money(target));
+      if (hit) {
+        var d = new Date(now.getTime());
+        d.setMonth(d.getMonth() + hit.month);
+        var y = d.getFullYear();
+        var mo = d.toLocaleString('en-US', { month: 'short' });
+        html += '<div class="msrow done">' +
+          '<span class="am">' + label + '</span>' +
+          '<span class="txt">Reached in <b>year ' + (hit.month / 12).toFixed(1).replace(/\.0$/, '') + '</b> — ' +
+          mo + ' ' + y + '</span>' +
+          '<span class="when">' + (hit.month / 12).toFixed(1).replace(/\.0$/, '') + 'y</span></div>';
+      } else {
+        html += '<div class="msrow miss">' +
+          '<span class="am">' + label + '</span>' +
+          '<span class="txt">Not reached within ' + state.years + ' years</span>' +
+          '<span class="when">—</span></div>';
+      }
+    }
+    $('msList').innerHTML = html;
+  }
+
+  function renderTable(m) {
+    var tb = $('yrTable').querySelector('tbody');
+    var html = '';
+    var step = state.years > 30 ? 5 : (state.years > 15 ? 2 : 1);
+    for (var i = 0; i < m.series.length; i++) {
+      var p = m.series[i];
+      if (p.year === 0) continue;
+      var isLast = i === m.series.length - 1;
+      if (p.year % step !== 0 && !isLast) continue;
+      html += '<tr><td>Year ' + p.year + '</td><td>' + money(p.paid) + '</td><td>' + money(p.total) +
+        '</td><td class="g">' + money(p.total - p.paid) + '</td></tr>';
+    }
+    tb.innerHTML = html;
+  }
+
+  /* ---------- chart ---------- */
+  var cv = $('chart');
+  var ctx = cv.getContext('2d');
+  var tip = $('tip');
+  var geom = null;
+
+  function niceMax(v) {
+    if (v <= 0) return 1000;
+    var exp = Math.floor(Math.log10(v));
+    var base = Math.pow(10, exp);
+    var n = v / base;
+    var step;
+    if (n <= 1) step = 1;
+    else if (n <= 2) step = 2;
+    else if (n <= 2.5) step = 2.5;
+    else if (n <= 5) step = 5;
+    else step = 10;
+    return step * base;
+  }
+
+  function drawChart(m, highlightIdx) {
+    var dpr = window.devicePixelRatio || 1;
+    var w = cv.clientWidth || 320;
+    var h = cv.clientHeight || 230;
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+      cv.width = Math.round(w * dpr);
+      cv.height = Math.round(h * dpr);
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    var padL = 46, padR = 12, padT = 14, padB = 26;
+    var plotW = Math.max(10, w - padL - padR);
+    var plotH = Math.max(10, h - padT - padB);
+    var s = m.series;
+    var maxY = niceMax(Math.max(m.final, 1) * 1.02);
+    var maxX = Math.max(1, state.years);
+
+    function X(year) { return padL + (year / maxX) * plotW; }
+    function Y(val) { return padT + plotH - (Math.min(val, maxY) / maxY) * plotH; }
+
+    /* grid */
+    ctx.strokeStyle = '#EDF1F7';
+    ctx.lineWidth = 1;
+    ctx.font = '10px ui-monospace, Menlo, monospace';
+    ctx.fillStyle = '#8C99AD';
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    var lines = 4;
+    for (var g = 0; g <= lines; g++) {
+      var val = (maxY / lines) * g;
+      var y = Y(val);
+      ctx.beginPath();
+      ctx.moveTo(padL, Math.round(y) + .5);
+      ctx.lineTo(padL + plotW, Math.round(y) + .5);
+      ctx.stroke();
+      ctx.fillText(shortMoney(val), padL - 8, y);
+    }
+
+    /* x labels */
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    var xTicks = maxX <= 10 ? maxX : (maxX <= 25 ? 5 : 10);
+    var xStep = Math.max(1, Math.round(maxX / xTicks));
+    for (var xv = 0; xv <= maxX; xv += xStep) {
+      ctx.fillText(xv === 0 ? 'now' : xv + 'y', X(xv), padT + plotH + 8);
+    }
+    if ((maxX % xStep) !== 0) ctx.fillText(maxX + 'y', X(maxX), padT + plotH + 8);
+
+    /* area under total */
+    var grad = ctx.createLinearGradient(0, padT, 0, padT + plotH);
+    grad.addColorStop(0, 'rgba(18,185,129,.30)');
+    grad.addColorStop(1, 'rgba(18,185,129,.02)');
+    ctx.beginPath();
+    ctx.moveTo(X(s[0].year), Y(s[0].total));
+    for (var a = 1; a < s.length; a++) ctx.lineTo(X(s[a].year), Y(s[a].total));
+    ctx.lineTo(X(s[s.length - 1].year), padT + plotH);
+    ctx.lineTo(X(s[0].year), padT + plotH);
+    ctx.closePath();
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    /* paid line (dashed) */
+    ctx.beginPath();
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = '#94A6BF';
+    ctx.lineWidth = 1.6;
+    ctx.moveTo(X(s[0].year), Y(s[0].paid));
+    for (var b = 1; b < s.length; b++) ctx.lineTo(X(s[b].year), Y(s[b].paid));
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    /* total line */
+    ctx.beginPath();
+    ctx.strokeStyle = '#0E9F6E';
+    ctx.lineWidth = 2.6;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    ctx.moveTo(X(s[0].year), Y(s[0].total));
+    for (var c = 1; c < s.length; c++) ctx.lineTo(X(s[c].year), Y(s[c].total));
+    ctx.stroke();
+
+    /* end dot */
+    var last = s[s.length - 1];
+    ctx.beginPath();
+    ctx.arc(X(last.year), Y(last.total), 4, 0, Math.PI * 2);
+    ctx.fillStyle = '#0E9F6E';
+    ctx.fill();
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    geom = { padL: padL, padR: padR, padT: padT, padB: padB, plotW: plotW, plotH: plotH, maxX: maxX, maxY: maxY, s: s, X: X, Y: Y };
+
+    if (typeof highlightIdx === 'number' && highlightIdx >= 0 && highlightIdx < s.length) {
+      var pt = s[highlightIdx];
+      var px = X(pt.year), py = Y(pt.total);
+      ctx.beginPath();
+      ctx.moveTo(px, padT);
+      ctx.lineTo(px, padT + plotH);
+      ctx.strokeStyle = 'rgba(18,185,129,.28)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(px, py, 5, 0, Math.PI * 2);
+      ctx.fillStyle = '#0E9F6E';
+      ctx.fill();
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+  }
+
+  /* ---------- chart interaction ---------- */
+  function nearestIndex(clientX) {
+    if (!geom) return -1;
+    var rect = cv.getBoundingClientRect();
+    var x = clientX - rect.left;
+    var year = ((x - geom.padL) / geom.plotW) * geom.maxX;
+    year = Math.max(0, Math.min(geom.maxX, year));
+    var best = 0, bestD = Infinity;
+    for (var i = 0; i < geom.s.length; i++) {
+      var d = Math.abs(geom.s[i].year - year);
+      if (d < bestD) { bestD = d; best = i; }
+    }
+    return best;
+  }
+
+  function showTip(idx) {
+    if (!geom || idx < 0) return;
+    var pt = geom.s[idx];
+    var rect = cv.getBoundingClientRect();
+    var px = geom.X(pt.year);
+    tip.innerHTML = '<b>Year ' + (Math.round(pt.year * 10) / 10) + '</b><br>' +
+      'Balance <b>' + shortMoney(pt.total) + '</b><br>' +
+      '<span class="g">Interest ' + shortMoney(pt.total - pt.paid) + '</span>';
+    tip.style.left = Math.max(46, Math.min(rect.width - 46, px)) + 'px';
+    tip.style.top = geom.Y(pt.total) + 'px';
+    tip.classList.add('on');
+  }
+
+  var hoverRaf = 0;
+  function onMove(ev) {
+    var idx = nearestIndex(ev.clientX);
+    if (idx < 0) return;
+    cancelAnimationFrame(hoverRaf);
+    hoverRaf = requestAnimationFrame(function () {
+      drawChart(model, idx);
+      showTip(idx);
+    });
+  }
+  cv.addEventListener('pointermove', onMove);
+  cv.addEventListener('pointerdown', onMove);
+  cv.addEventListener('pointerleave', function () {
+    tip.classList.remove('on');
+    cancelAnimationFrame(hoverRaf);
+    if (model) drawChart(model, -1);
+  });
+
+  /* ---------- update cycle ---------- */
+  var rafId = 0;
+  function update() {
+    readState();
+    paintSliders();
+    model = project(state);
+    renderNumbers(model);
+    renderMilestones(model);
+    renderTable(model);
+    drawChart(model, -1);
+  }
+  function schedule() {
+    cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(update);
+  }
+
+  /* keyboard/typing on number inputs: update on input, normalise on blur */
+  [initNum, monNum, rateNum, yrNum].forEach(function (el) {
+    el.addEventListener('input', schedule);
+    el.addEventListener('blur', function () {
+      readState();
+      paintSliders();
+      schedule();
+    });
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { el.blur(); }
+    });
+  });
+  [initRange, monRange, rateRange, yrRange].forEach(function (el) {
+    el.addEventListener('input', function () {
+      var map = { initRange: initNum, monRange: monNum, rateRange: rateNum, yrRange: yrNum };
+      map[el.id].value = el.value;
+      schedule();
+    });
+  });
+  document.querySelectorAll('.presets button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      rateNum.value = btn.getAttribute('data-rate');
+      schedule();
+    });
+  });
+
+  window.addEventListener('resize', function () {
+    if (model) drawChart(model, -1);
+  });
+
+  /* ---------- share ---------- */
+  function resultText() {
+    if (!model) return '';
+    var ratio = model.final > 0 ? ((model.interest / model.final) * 100).toFixed(0) : '0';
+    return '📈 Compound interest projection\n' +
+      'Start ' + money(state.init) + ' + ' + money(state.mon) + '/month at ' + state.rate + '% for ' + state.years + ' years\n' +
+      'Balance: ' + money(model.final) + '\n' +
+      'You put in: ' + money(model.paid) + ' · Interest: ' + money(model.interest) + ' (' + ratio + '% of the balance)\n' +
+      'Run your own numbers: ' + SHARE_URL;
+  }
+
+  var toastEl = $('toast'), toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, 2200);
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+    return new Promise(function (resolve, reject) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        ok ? resolve() : reject(new Error('copy failed'));
+      } catch (e) { reject(e); }
+    });
+  }
+  $('btnCopy').addEventListener('click', function () {
+    var t = resultText();
+    copyText(t).then(function () { toast('Copied — paste it anywhere'); })
+      .catch(function () { toast('Could not copy in this browser'); });
+  });
+  $('btnShare').addEventListener('click', function () {
+    var t = resultText();
+    if (navigator.share) {
+      navigator.share({ title: 'Compound interest projection', text: t }).catch(function () { });
+    } else {
+      copyText(t).then(function () { toast('Copied — paste it anywhere'); })
+        .catch(function () { toast('Sharing is not available in this browser'); });
+    }
+  });
+
+  /* ---------- init ---------- */
+  update();
+})();
+</script>
+</body>
+</html>

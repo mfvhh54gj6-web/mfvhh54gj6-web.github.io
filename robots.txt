@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Google AdSense crawler
+User-agent: Mediapartners-Google
+Allow: /
+
+Sitemap: https://mfvhh54gj6-web.github.io/sitemap.xml
