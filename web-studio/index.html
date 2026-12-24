@@ -301,6 +301,10 @@
   .placeholder-btn{margin-top:16px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:16px 14px;border-radius:15px;background:#fff;color:var(--ink);font-weight:800;font-size:14.5px;line-height:1.4;text-align:center;transition:transform .15s ease, background .2s}
   .placeholder-btn:hover{background:#EDF1FF;transform:translateY(-2px)}
   .contact-card .cc-note{margin-top:11px;font-size:12.5px;color:#98A2BA;line-height:1.55;text-align:center}
+  .contact-card .cc-note a{color:#C9D4FF;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+  .contact-card .cc-note a:hover{color:#fff}
+  .step p a{color:var(--accent-ink);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+  .step p a:hover{color:var(--accent)}
   .contact-card .copy-btn{margin-top:10px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.2);color:#E8ECF6;font-weight:700;font-size:14px;transition:background .2s,border-color .2s}
   .contact-card .copy-btn:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.32)}
   @media(max-width:900px){.contact{grid-template-columns:1fr;padding:40px 28px;gap:28px}.contact-card{padding:24px}}
@@ -314,6 +318,8 @@
   .foot-links{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;font-weight:600;color:var(--ink-2)}
   .foot-links a:hover{color:var(--accent)}
   .foot-bottom{margin-top:26px;font-size:12.8px;color:#8B909C;line-height:1.7}
+  .foot-bottom a{color:var(--ink-2);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+  .foot-bottom a:hover{color:var(--accent)}
   @media(max-width:720px){footer{margin-top:64px;padding-bottom:36px}}
 
   /* ---------- toast ---------- */
@@ -589,7 +595,7 @@
         <article class="step reveal">
           <div class="step-num">01</div>
           <h3>문의 · 상담</h3>
-          <p>오픈채팅이나 인스타 DM으로 <b>어떤 페이지가 필요한지</b> 편하게 말씀해 주세요. 가격과 준비물을 바로 안내드려요.</p>
+          <p>인스타그램 <a href="https://www.instagram.com/1page.gongbang/" target="_blank" rel="noopener noreferrer">@1page.gongbang</a> 계정으로 DM 주시면 <b>어떤 페이지가 필요한지</b> 편하게 말씀해 주세요. 가격과 준비물을 바로 안내드려요.</p>
         </article>
         <article class="step reveal">
           <div class="step-num">02</div>
@@ -625,11 +631,11 @@
         <div class="contact-card">
           <div class="cc-label">CONTACT</div>
           <h3>주문 · 문의하기</h3>
-          <button class="placeholder-btn" id="contactBtn" type="button">
+          <a class="placeholder-btn" id="contactBtn" href="https://www.instagram.com/1page.gongbang/" target="_blank" rel="noopener noreferrer" aria-label="인스타그램 @1page.gongbang으로 주문 문의하기 (새 탭에서 열림)">
             <span aria-hidden="true">💬</span>
-            <span>[여기에 오픈채팅 또는 인스타 DM 링크]</span>
-          </button>
-          <p class="cc-note">※ 문의 링크 자리표시자예요. 실제 오픈채팅 · 인스타 DM 링크로 교체해 주세요.</p>
+            <span>인스타그램 DM으로 문의하기 · @1page.gongbang</span>
+          </a>
+          <p class="cc-note">인스타그램 <a href="https://www.instagram.com/1page.gongbang/" target="_blank" rel="noopener noreferrer">@1page.gongbang</a> 계정으로 DM을 보내 주세요. 버튼을 누르면 새 탭에서 인스타그램이 열려요.</p>
           <button class="copy-btn" id="copyChecklist" type="button">
             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
             보낼 내용 체크리스트 복사
@@ -658,7 +664,7 @@
         <a href="demo-creator/">크리에이터 데모</a>
       </nav>
     </div>
-    <p class="foot-bottom">이 페이지는 제작 사례와 가격 안내를 위한 포트폴리오 페이지예요. 데모에 나오는 상호·이름·주소·가격·수치는 모두 가상의 예시이며 실제 인물·가게·채널과 무관합니다. 문의: [여기에 오픈채팅 또는 인스타 DM 링크]</p>
+    <p class="foot-bottom">이 페이지는 제작 사례와 가격 안내를 위한 포트폴리오 페이지예요. 데모에 나오는 상호·이름·주소·가격·수치는 모두 가상의 예시이며 실제 인물·가게·채널과 무관합니다. 문의: 인스타그램 <a href="https://www.instagram.com/1page.gongbang/" target="_blank" rel="noopener noreferrer">@1page.gongbang</a> DM</p>
   </div>
 </footer>
 
@@ -693,11 +699,6 @@
   } else {
     reveals.forEach(function(el){ el.classList.add('in'); });
   }
-
-  // contact placeholder button
-  document.getElementById('contactBtn').addEventListener('click', function(){
-    showToast('아직 문의 링크가 연결되지 않았어요. 오픈채팅 · 인스타 DM 링크로 교체할 자리예요.');
-  });
 
   // copy checklist
   var checklist = [
