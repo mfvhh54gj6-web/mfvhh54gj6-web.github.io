@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>모모 로스터스 MOMO ROASTERS | 동네 카페 데모</title>
+<meta name="description" content="매일 아침 직접 볶는 원두로 내리는 한 잔. 모모 로스터스 영업시간, 시그니처 메뉴, 오시는 길을 한 장에 담았습니다. (웹사이트 제작 데모용 가상의 카페입니다.)">
+<meta name="theme-color" content="#FBF5EC">
+<meta property="og:type" content="website">
+<meta property="og:title" content="모모 로스터스 MOMO ROASTERS">
+<meta property="og:description" content="매일 아침 직접 볶는 원두, 햇살 드는 창가 자리. 모모 로스터스의 메뉴와 오시는 길을 확인해 보세요. (데모 사이트)">
+<meta property="og:locale" content="ko_KR">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%233B2A20'/%3E%3Ctext x='50' y='70' font-size='54' font-weight='800' text-anchor='middle' fill='%23F6E7D3' font-family='Georgia, serif'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --cream:#FBF5EC;
+    --paper:#FFFDF8;
+    --espresso:#2E211A;
+    --mocha:#5B4536;
+    --caramel:#B96F3B;
+    --caramel-deep:#96552A;
+    --latte:#EAD8C2;
+    --latte-soft:#F4E9DA;
+    --line:#E9DAC7;
+    --muted:#8A7464;
+    --green:#3E8E52;
+    --green-soft:#E2F2E5;
+    --red:#C0563F;
+    --red-soft:#F8E4DD;
+    --radius:24px;
+    --shadow:0 1px 2px rgba(46,33,26,.04), 0 14px 34px rgba(46,33,26,.09);
+    --max:760px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:78px}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+    color:var(--espresso);line-height:1.62;word-break:keep-all;overflow-x:hidden;
+    background:
+      radial-gradient(700px 480px at 88% 4%,rgba(233,188,132,.35),transparent 70%),
+      radial-gradient(620px 480px at 4% 42%,rgba(217,164,108,.22),transparent 70%),
+      radial-gradient(700px 520px at 92% 92%,rgba(203,146,94,.22),transparent 70%),
+      #F3E7D7;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+  svg{display:block}
+  h1,h2,h3,p{margin:0}
+  ul{margin:0;padding:0;list-style:none}
+  .wrap{width:min(var(--max),100% - 36px);margin-inline:auto}
+  @media(max-width:480px){.wrap{width:calc(100% - 28px)}}
+
+  /* ---------- back banner ---------- */
+  .backbar{background:var(--espresso);color:#F1E3D0;font-size:13.5px}
+  .backbar .in{width:min(var(--max),100% - 36px);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:8px 0}
+  .backlink{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:#FFF6E9;padding:4px 2px;border-radius:6px;transition:color .2s}
+  .backlink:hover{color:#F2B880}
+  .backbar .demo-tag{font-size:12px;color:#BFA891;letter-spacing:.02em;white-space:nowrap}
+  @media(max-width:380px){.backbar .demo-tag{display:none}}
+
+  /* ---------- header ---------- */
+  .site-head{position:sticky;top:0;z-index:40;background:rgba(251,245,236,.88);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid transparent;transition:border-color .25s, box-shadow .25s}
+  .site-head.scrolled{border-bottom-color:var(--line);box-shadow:0 6px 22px -14px rgba(46,33,26,.25)}
+  .site-head .in{width:min(var(--max),100% - 36px);margin-inline:auto;height:62px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .logo{display:flex;align-items:center;gap:10px;min-width:0}
+  .logo .m{width:36px;height:36px;border-radius:50%;background:var(--espresso);color:#F6E7D3;display:grid;place-items:center;font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:19px;flex:none}
+  .logo .nm{font-weight:800;font-size:14px;letter-spacing:.13em;line-height:1.15}
+  .logo .kr{display:block;font-size:11px;color:var(--muted);letter-spacing:.02em;font-weight:600;margin-top:2px}
+  .status-badge{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:700;border:1px solid transparent;white-space:nowrap}
+  .status-badge i{width:7px;height:7px;border-radius:50%;flex:none}
+  .status-badge.open{background:var(--green-soft);color:#276536;border-color:#C7E5CE}
+  .status-badge.open i{background:var(--green);box-shadow:0 0 0 3px rgba(62,142,82,.18);animation:pulse 2s infinite}
+  .status-badge.closed{background:var(--red-soft);color:#983F2D;border-color:#EFCEC3}
+  .status-badge.closed i{background:var(--red)}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(62,142,82,.18)}50%{box-shadow:0 0 0 6px rgba(62,142,82,0)}}
+
+  /* ---------- hero ---------- */
+  main{display:block}
+  .page{padding:18px 0 60px}
+  .hero{position:relative;border-radius:32px;overflow:hidden;padding:40px 40px 36px;display:grid;grid-template-columns:1.16fr .84fr;gap:18px;align-items:center;
+    background:linear-gradient(150deg,#FBF1E2 0%,#F2DDC2 55%,#E6C49D 100%);
+    box-shadow:0 30px 60px -34px rgba(78,48,24,.45), inset 0 0 0 1px rgba(255,255,255,.5);
+  }
+  .hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(320px 260px at 88% 10%,rgba(255,246,229,.85),transparent 70%);}
+  .hero-text{position:relative;z-index:2}
+  .hero .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--caramel-deep);background:rgba(255,251,244,.72);border:1px solid rgba(185,111,59,.25);padding:6px 12px;border-radius:999px}
+  .hero h1{margin-top:16px;font-family:Georgia,'Times New Roman',serif;font-size:clamp(34px,6.2vw,52px);line-height:1.02;letter-spacing:.01em;font-weight:700;color:var(--espresso)}
+  .hero h1 small{display:block;margin-top:10px;font-family:'Pretendard Variable',Pretendard,sans-serif;font-size:clamp(16px,2vw,19px);font-weight:700;letter-spacing:.04em;color:var(--mocha);line-height:1.4}
+  .hero .lead{margin-top:14px;font-size:clamp(14.5px,1.6vw,16px);color:var(--mocha);line-height:1.72;max-width:24em}
+  .hero-status{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:10px 14px;border-radius:16px;background:rgba(255,253,248,.86);border:1px solid rgba(233,218,199,.9);box-shadow:0 8px 20px -12px rgba(78,48,24,.35)}
+  .hero-status .d{width:10px;height:10px;border-radius:50%;flex:none;background:var(--green);box-shadow:0 0 0 4px rgba(62,142,82,.18)}
+  .hero-status.closed .d{background:var(--red);box-shadow:0 0 0 4px rgba(192,86,63,.16)}
+  .hero-status b{font-size:14.5px;font-weight:800;display:block;line-height:1.25}
+  .hero-status span{font-size:12px;color:var(--muted);font-weight:600;display:block;line-height:1.3}
+  .hero-facts{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px;font-size:13px;color:var(--mocha);font-weight:600}
+  .hero-facts span{display:inline-flex;align-items:center;gap:6px}
+  .hero-facts svg{width:15px;height:15px;color:var(--caramel)}
+  .hero-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .hero-btns .btn{padding:11px 16px;font-size:14px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 18px;border-radius:14px;font-size:14.5px;font-weight:700;letter-spacing:-.01em;transition:transform .15s ease, box-shadow .2s ease, background .2s ease;white-space:nowrap}
+  .btn:active{transform:scale(.97)}
+  .btn svg{width:17px;height:17px;flex:none}
+  .btn-dark{background:var(--espresso);color:#FFF8EE;box-shadow:0 10px 20px -10px rgba(46,33,26,.6)}
+  .btn-dark:hover{background:#423126;transform:translateY(-2px)}
+  .btn-out{background:rgba(255,253,248,.85);color:var(--espresso);border:1px solid rgba(46,33,26,.16)}
+  .btn-out:hover{background:#fff;transform:translateY(-2px)}
+  .hero-art{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;min-height:250px}
+  .hero-art .cup-svg{width:min(100%,248px);height:auto;filter:drop-shadow(0 20px 26px rgba(78,48,24,.22))}
+  .steam{animation:steam 3.6s ease-in-out infinite;transform-origin:center bottom}
+  .steam.s2{animation-delay:.9s}
+  .steam.s3{animation-delay:1.8s}
+  @keyframes steam{0%{opacity:0;transform:translateY(6px) scaleY(.9)}30%{opacity:.85}70%{opacity:.55}100%{opacity:0;transform:translateY(-10px) scaleY(1.08)}}
+  .hero-art .stamp{position:absolute;right:2px;top:2px;width:74px;height:74px;border-radius:50%;border:1.5px dashed rgba(150,85,42,.55);display:grid;place-items:center;text-align:center;font-size:9.5px;font-weight:800;letter-spacing:.08em;color:var(--caramel-deep);transform:rotate(10deg);background:rgba(255,250,241,.55);line-height:1.3}
+  @media(max-width:680px){
+    .hero{grid-template-columns:1fr;padding:28px 24px 26px;border-radius:28px}
+    .hero-art{order:-1;min-height:0;margin-bottom:-6px}
+    .hero-art .cup-svg{width:190px}
+    .hero-art .stamp{width:60px;height:60px;font-size:8px;right:8%;top:0}
+    .hero .lead{max-width:none}
+  }
+  @media(max-width:380px){.hero{padding:24px 20px}.hero-art .cup-svg{width:160px}}
+
+  /* ---------- sections ---------- */
+  .sec{margin-top:46px}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:18px}
+  .sec-head .k{display:block;font-size:11.5px;font-weight:800;letter-spacing:.18em;color:var(--caramel-deep);margin-bottom:5px}
+  .sec-head h2{font-size:clamp(22px,3vw,28px);font-weight:800;letter-spacing:-.03em;line-height:1.25}
+  .sec-head .aside{font-size:12.5px;color:var(--muted);font-weight:600;white-space:nowrap;padding-bottom:4px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  @media(max-width:480px){.sec{margin-top:36px}.sec-head .aside{display:none}}
+
+  /* hours */
+  .hours{display:grid;grid-template-columns:1fr 1.25fr;overflow:hidden}
+  .hours-now{padding:26px 26px 24px;background:linear-gradient(160deg,#3A2A20,#2A1D16);color:#F8EDDD;position:relative;overflow:hidden}
+  .hours-now::after{content:"";position:absolute;right:-40px;bottom:-50px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(233,188,132,.45),transparent 65%)}
+  .hours-now .lbl{font-size:11.5px;font-weight:800;letter-spacing:.16em;color:#D8B48C}
+  .hours-now .big{margin-top:12px;display:flex;align-items:center;gap:9px;font-size:23px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+  .hours-now .big i{width:10px;height:10px;border-radius:50%;background:#7BE08F;box-shadow:0 0 0 5px rgba(123,224,143,.18);flex:none}
+  .hours-now.closed .big i{background:#FF8E73;box-shadow:0 0 0 5px rgba(255,142,115,.18)}
+  .hours-now .desc{margin-top:8px;font-size:14px;color:#D6C2AC;line-height:1.6;position:relative;z-index:1}
+  .hours-now .now-row{margin-top:18px;display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:#F2D9BC;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);padding:7px 11px;border-radius:10px;position:relative;z-index:1}
+  .hours-list{padding:12px 22px 12px}
+  .hours-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 4px;font-size:14.5px;border-bottom:1px dashed var(--line)}
+  .hours-list li:last-child{border-bottom:0}
+  .hours-list .day{font-weight:700;color:var(--mocha);display:inline-flex;align-items:center;gap:7px}
+  .hours-list .time{font-variant-numeric:tabular-nums;color:var(--mocha);font-weight:600}
+  .hours-list li.closed .time{color:var(--red);font-weight:700}
+  .hours-list li.today{background:#FBF1E2;border-radius:10px;border-bottom-color:transparent;padding-inline:10px;margin-inline:-6px}
+  .hours-list li.today .day{color:var(--espresso)}
+  .hours-list li.today .day::after{content:"오늘";font-size:10.5px;font-weight:800;color:var(--caramel-deep);background:#F1DDC2;border-radius:99px;padding:2px 7px;letter-spacing:0}
+  @media(max-width:620px){.hours{grid-template-columns:1fr}.hours-list{padding:10px 18px}}
+
+  /* menu */
+  .menu-box{padding:10px 26px 8px}
+  .menu-item{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 2px;border-bottom:1px dashed var(--line)}
+  .menu-item:last-child{border-bottom:0}
+  .m-name{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:16.5px;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+  .m-desc{margin-top:4px;font-size:13.5px;color:var(--muted);line-height:1.55}
+  .m-price{font-size:18px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--espresso)}
+  .m-price span{font-size:13px;font-weight:700;margin-left:2px;color:var(--mocha)}
+  .tag{font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:3px 8px;border-radius:999px;line-height:1.4}
+  .tag-best{background:#2E211A;color:#FFE9CC}
+  .tag-sign{background:#F1DDC2;color:#8A4E22}
+  .tag-new{background:#E2F2E5;color:#2C6E3D}
+  .tag-dessert{background:#F8E4DD;color:#983F2D}
+  .menu-note{margin:4px 26px 22px;padding:13px 16px;background:var(--latte-soft);border-radius:14px;font-size:12.5px;color:var(--mocha);line-height:1.6;display:flex;gap:9px;align-items:flex-start}
+  .menu-note svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--caramel)}
+  @media(max-width:480px){.menu-box{padding:6px 18px 4px}.menu-item{padding:16px 0;gap:12px}.m-name{font-size:15.5px}.m-price{font-size:16.5px}.menu-note{margin:2px 18px 18px}}
+
+  /* feature cards */
+  .feats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .feat{overflow:hidden;display:flex;flex-direction:column;transition:transform .2s ease, box-shadow .2s ease}
+  .feat:hover{transform:translateY(-4px);box-shadow:0 22px 44px -22px rgba(78,48,24,.4)}
+  .feat-art{height:150px;position:relative;overflow:hidden;display:grid;place-items:center}
+  .feat:nth-child(1) .feat-art{background:radial-gradient(circle at 70% 20%,#F5D9B7,#E4BC8E)}
+  .feat:nth-child(2) .feat-art{background:radial-gradient(circle at 30% 20%,#FDF0D3,#F2D297)}
+  .feat:nth-child(3) .feat-art{background:radial-gradient(circle at 70% 20%,#EDE1D2,#DCC3A6)}
+  .feat-art svg{width:100%;height:100%}
+  .feat-body{padding:18px 20px 22px;flex:1}
+  .feat-body h3{font-size:16.5px;font-weight:800;letter-spacing:-.025em}
+  .feat-body p{margin-top:6px;font-size:13.5px;color:var(--muted);line-height:1.65}
+  @media(max-width:680px){.feats{grid-template-columns:1fr}.feat{flex-direction:row}.feat-art{width:116px;height:auto;min-height:120px;flex:none}.feat-body{padding:16px 16px 16px 16px;display:flex;flex-direction:column;justify-content:center}}
+
+  /* location */
+  .loc{padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+  .loc .lbl{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.12em;color:var(--caramel-deep);margin-bottom:8px}
+  .loc h3{font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+  .loc address{font-style:normal;margin-top:8px;font-size:15px;color:var(--mocha);line-height:1.65}
+  .loc dl{margin:16px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 12px;font-size:13.5px}
+  .loc dt{font-weight:800;color:var(--espresso);white-space:nowrap;display:flex;align-items:center;gap:6px}
+  .loc dt svg{width:15px;height:15px;color:var(--caramel)}
+  .loc dd{margin:0;color:var(--mocha)}
+  .loc-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .loc-map{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#EFE3D0;min-height:200px;box-shadow:inset 0 2px 10px rgba(78,48,24,.08)}
+  .loc-map svg{width:100%;height:100%;position:absolute;inset:0}
+  @media(max-width:680px){.loc{grid-template-columns:1fr;padding:20px;gap:18px}.loc-map{min-height:170px;order:-1}}
+
+  /* cta */
+  .cta{margin-top:46px;border-radius:28px;padding:30px 28px;background:linear-gradient(140deg,#3A2A20,#241812);color:#F8EDDD;position:relative;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;box-shadow:0 26px 50px -26px rgba(46,33,26,.55)}
+  .cta::before{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle at 40% 40%,rgba(233,188,132,.4),transparent 70%);pointer-events:none}
+  .cta .txt{position:relative;z-index:1}
+  .cta .k{font-size:11.5px;font-weight:800;letter-spacing:.18em;color:#D8B48C}
+  .cta h2{margin-top:7px;font-size:clamp(20px,3vw,26px);font-weight:800;letter-spacing:-.03em;line-height:1.3}
+  .cta p{margin-top:6px;font-size:13.5px;color:#CDB8A1}
+  .cta .btns{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1}
+  .cta .btn-light{background:#FFF6E9;color:var(--espresso)}
+  .cta .btn-light:hover{background:#fff;transform:translateY(-2px)}
+  .cta .btn-line{background:rgba(255,255,255,.08);color:#F8EDDD;border:1px solid rgba(255,255,255,.22)}
+  .cta .btn-line:hover{background:rgba(255,255,255,.15);transform:translateY(-2px)}
+
+  /* footer */
+  footer{margin-top:34px;padding:26px 0 10px;border-top:1px solid rgba(150,110,70,.22);font-size:12.5px;color:var(--muted);line-height:1.75}
+  footer .f-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}
+  footer .f-brand{font-weight:800;letter-spacing:.12em;font-size:12px;color:var(--mocha)}
+  footer a{text-decoration:underline;text-underline-offset:3px}
+  footer a:hover{color:var(--caramel-deep)}
+
+  /* ---------- modal (bottom sheet) ---------- */
+  .modal{position:fixed;inset:0;z-index:80;display:none}
+  .modal.open{display:block}
+  .modal-backdrop{position:absolute;inset:0;background:rgba(30,19,12,.5);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);animation:fade .2s ease}
+  .sheet{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(480px,100%);max-height:88vh;overflow-y:auto;background:var(--paper);border-radius:26px 26px 0 0;padding:26px 24px calc(26px + env(safe-area-inset-bottom));box-shadow:0 -20px 60px rgba(30,19,12,.35);animation:up .28s cubic-bezier(.2,.8,.2,1)}
+  .sheet::before{content:"";display:block;width:40px;height:4px;border-radius:99px;background:#DCCBB8;margin:0 auto 18px}
+  .sheet-close{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;background:#F2E6D6;display:grid;place-items:center;color:var(--mocha);font-size:18px;line-height:1;transition:background .2s}
+  .sheet-close:hover{background:#E8D7C1}
+  .sheet .s-ico{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;margin-bottom:14px}
+  .sheet .s-ico svg{width:25px;height:25px}
+  .sheet h3{font-size:20px;font-weight:800;letter-spacing:-.025em;padding-right:30px}
+  .sheet p{margin-top:8px;font-size:14px;color:var(--muted);line-height:1.68}
+  .sheet p b{color:var(--espresso)}
+  .sheet .big-val{margin-top:16px;padding:16px 18px;border-radius:16px;background:var(--latte-soft);border:1px dashed #D9BFA0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .sheet .big-val .v{font-size:19px;font-weight:800;letter-spacing:.01em;color:var(--espresso);font-variant-numeric:tabular-nums}
+  .sheet .copy-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:11px;background:var(--espresso);color:#FFF6E9;font-size:13px;font-weight:700;transition:background .2s, transform .15s}
+  .sheet .copy-btn:hover{background:#46342A;transform:translateY(-1px)}
+  .sheet .copy-btn svg{width:15px;height:15px}
+  .sheet .steps{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+  .sheet .steps li{display:flex;gap:10px;font-size:14px;color:var(--mocha);line-height:1.55}
+  .sheet .steps li b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--espresso);color:#FFF6E9;font-size:11.5px;display:grid;place-items:center;margin-top:1px}
+  .sheet .mini-note{margin-top:14px;font-size:12px;color:#9A8574;line-height:1.6}
+  .sheet .map-svg{width:100%;height:auto;border-radius:16px;border:1px solid var(--line);margin-top:14px;display:block}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  @keyframes up{from{transform:translate(-50%,40px);opacity:.4}to{transform:translate(-50%,0);opacity:1}}
+  @keyframes pop{from{transform:translate(-50%,-46%);opacity:0}to{transform:translate(-50%,-50%);opacity:1}}
+  @media(min-width:680px){
+    .sheet{top:50%;bottom:auto;transform:translate(-50%,-50%);border-radius:26px;max-height:84vh;animation:pop .25s cubic-bezier(.2,.8,.2,1)}
+    .sheet::before{display:none}
+  }
+  body.no-scroll{overflow:hidden}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);background:var(--espresso);color:#FFF6E9;padding:12px 18px;border-radius:13px;font-size:13.5px;font-weight:600;box-shadow:0 16px 36px -10px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s, transform .25s;z-index:100;max-width:calc(100% - 32px);text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .steam{animation:none}
+    .status-badge.open i{animation:none}
+    html{scroll-behavior:auto}
+    .sheet,.modal-backdrop{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- return banner -->
+<div class="backbar">
+  <div class="in">
+    <a class="backlink" href="../"><span aria-hidden="true">←</span> 판매 페이지로</a>
+    <span class="demo-tag">데모 사이트 · 가상의 카페</span>
+  </div>
+</div>
+
+<!-- header -->
+<header class="site-head" id="siteHead">
+  <div class="in">
+    <a class="logo" href="#top" aria-label="모모 로스터스 맨 위로">
+      <span class="m" aria-hidden="true">M</span>
+      <span><span class="nm">MOMO ROASTERS</span><span class="kr">모모 로스터스</span></span>
+    </a>
+    <span class="status-badge closed" id="statusBadge"><i></i><span id="statusBadgeText">영업 상태 확인 중</span></span>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap page">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero-text">
+        <span class="eyebrow">NEIGHBORHOOD ROASTERY</span>
+        <h1>MOMO ROASTERS<small>모모 로스터스 · 동네 작은 로스터리</small></h1>
+        <p class="lead">매일 아침 직접 볶은 원두로 내리는 한 잔. 햇살 좋은 창가 자리에서 천천히 쉬어가세요.</p>
+
+        <div class="hero-status closed" id="heroStatus">
+          <span class="d" aria-hidden="true"></span>
+          <span><b id="heroStatusText">영업 상태 확인 중</b><span id="heroStatusSub">잠시만요</span></span>
+        </div>
+
+        <div class="hero-facts">
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            매일 09:00 – 21:00
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>
+            정기휴무 · 매주 화요일
+          </span>
+        </div>
+
+        <div class="hero-btns">
+          <button class="btn btn-dark" type="button" data-sheet="order">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+            포장 주문
+          </button>
+          <button class="btn btn-out" type="button" data-sheet="instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.3" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+            인스타그램
+          </button>
+          <button class="btn btn-out" type="button" data-sheet="contact">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3.5 21l1.4-5A8.5 8.5 0 1 1 21 12Z"/><path d="M8.5 11.5h7M8.5 14.5h4.5"/></svg>
+            문의하기
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <span class="stamp">FRESHLY<br>ROASTED<br>DAILY</span>
+        <svg class="cup-svg" viewBox="0 0 300 290" fill="none">
+          <!-- steam -->
+          <g stroke="#9C6A42" stroke-width="7" stroke-linecap="round" opacity=".8">
+            <path class="steam" d="M118 96c-10-16 10-24 0-42"/>
+            <path class="steam s2" d="M150 92c-10-18 12-28 0-48"/>
+            <path class="steam s3" d="M182 96c-10-16 10-24 0-42"/>
+          </g>
+          <!-- saucer -->
+          <ellipse cx="150" cy="246" rx="112" ry="20" fill="#D9B48B" opacity=".55"/>
+          <ellipse cx="150" cy="240" rx="98" ry="16" fill="#FFF9F0" stroke="#3B2A20" stroke-width="4"/>
+          <!-- handle -->
+          <path d="M214 158h16c26 0 38 18 38 34s-14 34-40 34h-14" stroke="#3B2A20" stroke-width="16" stroke-linecap="round"/>
+          <path d="M214 158h16c26 0 38 18 38 34s-14 34-40 34h-14" stroke="#FFF9F0" stroke-width="8" stroke-linecap="round"/>
+          <!-- cup body -->
+          <path d="M72 138h156v36c0 40-32 64-78 64s-78-24-78-64v-36Z" fill="#FFF9F0" stroke="#3B2A20" stroke-width="6"/>
+          <path d="M86 182c10 24 32 38 64 38s54-14 64-38" stroke="#EAD8C2" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+          <!-- coffee top -->
+          <ellipse cx="150" cy="138" rx="78" ry="19" fill="#3B2A20"/>
+          <ellipse cx="150" cy="140" rx="66" ry="13" fill="#6B3F24"/>
+          <path d="M126 141c14-9 34-9 48 0-14 8-34 8-48 0Z" fill="#C99565" opacity=".85"/>
+          <!-- writing -->
+          <text x="150" y="214" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-weight="700" letter-spacing="5" fill="#8A5A36">MOMO</text>
+          <!-- beans -->
+          <g fill="#5B3A24">
+            <g transform="translate(40 236) rotate(-24)"><ellipse rx="14" ry="9"/><path d="M-11 0c6-4 16-4 22 0" stroke="#C99565" stroke-width="2.4" fill="none"/></g>
+            <g transform="translate(258 228) rotate(20)"><ellipse rx="13" ry="8.5"/><path d="M-10 0c6-4 15-4 20 0" stroke="#C99565" stroke-width="2.4" fill="none"/></g>
+            <g transform="translate(238 254) rotate(-8)"><ellipse rx="11" ry="7.5"/><path d="M-8 0c5-3 12-3 16 0" stroke="#C99565" stroke-width="2.2" fill="none"/></g>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ============ HOURS ============ -->
+    <section class="sec reveal" aria-labelledby="hoursTitle">
+      <div class="sec-head">
+        <div><span class="k">OPEN HOURS</span><h2 id="hoursTitle">영업시간 · 정기휴무</h2></div>
+        <span class="aside">오늘도 따뜻한 커피 한 잔 준비해 둘게요</span>
+      </div>
+      <div class="card hours">
+        <div class="hours-now" id="hoursNow">
+          <span class="lbl">TODAY</span>
+          <div class="big"><i aria-hidden="true"></i><span id="hoursNowBig">영업 상태 확인 중</span></div>
+          <p class="desc" id="hoursNowDesc">오늘의 영업 정보를 불러오고 있어요.</p>
+          <div class="now-row">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>매일 09:00 – 21:00 · 화요일 휴무</span>
+          </div>
+        </div>
+        <ul class="hours-list" id="hoursList">
+          <li data-day="1"><span class="day">월요일</span><span class="time">09:00 – 21:00</span></li>
+          <li data-day="2" class="closed"><span class="day">화요일</span><span class="time">정기휴무</span></li>
+          <li data-day="3"><span class="day">수요일</span><span class="time">09:00 – 21:00</span></li>
+          <li data-day="4"><span class="day">목요일</span><span class="time">09:00 – 21:00</span></li>
+          <li data-day="5"><span class="day">금요일</span><span class="time">09:00 – 21:00</span></li>
+          <li data-day="6"><span class="day">토요일</span><span class="time">09:00 – 21:00</span></li>
+          <li data-day="0"><span class="day">일요일</span><span class="time">09:00 – 21:00</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ MENU ============ -->
+    <section class="sec reveal" id="menu" aria-labelledby="menuTitle">
+      <div class="sec-head">
+        <div><span class="k">SIGNATURE MENU</span><h2 id="menuTitle">시그니처 메뉴 5종</h2></div>
+        <span class="aside">모모에서 가장 많이 찾는 메뉴예요</span>
+      </div>
+      <div class="card menu-box">
+        <ul>
+          <li class="menu-item">
+            <div>
+              <div class="m-name">시그니처 아메리카노 <span class="tag tag-best">BEST</span></div>
+              <p class="m-desc">다크 초콜릿 향이 도는 모모의 기본 블렌드</p>
+            </div>
+            <div class="m-price">4,500<span>원</span></div>
+          </li>
+          <li class="menu-item">
+            <div>
+              <div class="m-name">바닐라 빈 라떼 <span class="tag tag-sign">시그니처</span></div>
+              <p class="m-desc">마다가스카르산 바닐라빈을 직접 끓여 넣어요</p>
+            </div>
+            <div class="m-price">5,500<span>원</span></div>
+          </li>
+          <li class="menu-item">
+            <div>
+              <div class="m-name">솔티드 카라멜 라떼</div>
+              <p class="m-desc">짭짤달콤한 수제 카라멜 소스가 포인트</p>
+            </div>
+            <div class="m-price">5,800<span>원</span></div>
+          </li>
+          <li class="menu-item">
+            <div>
+              <div class="m-name">흑임자 크림 라떼 <span class="tag tag-new">NEW</span></div>
+              <p class="m-desc">고소한 흑임자 크림이 퐁당 올라간 라떼</p>
+            </div>
+            <div class="m-price">6,000<span>원</span></div>
+          </li>
+          <li class="menu-item">
+            <div>
+              <div class="m-name">바스크 치즈케이크 <span class="tag tag-dessert">디저트</span></div>
+              <p class="m-desc">겉은 진하게, 속은 촉촉하게 구워낸 케이크</p>
+            </div>
+            <div class="m-price">6,500<span>원</span></div>
+          </li>
+        </ul>
+      </div>
+      <div class="menu-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+        <span>오트 · 아몬드 우유로 변경 +500원, 디카페인 변경 +500원이에요. 알레르기가 있다면 주문할 때 말씀해 주세요. (모두 예시 정보예요)</span>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section class="sec reveal" aria-labelledby="featTitle">
+      <div class="sec-head">
+        <div><span class="k">MOMO STORY</span><h2 id="featTitle">모모만의 세 가지</h2></div>
+        <span class="aside">작지만 오래 머물고 싶은 곳</span>
+      </div>
+      <div class="feats">
+        <article class="card feat">
+          <div class="feat-art" aria-hidden="true">
+            <svg viewBox="0 0 240 150" fill="none">
+              <circle cx="120" cy="76" r="56" fill="#FFF6E9" opacity=".65"/>
+              <!-- roaster drum -->
+              <circle cx="112" cy="78" r="34" fill="#3B2A20"/>
+              <circle cx="112" cy="78" r="24" fill="#6B3F24"/>
+              <circle cx="112" cy="78" r="10" fill="#C99565"/>
+              <path d="M112 78 152 52" stroke="#3B2A20" stroke-width="6" stroke-linecap="round"/>
+              <rect x="148" y="44" width="22" height="10" rx="5" fill="#3B2A20" transform="rotate(-30 148 44)"/>
+              <path d="M64 102c14 8 34 12 56 10" stroke="#B96F3B" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+              <!-- beans -->
+              <g fill="#5B3A24">
+                <g transform="translate(176 100) rotate(22)"><ellipse rx="13" ry="8.5"/><path d="M-10 0c6-4 15-4 20 0" stroke="#E2B88A" stroke-width="2.4" fill="none"/></g>
+                <g transform="translate(198 80) rotate(-18)"><ellipse rx="11" ry="7.5"/><path d="M-8 0c5-3 12-3 16 0" stroke="#E2B88A" stroke-width="2.2" fill="none"/></g>
+                <g transform="translate(52 54) rotate(-28)"><ellipse rx="11" ry="7.5"/><path d="M-8 0c5-3 12-3 16 0" stroke="#E2B88A" stroke-width="2.2" fill="none"/></g>
+              </g>
+              <path d="M42 100c-8-10-4-22 6-26M44 116c-12-2-18-12-16-20" stroke="#B96F3B" stroke-width="3.5" stroke-linecap="round" opacity=".55"/>
+            </svg>
+          </div>
+          <div class="feat-body">
+            <h3>직접 볶는 스페셜티 원두</h3>
+            <p>매주 월요일 소량씩 직접 로스팅해요. 원두 향이 가장 좋은 날에 내려 드려요.</p>
+          </div>
+        </article>
+        <article class="card feat">
+          <div class="feat-art" aria-hidden="true">
+            <svg viewBox="0 0 240 150" fill="none">
+              <rect x="66" y="16" width="108" height="118" rx="8" fill="#FFF9F0" stroke="#3B2A20" stroke-width="4"/>
+              <path d="M120 16v118M66 76h108" stroke="#3B2A20" stroke-width="3"/>
+              <path d="M78 20 104 46M78 44 104 70M136 20 162 46M136 44 162 70" stroke="#F2C46D" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+              <!-- sun -->
+              <circle cx="90" cy="46" r="11" fill="#F5B942"/>
+              <g stroke="#F5B942" stroke-width="3" stroke-linecap="round"><path d="M90 26v-5M90 66v5M70 46h-5M110 46h5M76 32l-4-4M108 32l4-4"/></g>
+              <!-- plant on sill -->
+              <rect x="134" y="112" width="28" height="18" rx="4" fill="#B96F3B"/>
+              <path d="M148 112c0-12-8-18-16-20 2 10 6 16 16 20ZM148 112c0-14 8-22 18-24-2 12-8 20-18 24Z" fill="#5F8C55"/>
+              <rect x="60" y="122" width="120" height="12" rx="4" fill="#3B2A20"/>
+              <path d="M36 132h30M174 132h30" stroke="#C99565" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+            </svg>
+          </div>
+          <div class="feat-body">
+            <h3>햇살 드는 창가 자리</h3>
+            <p>오후 내내 햇살이 들어오는 큰 창가 자리. 혼자 와도 편하게 앉을 수 있어요.</p>
+          </div>
+        </article>
+        <article class="card feat">
+          <div class="feat-art" aria-hidden="true">
+            <svg viewBox="0 0 240 150" fill="none">
+              <circle cx="120" cy="80" r="56" fill="#FFF6E9" opacity=".5"/>
+              <!-- kettle -->
+              <path d="M56 96c0-14 12-24 28-24h10c16 0 28 10 28 24s-12 22-28 22H84c-16 0-28-8-28-22Z" fill="#3B2A20"/>
+              <path d="M118 88c12 2 18 10 20 20l-16 4" fill="#3B2A20"/>
+              <path d="M120 104c14-2 24-14 28-28" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" fill="none"/>
+              <path d="M62 74c4-10 14-16 26-16" stroke="#E2B88A" stroke-width="4" stroke-linecap="round"/>
+              <rect x="72" y="60" width="30" height="10" rx="5" fill="#3B2A20"/>
+              <!-- drip -->
+              <path d="M158 86h44l-8 22h-28l-8-22Z" fill="#FFF9F0" stroke="#3B2A20" stroke-width="4"/>
+              <path d="M162 112h36v8a4 4 0 0 1-4 4h-28a4 4 0 0 1-4-4v-8Z" fill="#C99565" stroke="#3B2A20" stroke-width="4"/>
+              <path d="M180 132v6" stroke="#3B2A20" stroke-width="5" stroke-linecap="round"/>
+              <!-- drips -->
+              <g fill="#B96F3B"><circle cx="172" cy="82" r="2.6"/><circle cx="188" cy="80" r="2.2"/><circle cx="196" cy="84" r="2"/></g>
+              <!-- steam -->
+              <path d="M70 42c-6-8 6-12 0-20M90 40c-6-8 6-12 0-20" stroke="#B96F3B" stroke-width="3.5" stroke-linecap="round" opacity=".55"/>
+            </svg>
+          </div>
+          <div class="feat-body">
+            <h3>천천히 내리는 핸드드립 바</h3>
+            <p>바 앞에 앉으면 내리는 과정을 직접 볼 수 있어요. 원두 추천도 편하게 물어보세요.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ LOCATION ============ -->
+    <section class="sec reveal" id="location" aria-labelledby="locTitle">
+      <div class="sec-head">
+        <div><span class="k">FIND US</span><h2 id="locTitle">오시는 길</h2></div>
+        <span class="aside">모모역 2번 출구에서 도보 3분</span>
+      </div>
+      <div class="card loc">
+        <div>
+          <span class="lbl">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>
+            ADDRESS
+          </span>
+          <h3>모모 로스터스</h3>
+          <address>모모시 향긋구 로스터스길 12, 1층<br><span style="font-size:12.5px;color:var(--muted)">(가상의 주소예요 · 데모용)</span></address>
+          <dl>
+            <dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8M4 15h16M4 15l-1 3h18l-1-3M7 18v2M17 18v2"/></svg>지하철</dt>
+            <dd>모모역 2번 출구에서 도보 3분</dd>
+            <dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 16V8h3.5a2.5 2.5 0 0 1 0 5H9"/></svg>주차</dt>
+            <dd>매장 앞 2대까지 가능해요 (예시)</dd>
+            <dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/></svg>포장</dt>
+            <dd>전화로 미리 주문하면 10분 뒤 픽업</dd>
+          </dl>
+          <div class="loc-btns">
+            <button class="btn btn-dark" type="button" data-sheet="map">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 4-6 3v13l6-3 6 3 6-3V4l-6 3-6-3Z"/><path d="M9 4v13M15 7v13"/></svg>
+              지도 보기
+            </button>
+            <button class="btn btn-out" type="button" data-copy="모모시 향긋구 로스터스길 12, 1층">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+              주소 복사
+            </button>
+          </div>
+        </div>
+        <div class="loc-map" aria-hidden="true">
+          <svg viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" fill="none">
+            <rect width="360" height="220" fill="#F1E5D4"/>
+            <!-- blocks -->
+            <rect x="24" y="26" width="92" height="54" rx="8" fill="#E5D2BA"/>
+            <rect x="146" y="22" width="86" height="46" rx="8" fill="#E5D2BA"/>
+            <rect x="262" y="30" width="76" height="58" rx="8" fill="#E5D2BA"/>
+            <rect x="30" y="140" width="94" height="56" rx="8" fill="#E5D2BA"/>
+            <rect x="250" y="142" width="88" height="54" rx="8" fill="#E5D2BA"/>
+            <!-- park -->
+            <rect x="150" y="138" width="76" height="60" rx="10" fill="#D5E4C8"/>
+            <circle cx="172" cy="160" r="10" fill="#B4CFA0"/>
+            <circle cx="198" cy="176" r="13" fill="#A8C692"/>
+            <!-- roads -->
+            <path d="M0 92h360" stroke="#FFF9F0" stroke-width="22"/>
+            <path d="M0 92h360" stroke="#E3D3BD" stroke-width="1.5" stroke-dasharray="8 8"/>
+            <path d="M138 0v220" stroke="#FFF9F0" stroke-width="18"/>
+            <path d="M236 0v220" stroke="#FFF9F0" stroke-width="16"/>
+            <!-- station -->
+            <rect x="260" y="82" width="78" height="20" rx="6" fill="#E4A76A"/>
+            <text x="299" y="96" text-anchor="middle" font-size="10" font-weight="700" fill="#4A2E18" font-family="Pretendard, sans-serif">모모역 2번 출구</text>
+            <!-- path -->
+            <path d="M286 102c-4 18-14 28-24 38-8 8-10 18-8 26" stroke="#B96F3B" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 7"/>
+            <!-- pin -->
+            <g transform="translate(240 150)">
+              <ellipse cx="0" cy="38" rx="15" ry="5" fill="#3B2A20" opacity=".2"/>
+              <path d="M0 36C-4 28-20 18-20 4a20 20 0 1 1 40 0C20 18 4 28 0 36Z" fill="#3B2A20"/>
+              <circle cx="0" cy="4" r="8" fill="#F6E7D3"/>
+              <text x="0" y="8" text-anchor="middle" font-size="10" font-weight="800" fill="#3B2A20" font-family="Georgia, serif">M</text>
+            </g>
+            <text x="196" y="130" text-anchor="middle" font-size="10.5" font-weight="800" fill="#5B4536" font-family="Pretendard, sans-serif">로스터스길 12</text>
+            <text x="52" y="24" font-size="9" fill="#9C8572" font-family="Pretendard, sans-serif">모모 골목</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="cta reveal">
+      <div class="txt">
+        <span class="k">MOMO ROASTERS</span>
+        <h2>오늘 한 잔, 모모에서 어때요?</h2>
+        <p>포장 주문 · 인스타그램 · 문의 모두 여기서 바로 이어져요.</p>
+      </div>
+      <div class="btns">
+        <button class="btn btn-light" type="button" data-sheet="order">포장 주문</button>
+        <button class="btn btn-line" type="button" data-sheet="instagram">인스타그램</button>
+        <button class="btn btn-line" type="button" data-sheet="contact">문의하기</button>
+      </div>
+    </section>
+
+    <footer>
+      <div class="f-top">
+        <span class="f-brand">MOMO ROASTERS · 모모 로스터스</span>
+        <a href="../">← 판매 페이지로 돌아가기</a>
+      </div>
+      <p>이 페이지는 웹사이트 제작 데모를 위해 만든 가상의 카페 소개 페이지예요. 상호·주소·전화번호·메뉴·가격·영업정보는 모두 예시이며 실제 가게와 무관합니다.</p>
+    </footer>
+
+  </div>
+</main>
+
+<!-- ============ MODAL ============ -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <button class="sheet-close" type="button" data-close aria-label="닫기">✕</button>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+
+<template id="tpl-instagram">
+  <div class="s-ico" style="background:#F8E4DD;color:#A8462F" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.3" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+  </div>
+  <h3 id="sheetTitle">인스타그램</h3>
+  <p>모모 로스터스의 새 원두와 오늘의 디저트를 가장 먼저 올리는 곳이에요. <b>데모에서는 예시 계정</b>으로 표시돼요.</p>
+  <div class="big-val">
+    <span class="v">@momo.roasters</span>
+    <button class="copy-btn" type="button" data-copy="@momo.roasters">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+      아이디 복사
+    </button>
+  </div>
+  <p class="mini-note">실제 사이트에서는 이 버튼이 인스타그램 프로필 주소로 바로 연결돼요.</p>
+</template>
+
+<template id="tpl-order">
+  <div class="s-ico" style="background:#F1DDC2;color:#8A4E22" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+  </div>
+  <h3 id="sheetTitle">포장 주문 안내</h3>
+  <p>전화로 미리 주문하시면 <b>10분 뒤 바로 픽업</b>할 수 있어요.</p>
+  <ul class="steps">
+    <li><b>1</b><span>아래 번호로 원하는 메뉴와 수량을 말씀해 주세요.</span></li>
+    <li><b>2</b><span>준비가 끝나면 픽업 시간을 문자로 알려드려요.</span></li>
+    <li><b>3</b><span>매장 카운터에서 이름을 말하고 받아가시면 돼요.</span></li>
+  </ul>
+  <div class="big-val">
+    <span class="v">02-0000-0000</span>
+    <button class="copy-btn" type="button" data-copy="02-0000-0000">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+      번호 복사
+    </button>
+  </div>
+  <p class="mini-note">02-0000-0000은 데모용 예시 번호예요. 실제 가게 전화번호로 바꾸면 버튼 한 번으로 전화가 연결돼요.</p>
+</template>
+
+<template id="tpl-contact">
+  <div class="s-ico" style="background:#E2F2E5;color:#2C6E3D" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3.5 21l1.4-5A8.5 8.5 0 1 1 21 12Z"/><path d="M8.5 11.5h7M8.5 14.5h4.5"/></svg>
+  </div>
+  <h3 id="sheetTitle">문의하기</h3>
+  <p>단체 주문, 원두 구매, 대관, 디저트 예약 등 궁금한 점이 있으면 편하게 남겨 주세요. 영업시간 안에 차례로 답변드려요.</p>
+  <div class="big-val">
+    <span class="v">카카오톡 채널 · @모모로스터스</span>
+    <button class="copy-btn" type="button" data-copy="@모모로스터스">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+      채널명 복사
+    </button>
+  </div>
+  <p class="mini-note">@모모로스터스는 데모용 예시예요. 실제 사이트에서는 카카오톡 채널 · 인스타 DM 링크로 연결돼요.</p>
+</template>
+
+<template id="tpl-map">
+  <div class="s-ico" style="background:#F1E5D4;color:#8A4E22" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>
+  </div>
+  <h3 id="sheetTitle">오시는 길</h3>
+  <p><b>모모시 향긋구 로스터스길 12, 1층</b><br>모모역 2번 출구에서 도보 3분이에요.</p>
+  <svg class="map-svg" viewBox="0 0 380 230" aria-hidden="true">
+    <rect width="380" height="230" fill="#F1E5D4"/>
+    <rect x="24" y="26" width="96" height="56" rx="8" fill="#E5D2BA"/>
+    <rect x="152" y="22" width="88" height="46" rx="8" fill="#E5D2BA"/>
+    <rect x="276" y="30" width="80" height="58" rx="8" fill="#E5D2BA"/>
+    <rect x="30" y="146" width="98" height="58" rx="8" fill="#E5D2BA"/>
+    <rect x="266" y="150" width="92" height="54" rx="8" fill="#E5D2BA"/>
+    <rect x="156" y="142" width="80" height="62" rx="10" fill="#D5E4C8"/>
+    <circle cx="180" cy="166" r="10" fill="#B4CFA0"/>
+    <circle cx="208" cy="184" r="13" fill="#A8C692"/>
+    <path d="M0 96h380" stroke="#FFF9F0" stroke-width="24"/>
+    <path d="M0 96h380" stroke="#E3D3BD" stroke-width="1.5" stroke-dasharray="8 8"/>
+    <path d="M144 0v230" stroke="#FFF9F0" stroke-width="18"/>
+    <path d="M248 0v230" stroke="#FFF9F0" stroke-width="16"/>
+    <rect x="272" y="86" width="84" height="22" rx="6" fill="#E4A76A"/>
+    <text x="314" y="101" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4A2E18" font-family="Pretendard, sans-serif">모모역 2번 출구</text>
+    <path d="M300 108c-4 18-16 28-26 40-8 8-10 18-8 26" stroke="#B96F3B" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 7"/>
+    <g transform="translate(252 156)">
+      <ellipse cx="0" cy="40" rx="16" ry="5" fill="#3B2A20" opacity=".2"/>
+      <path d="M0 38C-4 30-21 19-21 4a21 21 0 1 1 42 0C21 19 4 30 0 38Z" fill="#3B2A20"/>
+      <circle cx="0" cy="4" r="8.5" fill="#F6E7D3"/>
+      <text x="0" y="8" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3B2A20" font-family="Georgia, serif">M</text>
+    </g>
+    <text x="206" y="136" text-anchor="middle" font-size="10.5" font-weight="800" fill="#5B4536" font-family="Pretendard, sans-serif">로스터스길 12</text>
+    <text x="48" y="24" font-size="9.5" fill="#9C8572" font-family="Pretendard, sans-serif">모모 골목</text>
+  </svg>
+  <div class="big-val">
+    <span class="v" style="font-size:15px">모모시 향긋구 로스터스길 12, 1층</span>
+    <button class="copy-btn" type="button" data-copy="모모시 향긋구 로스터스길 12, 1층">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+      주소 복사
+    </button>
+  </div>
+  <p class="mini-note">데모용 약도라 실제 지도와 달라요. 실제 사이트에서는 지도 앱으로 바로 연결돼요.</p>
+</template>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  /* ---------- open status ---------- */
+  var DAY_NAMES = ['일요일','월요일','화요일','수요일','목요일','금요일','토요일'];
+  var OPEN_H = 9, CLOSE_H = 21, CLOSED_DAY = 2; /* Tuesday */
+
+  function getStatus(now){
+    var d = now.getDay();
+    var h = now.getHours() + now.getMinutes() / 60;
+    if (d !== CLOSED_DAY && h >= OPEN_H && h < CLOSE_H) {
+      return {open:true, title:'영업 중', sub:'오늘 21:00까지', desc:'오늘은 21:00까지 정상 영업해요. 창가 자리도 준비되어 있어요.', short:'영업 중'};
+    }
+    if (d !== CLOSED_DAY && h < OPEN_H) {
+      return {open:false, title:'영업 준비 중', sub:'오늘 09:00 오픈', desc:'오늘은 09:00에 문을 열어요. 조금만 기다려 주세요.', short:'영업 준비 중'};
+    }
+    /* find next opening day */
+    for (var i = 1; i <= 7; i++) {
+      var nd = (d + i) % 7;
+      if (nd !== CLOSED_DAY) {
+        var label = i === 1 ? '내일' : (i === 2 ? '모레' : DAY_NAMES[nd]);
+        var isClosedDay = (d === CLOSED_DAY);
+        return {
+          open:false,
+          title: isClosedDay ? '오늘은 정기휴무' : '영업 종료',
+          sub: label + ' 09:00 오픈',
+          desc: isClosedDay ? '화요일은 정기휴무예요. ' + label + ' 09:00에 다시 문을 열어요.' : '오늘 영업이 끝났어요. ' + label + ' 09:00에 다시 만나요.',
+          short: isClosedDay ? '정기휴무' : '영업 종료'
+        };
+      }
+    }
+    return {open:false, title:'영업 종료', sub:'내일 09:00 오픈', desc:'', short:'영업 종료'};
+  }
+
+  var now = new Date();
+  var st = getStatus(now);
+
+  var badge = document.getElementById('statusBadge');
+  var badgeText = document.getElementById('statusBadgeText');
+  badge.className = 'status-badge ' + (st.open ? 'open' : 'closed');
+  badgeText.textContent = st.short;
+
+  var heroStatus = document.getElementById('heroStatus');
+  heroStatus.className = 'hero-status ' + (st.open ? 'open' : 'closed');
+  document.getElementById('heroStatusText').textContent = st.title;
+  document.getElementById('heroStatusSub').textContent = st.sub;
+
+  var hoursNow = document.getElementById('hoursNow');
+  hoursNow.className = 'hours-now' + (st.open ? '' : ' closed');
+  document.getElementById('hoursNowBig').textContent = st.title + ' · ' + st.sub;
+  document.getElementById('hoursNowDesc').textContent = st.desc;
+
+  var todayRow = document.querySelector('#hoursList li[data-day="' + now.getDay() + '"]');
+  if (todayRow) todayRow.classList.add('today');
+
+  /* ---------- header shadow ---------- */
+  var head = document.getElementById('siteHead');
+  function onScroll(){ head.classList.toggle('scrolled', window.scrollY > 6); }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* ---------- reveal ---------- */
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold: 0.06, rootMargin: '0px 0px -30px 0px'});
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ---------- toast ---------- */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- modal ---------- */
+  var modal = document.getElementById('modal');
+  var sheetBody = document.getElementById('sheetBody');
+  var lastFocus = null;
+
+  function openSheet(name){
+    var tpl = document.getElementById('tpl-' + name);
+    if (!tpl) return;
+    lastFocus = document.activeElement;
+    sheetBody.innerHTML = '';
+    sheetBody.appendChild(tpl.content.cloneNode(true));
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('no-scroll');
+    var closeBtn = modal.querySelector('.sheet-close');
+    if (closeBtn) closeBtn.focus({preventScroll:true});
+  }
+  function closeSheet(){
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('no-scroll');
+    if (lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
+  }
+  document.addEventListener('click', function(e){
+    var opener = e.target.closest('[data-sheet]');
+    if (opener) { openSheet(opener.getAttribute('data-sheet')); return; }
+    if (e.target.closest('[data-close]')) { closeSheet(); return; }
+    var copyBtn = e.target.closest('[data-copy]');
+    if (copyBtn) {
+      var val = copyBtn.getAttribute('data-copy');
+      copyText(val, function(ok){
+        showToast(ok ? '복사됐어요: ' + val : '복사가 안 됐어요. 직접 선택해서 복사해 주세요.');
+      });
+    }
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && modal.classList.contains('open')) closeSheet();
+  });
+
+  function copyText(text, cb){
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch(err) {}
+      document.body.removeChild(ta);
+      cb(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ cb(true); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+})();
+</script>
+</body>
+</html>
