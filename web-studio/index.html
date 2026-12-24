@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>가게·유튜버 1장 소개 사이트 · 카드뉴스 제작 | 1페이지 공방</title>
-<meta name="description" content="가게와 유튜버를 위한 1장짜리 모바일 소개 웹사이트와 인스타·당근용 카드뉴스를 만들어 드려요. 심플 링크 페이지 10,000원, 가게·브랜드 1장 사이트 20,000원, 카드뉴스 3장 5,000원, 카드뉴스 5장 10,000원. 1회 수정 포함, 호스팅 무료. 카드뉴스 샘플 5장을 먼저 확인해 보세요.">
+<title>가게·유튜버 1장 소개 사이트 · 카드뉴스 제작 · 리뷰 답글 템플릿 | 1페이지 공방</title>
+<meta name="description" content="가게와 유튜버를 위한 1장짜리 모바일 소개 웹사이트, 인스타·당근용 카드뉴스, 복사해서 바로 쓰는 리뷰 답글·소개문 템플릿을 만들어 드려요. 심플 링크 페이지 10,000원, 가게·브랜드 1장 사이트 20,000원, 카드뉴스 3장 5,000원, 카드뉴스 5장 10,000원, 가게용 리뷰 답글·소개문 30종 세트 5,000원. 1회 수정 포함, 호스팅 무료. 샘플을 먼저 확인해 보세요.">
 <meta name="theme-color" content="#F6F4EF">
 <meta property="og:type" content="website">
-<meta property="og:title" content="가게·유튜버 1장 소개 사이트 · 카드뉴스 제작 | 1페이지 공방">
-<meta property="og:description" content="심플 링크 페이지 10,000원 · 가게·브랜드 1장 사이트 20,000원 · 카드뉴스 3장 5,000원 · 카드뉴스 5장 10,000원. 1회 수정 포함, 호스팅 무료. 데모 2종과 카드뉴스 샘플 5장 미리보기.">
+<meta property="og:title" content="가게·유튜버 1장 소개 사이트 · 카드뉴스 제작 · 리뷰 답글 템플릿 | 1페이지 공방">
+<meta property="og:description" content="심플 링크 페이지 10,000원 · 가게·브랜드 1장 사이트 20,000원 · 카드뉴스 3장 5,000원 · 카드뉴스 5장 10,000원 · 리뷰 답글·소개문 30종 세트 5,000원. 1회 수정 포함, 호스팅 무료. 데모 2종과 샘플 미리보기.">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%232F4BFF'/%3E%3Ctext x='50' y='72' font-size='60' font-weight='800' text-anchor='middle' fill='white' font-family='Arial, sans-serif'%3E1%3C/text%3E%3C/svg%3E">
@@ -215,11 +215,20 @@
   .plan-group{grid-column:1/-1;display:flex;align-items:center;gap:12px;min-width:0}
   .plan-group .pg-num{width:34px;height:34px;border-radius:11px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;font-size:13.5px;flex:none;letter-spacing:0}
   .plan-group.cn .pg-num{background:var(--coral-soft);color:var(--coral)}
+  .plan-group.rt .pg-num{background:var(--mint-soft);color:var(--mint)}
   .plan-group .pg-t{font-size:17.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
   .plan-group .pg-s{font-size:14px;color:var(--muted);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .plan-group .pg-line{flex:1;height:1px;background:var(--line);min-width:16px}
   .price-card.cn .plan-tag svg{color:var(--coral)}
-  @media(max-width:760px){.pricing{grid-template-columns:1fr}.price-card{padding:28px 24px}.badge{top:20px;right:20px}.plan-group .pg-s{display:none}}
+  .price-card.rt{grid-column:1/-1}
+  .price-card.rt .rt-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:26px 36px;align-items:center}
+  .price-card.rt .rt-side{padding-top:22px}
+  .price-card.rt .rt-side .plan-list{margin-top:0;padding-top:0;border-top:0}
+  .price-card.rt .plan-tag svg{color:#7CF0CB}
+  @media(max-width:760px){.pricing{grid-template-columns:1fr}.price-card{padding:28px 24px}.badge{top:20px;right:20px}.plan-group .pg-s{display:none}
+    .price-card.rt .rt-grid{grid-template-columns:1fr;gap:20px}.price-card.rt .rt-side{padding-top:0}
+    .price-card.rt .rt-side .plan-list{border-top:1px dashed rgba(255,255,255,.16);padding-top:20px}
+  }
 
   /* ---------- card news samples ---------- */
   .cn-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
@@ -237,6 +246,14 @@
     .cn-item{flex:0 0 62%;max-width:300px;scroll-snap-align:start}
   }
   @media(max-width:520px){.cn-item{flex-basis:74%}}
+
+  /* ---------- review template samples ---------- */
+  .tpl-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .tpl-item{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+  @media(max-width:900px){
+    .tpl-strip{display:flex;overflow-x:auto;gap:12px;margin-inline:-4px;padding:4px 4px 14px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+    .tpl-item{flex:0 0 72%;max-width:360px;scroll-snap-align:start}
+  }
 
   /* ---------- features ---------- */
   .features{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
@@ -437,8 +454,8 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="kicker">PRICING</span>
-        <h2>가격은 딱 네 가지예요</h2>
-        <p>1장 소개 사이트 2종, 그리고 인스타·당근·블로그에 바로 올릴 <b>카드뉴스 제작</b> 2종이에요. 모두 <b>1회 수정 포함</b>이에요.</p>
+        <h2>가격은 딱 다섯 가지예요</h2>
+        <p>1장 소개 사이트 2종, 인스타·당근·블로그에 바로 올릴 <b>카드뉴스 제작</b> 2종, 그리고 복사해서 바로 쓰는 <b>리뷰 답글·소개문 템플릿</b> 세트까지. 모두 <b>1회 수정 포함</b>이에요.</p>
       </div>
 
       <div class="pricing">
@@ -541,10 +558,45 @@
           </ul>
           <a class="btn btn-accent pc-cta" href="https://www.instagram.com/1page.gongbang/" target="_blank" rel="noopener noreferrer">주문 문의 · @1page.gongbang</a>
         </article>
+
+        <div class="plan-group rt reveal">
+          <span class="pg-num">03</span>
+          <span class="pg-t">리뷰 답글·소개문 템플릿</span>
+          <span class="pg-s">사장님 리뷰 답글부터 가게 소개문·공지까지 · 복사해서 바로 쓰는 문구 세트</span>
+          <span class="pg-line" aria-hidden="true"></span>
+        </div>
+
+        <article class="price-card rt featured reveal">
+          <span class="badge">신규 메뉴</span>
+          <div class="rt-grid">
+            <div class="rt-main">
+              <div class="pc-top">
+                <span class="plan-tag">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H6l-3 2 1-5.5A8 8 0 1 1 21 12Z"/><path d="M8.5 11h7"/><path d="M8.5 14.5h4"/></svg>
+                  리뷰 답글 · 소개문
+                </span>
+              </div>
+              <h3 class="plan-name">가게용 답글·소개문 30종 세트</h3>
+              <p class="plan-desc">리뷰 답글·가게 소개글 쓸 시간이 없을 때, 우리 가게 말투로 미리 만들어 드려요</p>
+              <div class="price"><span class="num">5,000</span><span class="won">원</span></div>
+              <p class="price-note">총 30종 · 1회 수정 포함 · 복붙용 텍스트/PDF 전달</p>
+            </div>
+            <div class="rt-side">
+              <ul class="plan-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>칭찬·재방문·사과 리뷰 답글 20종</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>네이버 플레이스·배민·당근 소개문, 휴무·이벤트 공지 10종</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>업종·말투 맞춤 제작 (카페·음식점·네일/미용)</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>1회 수정 포함</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>복붙용 텍스트 + PDF 전달</li>
+              </ul>
+              <a class="btn btn-accent pc-cta" href="https://www.instagram.com/1page.gongbang/" target="_blank" rel="noopener noreferrer">주문 문의 · @1page.gongbang</a>
+            </div>
+          </div>
+        </article>
       </div>
 
       <p class="price-foot reveal">
-        <span>네 가격 모두 1회 수정 포함</span>
+        <span>다섯 가격 모두 1회 수정 포함</span>
         <span>사이트 제작은 호스팅 무료</span>
         <span>내용이 많아지면 미리 안내드려요</span>
       </p>
@@ -702,6 +754,35 @@
     </div>
   </section>
 
+  <!-- ================= REVIEW TEMPLATE SAMPLES ================= -->
+  <section class="section" id="templates" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">TEMPLATE SAMPLE</span>
+        <h2>리뷰 답글·소개문 샘플 3장</h2>
+        <p>사장님이 그대로 복사해서 쓸 수 있는 문구예요. 옆으로 넘기며 어떤 문구가 들어 있는지 먼저 확인해 보세요.</p>
+      </div>
+      <div class="tpl-strip reveal">
+        <figure class="tpl-item">
+          <a class="cn-shot" href="review-samples/review-tpl-sample-1.png" target="_blank" rel="noopener noreferrer" aria-label="템플릿 샘플 1장 표지 크게 보기"><img src="review-samples/review-tpl-sample-1.png" alt="복사해서 바로 쓰는 가게 리뷰 답글·소개문 세트 — 총 30종 맞춤 제작, 5,000원" width="1080" height="1080" loading="lazy"></a>
+          <figcaption class="cn-cap"><b>01</b>표지 · 세트 소개</figcaption>
+        </figure>
+        <figure class="tpl-item">
+          <a class="cn-shot" href="review-samples/review-tpl-sample-2.png" target="_blank" rel="noopener noreferrer" aria-label="템플릿 샘플 2장 실제 예시 크게 보기"><img src="review-samples/review-tpl-sample-2.png" alt="실제 샘플 예시 — 칭찬 리뷰 답글, 별점 1~2점 사과 답글, 배민/플레이스 소개글" width="1080" height="1080" loading="lazy"></a>
+          <figcaption class="cn-cap"><b>02</b>실제 샘플 예시</figcaption>
+        </figure>
+        <figure class="tpl-item">
+          <a class="cn-shot" href="review-samples/review-tpl-sample-3.png" target="_blank" rel="noopener noreferrer" aria-label="템플릿 샘플 3장 구성·주문 안내 크게 보기"><img src="review-samples/review-tpl-sample-3.png" alt="구성·주문 안내 — 리뷰 답글 20종 + 소개문/공지 10종 = 총 30종, 5,000원" width="1080" height="1080" loading="lazy"></a>
+          <figcaption class="cn-cap"><b>03</b>구성 · 주문 안내</figcaption>
+        </figure>
+      </div>
+      <div class="cn-cta reveal">
+        <p>리뷰 답글·소개문이 필요하다면? <b>업종·말투 맞춤 총 30종, 5,000원</b></p>
+        <a class="btn btn-primary btn-sm" href="https://www.instagram.com/1page.gongbang/" target="_blank" rel="noopener noreferrer">인스타 DM으로 주문 문의 <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= PROCESS ================= -->
   <section class="section" id="process" style="padding-top:20px">
     <div class="wrap">
@@ -745,6 +826,7 @@
             <li>원하는 분위기 · 색감</li>
             <li>영업시간 · 주소 (가게)</li>
             <li>카드뉴스는 홍보 내용·기간</li>
+            <li>리뷰 답글·소개문은 업종·말투</li>
           </ul>
         </div>
         <div class="contact-card">
@@ -771,13 +853,14 @@
     <div class="foot-in">
       <div class="foot-brand">
         <a class="brand" href="#top"><span class="brand-mark">1</span><span>1페이지 공방</span></a>
-        <p>가게와 유튜버를 위한 1장짜리 모바일 소개 사이트와 인스타·당근용 카드뉴스를 만들어 드려요. 심플 링크 페이지 10,000원 · 가게·브랜드 1장 사이트 20,000원 · 카드뉴스 3장 5,000원 · 카드뉴스 5장 10,000원.</p>
+        <p>가게와 유튜버를 위한 1장짜리 모바일 소개 사이트, 인스타·당근용 카드뉴스, 복사해서 바로 쓰는 리뷰 답글·소개문 템플릿을 만들어 드려요. 심플 링크 페이지 10,000원 · 가게·브랜드 1장 사이트 20,000원 · 카드뉴스 3장 5,000원 · 카드뉴스 5장 10,000원 · 리뷰 답글·소개문 30종 세트 5,000원.</p>
       </div>
       <nav class="foot-links" aria-label="바로가기">
         <a href="#pricing">가격표</a>
         <a href="#features">포함 기능</a>
         <a href="#demos">데모 2종</a>
         <a href="#cardnews">카드뉴스 샘플</a>
+        <a href="#templates">템플릿 샘플</a>
         <a href="#process">진행 방법</a>
         <a href="#contact">주문 문의</a>
         <a href="demo-cafe/">카페 데모</a>
@@ -829,8 +912,9 @@
     '영업시간 · 주소 (가게라면):',
     '참고할 사이트나 사진:',
     '카드뉴스라면 홍보 내용·기간:',
+    '리뷰 답글·소개문 템플릿이라면 업종·말투:',
     '',
-    '원하는 페이지: 심플 링크 페이지(10,000원) / 가게·브랜드 1장 사이트(20,000원) / 카드뉴스 3장(5,000원) / 카드뉴스 5장(10,000원)'
+    '원하는 페이지: 심플 링크 페이지(10,000원) / 가게·브랜드 1장 사이트(20,000원) / 카드뉴스 3장(5,000원) / 카드뉴스 5장(10,000원) / 리뷰 답글·소개문 30종 세트(5,000원)'
   ].join('\n');
   document.getElementById('copyChecklist').addEventListener('click', function(){
     function fallbackCopy(){
